@@ -17,7 +17,7 @@ const LAYERS = [
   },
 ];
 
-/** A short explainer of what Aerium is, for visitors who land on Blitz first. */
+/** A short explainer of what Aerium is, for visitors who land on Accelerate first. */
 export default function BlitzAbout() {
   return (
     <section id="about-aerium" className="b-section b-white bz-about">

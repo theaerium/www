@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // Aerium Blitz was renamed Aerium Accelerate; keep links to the old page working.
+      // Temporary while the name settles, so browsers don't cache it for good.
+      {
+        source: "/blitz",
+        destination: "/accelerate",
+        permanent: false,
+      },
       // The demo booking page moved; keep old links from emails and print working.
       {
         source: "/demo",

@@ -38,7 +38,7 @@ export default function BlitzBooking() {
       return;
     }
     const notes = [
-      "Aerium Blitz scoping call",
+      "Aerium Accelerate scoping call",
       `Company: ${company}`,
       value("site") && `Site: ${value("site")}`,
       value("workflow") && `Workflow: ${value("workflow")}`,
@@ -53,7 +53,7 @@ export default function BlitzBooking() {
   return (
     <section className="bz-book" id="book">
       <div className="bz-book-inner" data-reveal="stagger">
-        <h2 className="b-h2">Learn how Blitz works</h2>
+        <h2 className="b-h2">Learn how Accelerate works</h2>
         <form className="bz-form" onSubmit={onSubmit} noValidate>
           <div className="bz-form-row">
             <label className="bz-field">
@@ -84,7 +84,7 @@ export default function BlitzBooking() {
             <textarea name="workflow" rows={3} placeholder="For example, getting new RFQs to a first estimate faster." />
           </label>
           <label className="bz-field">
-            <span>When would you like to run Blitz?</span>
+            <span>When would you like to run Accelerate?</span>
             <select name="when" defaultValue="">
               <option value="">Select a timeframe</option>
               {TIMEFRAMES.map((t) => (
