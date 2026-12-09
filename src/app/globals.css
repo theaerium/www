@@ -1701,7 +1701,7 @@ table.oldschool tr:hover {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   BLITZ (Paper: "Blitz v3 · Desktop / Mobile")
+   ACCELERATE, formerly Blitz (Paper: "Blitz v3 · Desktop / Mobile"). Internal names keep the blitz / bz- prefix.
    Hero, a scroll-pinned four-step walkthrough of the visit, and
    a short scoping form. Reuses the burgundy tokens, b-panel
    product cards, and b-btn buttons from the homepage.
@@ -1743,6 +1743,14 @@ table.oldschool tr:hover {
 .bz-hero-media { animation: b-settle 9s var(--ease-out-expo) both; }
 
 /* Walkthrough */
+/* About Aerium: a short company explainer between the hero and the walkthrough.
+   The walkthrough below supplies the space between the two sections. */
+.bz-about { padding-bottom: 0; }
+.bz-about .b-intro-heading { max-width: 720px; }
+.bz-about .b-intro-lede { max-width: 392px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.bz-about-link { font-size: 16px; line-height: 20px; color: var(--b-ink); }
+.bz-about .b-ruled-col p { text-wrap: pretty; }
+
 .bz-visit { background: #FFFFFF; padding-top: 120px; }
 .bz-visit-intro { display: flex; flex-direction: column; gap: 20px; }
 .bz-visit-intro > * { max-width: 640px; }
@@ -1889,6 +1897,8 @@ table.oldschool tr:hover {
             linear-gradient(180deg, rgba(26, 13, 14, 0.55) 0%, rgba(26, 13, 14, 0.7) 55%, #1A0D0E 100%);
     }
     .bz-visit { padding-top: 72px; }
+    .bz-about { padding-top: 72px; }
+    .bz-about .b-intro-lede { max-width: 560px; }
 }
 @media (max-width: 440px) {
     .bz-moment .bz-review .bz-card-head, .bz-moment .bz-review .bz-card-section { padding-inline: 14px; }

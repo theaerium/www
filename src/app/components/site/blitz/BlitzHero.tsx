@@ -14,7 +14,7 @@ export default function BlitzHero() {
       <div className="b-wrap bz-hero-content">
         <p className="bz-hero-eyebrow">An on-site program for manufacturers and distributors</p>
         <h1 className="bz-hero-title">
-          <SplitWords text="Aerium Blitz" />
+          <SplitWords text="Aerium Accelerate" />
         </h1>
         <p className="bz-hero-sub">Reimagine what’s possible with your data in just 3–5 days</p>
         <a href="#book" className="b-btn b-btn-white">

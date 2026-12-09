@@ -1,5 +1,5 @@
 /**
- * The three angled plates of the Blitz walkthrough, drawn like the plates in the
+ * The three angled plates of the Accelerate walkthrough, drawn like the plates in the
  * Aerium mark. Each plate carries what that step produces: the customer's drawing,
  * the workflow built on site, and the result their team runs on a real job.
  */

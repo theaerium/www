@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /*
- * Tightly cropped product panels for the Blitz walkthrough. One part, BRKT-2207,
+ * Tightly cropped product panels for the Accelerate walkthrough. One part, BRKT-2207,
  * runs through every step so a visitor can follow it from drawing to decision.
  * Built on the homepage panel primitives (b-panel, b-pill, b-forge-*).
  */

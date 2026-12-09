@@ -34,7 +34,7 @@ export const routes = {
     distributors: "/#industries-distributors",
   },
   customers: "/#customer-story",
-  blitz: "/blitz",
+  accelerate: "/accelerate",
   research: "https://research.aeriumhq.com",
   resources: "/media-events",
   security: "/#security",

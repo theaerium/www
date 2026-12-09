@@ -199,7 +199,7 @@ export default function BlitzVisit() {
   return (
     <section className="bz-visit" id="how-it-works">
       <div className="b-wrap bz-visit-intro" data-reveal="stagger">
-        <div className="b-eyebrow">Why Aerium Blitz works</div>
+        <div className="b-eyebrow">Why Aerium Accelerate works</div>
         <h2 className="b-h2">By the last day, your team runs it</h2>
         <p className="b-lede">Aerium engineers will visit your team on site to build with your people and deploy a real solution.</p>
       </div>
