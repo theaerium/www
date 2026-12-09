@@ -185,11 +185,11 @@ export function BlitzQuotes() {
     <div className="bz-quotes">
       <blockquote>
         <p>“Santa is real”</p>
-        <cite>Supply chain lead at public manufacturer</cite>
+        <cite>Supply Chain Lead at $2B public manufacturer</cite>
       </blockquote>
       <blockquote>
         <p>“What we accomplished felt like voodoo”</p>
-        <cite>President of ETO manufacturer</cite>
+        <cite>President of Engineered to Order Material Handling Manufacturer</cite>
       </blockquote>
     </div>
   );
