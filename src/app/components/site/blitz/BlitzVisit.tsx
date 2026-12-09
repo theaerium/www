@@ -10,7 +10,7 @@ type Moment = {
   body: string;
   extra?: string;
   rows?: [string, string][];
-  /** Positions on the 1160 × 600 desktop stage. */
+  /** Horizontal positions on the 1160 × 600 desktop stage; copy and visual are centred vertically. */
   copy: CSSProperties;
   visual: CSSProperties;
   card: ReactNode;
@@ -21,8 +21,8 @@ const MOMENTS: Moment[] = [
     title: "Bring one problem",
     when: "Before the visit",
     body: "Bring your most pressing challenges, show us how you handle it today, and the data it needs.",
-    copy: { left: 48, top: 56, width: 340 },
-    visual: { left: 850, top: 216, width: 290 },
+    copy: { left: 56, width: 330 },
+    visual: { left: 804, width: 300 },
     card: <DrawingCard />,
   },
   {
@@ -33,8 +33,8 @@ const MOMENTS: Moment[] = [
       ["On site with your team", "Your estimators shape it as it’s built"],
       ["On your own data", "Connected where it already lives, API or not"],
     ],
-    copy: { left: 48, top: 56, width: 340 },
-    visual: { left: 850, top: 104, width: 300 },
+    copy: { left: 56, width: 330 },
+    visual: { left: 804, width: 300 },
     card: <BuildCard />,
   },
   {
@@ -42,16 +42,16 @@ const MOMENTS: Moment[] = [
     when: "The last day",
     body: "By the end, your team will have a real solution that they can use today.",
     extra: "The workflow does the legwork. Your people make the call.",
-    copy: { left: 48, top: 56, width: 252 },
-    visual: { left: 676, top: 36, width: 456 },
+    copy: { left: 56, width: 236 },
+    visual: { left: 664, width: 440 },
     card: <ReviewCard />,
   },
   {
     title: "Reimagine what’s possible",
     when: "What comes next",
     body: "Witness how AI can fundamentally change how your team operates, with no commitment to continue afterwards.",
-    copy: { left: 48, top: 56, width: 300 },
-    visual: { left: 736, top: 156, width: 376 },
+    copy: { left: 56, width: 300 },
+    visual: { left: 728, width: 376 },
     card: <BlitzQuotes />,
   },
 ];
@@ -59,24 +59,37 @@ const MOMENTS: Moment[] = [
 /*
  * Plate positions per step on the desktop stage: [x, y, visible, scale].
  * Steps 1–3 stack the plates; step 4 settles them into the Aerium mark
- * (smaller, flat, closer together).
+ * (smaller, flat, closer together). Every step keeps 56px clear on the
+ * left and right of the stage, and the stack is centred vertically.
  */
 const MARK_SCALE = 130 / PLATE.hw;
+const RUN_SCALE = 0.92;
 const STEPS = [
-  { plates: [[650, 440, 1], [650, 272, 0], [650, 154, 0]], ghosts: [0, 1, 1], gx: 650, connector: [820, 440, 850] },
-  { plates: [[650, 440, 1], [650, 322, 1], [650, 154, 0]], ghosts: [0, 0, 1], gx: 650, connector: [820, 322, 850] },
-  { plates: [[490, 440, 1], [490, 322, 1], [490, 204, 1]], ghosts: [0, 0, 0], gx: 490, connector: [660, 204, 676] },
+  { plates: [[604, 412, 1], [604, 244, 0], [604, 126, 0]], ghosts: [0, 1, 1], gx: 604, connector: [774, 412, 804] },
+  { plates: [[604, 412, 1], [604, 294, 1], [604, 126, 0]], ghosts: [0, 0, 1], gx: 604, connector: [774, 294, 804] },
   {
-    plates: [[532, 357, 1, MARK_SCALE], [532, 300, 1, MARK_SCALE], [532, 243, 1, MARK_SCALE]],
+    plates: [[480, 412, 1, RUN_SCALE], [480, 294, 1, RUN_SCALE], [480, 176, 1, RUN_SCALE]],
     ghosts: [0, 0, 0],
-    gx: 532,
+    gx: 480,
+    connector: [480 + PLATE.hw * RUN_SCALE, 176, 664],
+  },
+  {
+    plates: [[542, 357, 1, MARK_SCALE], [542, 300, 1, MARK_SCALE], [542, 243, 1, MARK_SCALE]],
+    ghosts: [0, 0, 0],
+    gx: 542,
     connector: null,
   },
 ] as const;
-const SLOT_Y = [440, 322, 204];
+const SLOT_Y = [412, 294, 176];
 
 const STAGE_W = 1160;
 const STAGE_H = 600;
+/** Pinned layout: nav (64) + breathing room above the headings, gap to the panel, room below it. */
+const PIN_TOP = 96;
+const TAB_GAP = 24;
+const PIN_BOTTOM = 32;
+/** Beyond this the panel stops growing and the pinned block centres in the viewport instead. */
+const PANEL_MAX = 760;
 /** Scroll distance (in viewport heights) that each step holds the stage pinned. */
 const STEP_VH = 70;
 
@@ -103,6 +116,7 @@ function Copy({ m }: { m: Moment }) {
 export default function BlitzVisit() {
   const [step, setStep] = useState(0);
   const [scale, setScale] = useState(1);
+  const [panelHeight, setPanelHeight] = useState(STAGE_H);
   const trackRef = useRef<HTMLDivElement>(null);
   const pinnedRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -133,14 +147,18 @@ export default function BlitzVisit() {
     };
   }, []);
 
-  // Scale the fixed-size stage to fit both the column width and the viewport height.
+  // The panel spans the column and fills the height left under the headings;
+  // the fixed-size stage scales to fit inside it and sits in the middle.
   useEffect(() => {
     const fit = () => {
       const box = pinnedRef.current;
       if (!box) return;
       const tabs = tabsRef.current?.offsetHeight ?? 0;
-      const available = window.innerHeight - 64 - tabs - 32 - 40;
-      setScale(Math.max(0.6, Math.min(1, box.clientWidth / STAGE_W, available / STAGE_H)));
+      const room = window.innerHeight - PIN_TOP - tabs - TAB_GAP - PIN_BOTTOM;
+      const height = Math.min(PANEL_MAX, room);
+      const next = Math.max(0.6, Math.min(1, box.clientWidth / STAGE_W, height / STAGE_H));
+      setScale(next);
+      setPanelHeight(Math.max(height, STAGE_H * next));
     };
     fit();
     const observer = new ResizeObserver(fit);
@@ -176,7 +194,7 @@ export default function BlitzVisit() {
   return (
     <section className="bz-visit" id="how-it-works">
       <div className="b-wrap bz-visit-intro" data-reveal="stagger">
-        <div className="b-eyebrow">How it works</div>
+        <div className="b-eyebrow">Why Aerium Blitz works</div>
         <h2 className="b-h2">By the last day, your team runs it</h2>
         <p className="b-lede">Aerium engineers will visit your team on site to build with your people and deploy a real solution.</p>
       </div>
@@ -191,7 +209,6 @@ export default function BlitzVisit() {
               aria-label="The visit, step by step"
               ref={tabsRef}
               onKeyDown={onTabKey}
-              style={{ width: STAGE_W * scale }}
             >
               {MOMENTS.map((m, i) => (
                 <button
@@ -212,8 +229,8 @@ export default function BlitzVisit() {
               ))}
             </div>
 
-            <div className="bz-stage-fit" style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
-              <div className={`bz-stage bz-step-${step + 1}`} style={{ transform: `scale(${scale})` }}>
+            <div className="bz-stage-fit" style={{ height: panelHeight }}>
+              <div className={`bz-stage bz-step-${step + 1}`} style={{ transform: `scale(${scale}) translate(-50%, -50%)` }}>
                 <svg className="bz-plates" width={STAGE_W} height={STAGE_H} viewBox={`0 0 ${STAGE_W} ${STAGE_H}`} aria-hidden="true">
                   {SLOT_Y.map((y, i) => (
                     <g key={`ghost-${i}`} className="bz-anim" style={{ transform: `translate(${s.gx}px, ${y}px)`, opacity: s.ghosts[i] }}>

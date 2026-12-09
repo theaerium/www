@@ -1746,13 +1746,14 @@ table.oldschool tr:hover {
 .bz-visit { background: #FFFFFF; padding-top: 120px; }
 .bz-visit-intro { display: flex; flex-direction: column; gap: 20px; }
 .bz-visit-intro > * { max-width: 640px; }
-.bz-track { position: relative; }
+/* Pulled up so the headings sit 56px under the intro (the site's intro-to-content gap) before pinning. */
+.bz-track { position: relative; margin-top: -40px; }
 .bz-sticky {
     position: sticky; top: 0; height: 100svh;
     display: flex; flex-direction: column; justify-content: center;
-    padding-top: 64px;
+    padding-top: 96px; padding-bottom: 32px;
 }
-.bz-pinned { display: flex; flex-direction: column; gap: 32px; }
+.bz-pinned { display: flex; flex-direction: column; gap: 24px; }
 .bz-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .bz-tab {
     position: relative; appearance: none; background: none; border: 0;
@@ -1773,10 +1774,10 @@ table.oldschool tr:hover {
 .bz-tab:hover .bz-tab-title, .bz-tab[aria-selected="true"] .bz-tab-title { color: var(--b-ink); }
 .bz-tab[aria-selected="true"] .bz-tab-num { color: var(--b-burgundy); }
 
-.bz-stage-fit { position: relative; }
+.bz-stage-fit { position: relative; width: 100%; background: var(--b-stone); overflow: hidden; }
 .bz-stage {
-    position: absolute; left: 0; top: 0; width: 1160px; height: 600px;
-    background: var(--b-stone); overflow: hidden; transform-origin: 0 0;
+    position: absolute; left: 50%; top: 50%; width: 1160px; height: 600px;
+    transform-origin: 0 0;
 }
 .bz-plates { position: absolute; inset: 0; }
 .bz-anim {
@@ -1790,12 +1791,16 @@ table.oldschool tr:hover {
 
 .bz-pane { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
 .bz-pane.is-active { opacity: 1; visibility: visible; transition: opacity 0.5s ease 0.15s; }
-.bz-pane-copy, .bz-pane-visual { position: absolute; translate: 0 10px; transition: translate 0.6s var(--ease-out-expo) 0.15s; }
+.bz-pane-copy, .bz-pane-visual {
+    position: absolute; top: 0; bottom: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    translate: 0 10px; transition: translate 0.6s var(--ease-out-expo) 0.15s;
+}
 .bz-pane.is-active .bz-pane-copy, .bz-pane.is-active .bz-pane-visual { translate: 0 0; }
 .site .bz-copy-title {
     font-family: var(--font-b-display); font-weight: 400;
     font-size: 36px; line-height: 40px; letter-spacing: -0.02em; color: var(--b-ink);
-    margin-bottom: 16px;
+    margin-bottom: 16px; text-wrap: balance;
 }
 .site .bz-copy-body { font-family: var(--font-b-sans); font-size: 16px; line-height: 26px; color: var(--b-body); }
 .site .bz-copy-body + .bz-copy-body { margin-top: 20px; }
@@ -1854,7 +1859,7 @@ table.oldschool tr:hover {
 
 .bz-quotes { display: flex; flex-direction: column; gap: 44px; }
 .bz-quotes blockquote { margin: 0; display: flex; flex-direction: column; gap: 14px; }
-.site .bz-quotes p { font-family: var(--font-b-display); font-size: 40px; line-height: 46px; letter-spacing: -0.02em; color: var(--b-ink); }
+.site .bz-quotes p { font-family: var(--font-b-display); font-size: 40px; line-height: 46px; letter-spacing: -0.02em; color: var(--b-ink); text-wrap: balance; }
 .bz-quotes cite { font-family: var(--font-b-sans); font-style: normal; font-size: 14px; line-height: 20px; color: var(--b-muted); }
 
 /* Tablet and mobile: the four steps in sequence */

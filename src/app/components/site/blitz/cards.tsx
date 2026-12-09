@@ -30,10 +30,10 @@ export function DrawingCard() {
         {HOLES.map(([x, y]) => (
           <circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill="none" stroke="#111111" />
         ))}
-        <rect x="200" y="100" width="68" height="42" fill="none" stroke="#DDDADA" />
-        <text x="206" y="114" className="bz-drawing-title">304 SS</text>
-        <text x="206" y="125" className="bz-drawing-dim">t = 3 mm</text>
-        <text x="206" y="136" className="bz-drawing-dim">4 holes, 1 bend</text>
+        <rect x="194" y="100" width="78" height="42" fill="none" stroke="#DDDADA" />
+        <text x="200" y="114" className="bz-drawing-title">304 SS</text>
+        <text x="200" y="125" className="bz-drawing-dim">t = 3 mm</text>
+        <text x="200" y="136" className="bz-drawing-dim">4 holes, 1 bend</text>
       </svg>
       <div className="bz-card-foot">
         <span>Attached to RFQ-4471</span>
