@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteShell from "../components/site/SiteShell";
 import BlitzHero from "../components/site/blitz/BlitzHero";
+import BlitzAbout from "../components/site/blitz/BlitzAbout";
 import BlitzVisit from "../components/site/blitz/BlitzVisit";
 import BlitzBooking from "../components/site/blitz/BlitzBooking";
 
@@ -14,6 +15,7 @@ export default function BlitzPage() {
   return (
     <SiteShell navOverlay>
       <BlitzHero />
+      <BlitzAbout />
       <BlitzVisit />
       <BlitzBooking />
     </SiteShell>
