@@ -96,6 +96,7 @@ const MENUS: Menu[] = [
 
 const LINKS = [
   { href: routes.customers, title: "Customers" },
+  { href: routes.blitz, title: "Blitz" },
   { href: routes.research, title: "Research" },
 ];
 
