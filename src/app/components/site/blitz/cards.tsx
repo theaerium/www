@@ -189,7 +189,7 @@ export function BlitzQuotes() {
       </blockquote>
       <blockquote>
         <p>“What we accomplished felt like voodoo”</p>
-        <cite>President of Engineered to Order Material Handling Manufacturer</cite>
+        <cite>President of an engineered-to-order material handling manufacturer</cite>
       </blockquote>
     </div>
   );
