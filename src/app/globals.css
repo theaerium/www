@@ -1775,10 +1775,7 @@ table.oldschool tr:hover {
 .bz-tab[aria-selected="true"] .bz-tab-num { color: var(--b-burgundy); }
 
 .bz-stage-fit { position: relative; width: 100%; background: var(--b-stone); overflow: hidden; }
-.bz-stage {
-    position: absolute; left: 50%; top: 50%; width: 1160px; height: 600px;
-    transform-origin: 0 0;
-}
+.bz-stage { position: absolute; left: 0; top: 0; width: 1160px; height: 600px; transform-origin: 0 0; }
 .bz-plates { position: absolute; inset: 0; }
 .bz-anim {
     transform-box: view-box; transform-origin: 0 0;

@@ -115,8 +115,8 @@ function Copy({ m }: { m: Moment }) {
 
 export default function BlitzVisit() {
   const [step, setStep] = useState(0);
-  const [scale, setScale] = useState(1);
-  const [panelHeight, setPanelHeight] = useState(STAGE_H);
+  // Stage scale and its offset inside the panel, all computed here so placement never depends on stylesheet timing.
+  const [fit, setFit] = useState({ scale: 1, height: STAGE_H, x: 0, y: 0 });
   const trackRef = useRef<HTMLDivElement>(null);
   const pinnedRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -156,9 +156,14 @@ export default function BlitzVisit() {
       const tabs = tabsRef.current?.offsetHeight ?? 0;
       const room = window.innerHeight - PIN_TOP - tabs - TAB_GAP - PIN_BOTTOM;
       const height = Math.min(PANEL_MAX, room);
-      const next = Math.max(0.6, Math.min(1, box.clientWidth / STAGE_W, height / STAGE_H));
-      setScale(next);
-      setPanelHeight(Math.max(height, STAGE_H * next));
+      const scale = Math.max(0.6, Math.min(1, box.clientWidth / STAGE_W, height / STAGE_H));
+      const panel = Math.max(height, STAGE_H * scale);
+      setFit({
+        scale,
+        height: panel,
+        x: Math.round((box.clientWidth - STAGE_W * scale) / 2),
+        y: Math.round((panel - STAGE_H * scale) / 2),
+      });
     };
     fit();
     const observer = new ResizeObserver(fit);
@@ -229,8 +234,11 @@ export default function BlitzVisit() {
               ))}
             </div>
 
-            <div className="bz-stage-fit" style={{ height: panelHeight }}>
-              <div className={`bz-stage bz-step-${step + 1}`} style={{ transform: `scale(${scale}) translate(-50%, -50%)` }}>
+            <div className="bz-stage-fit" style={{ height: fit.height }}>
+              <div
+                className={`bz-stage bz-step-${step + 1}`}
+                style={{ left: fit.x, top: fit.y, transform: `scale(${fit.scale})`, transformOrigin: "0 0" }}
+              >
                 <svg className="bz-plates" width={STAGE_W} height={STAGE_H} viewBox={`0 0 ${STAGE_W} ${STAGE_H}`} aria-hidden="true">
                   {SLOT_Y.map((y, i) => (
                     <g key={`ghost-${i}`} className="bz-anim" style={{ transform: `translate(${s.gx}px, ${y}px)`, opacity: s.ghosts[i] }}>
