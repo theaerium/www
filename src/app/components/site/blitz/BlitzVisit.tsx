@@ -26,7 +26,7 @@ const MOMENTS: Moment[] = [
     card: <DrawingCard />,
   },
   {
-    title: "Build with two engineers",
+    title: "We come to you",
     when: "3–5 days on site",
     body: "Aerium engineers build beside your team for 3–5 days with your real data and the context of your challenges.",
     rows: [
@@ -49,7 +49,7 @@ const MOMENTS: Moment[] = [
   {
     title: "Reimagine what’s possible",
     when: "What comes next",
-    body: "Decide what comes next with no commitment to continue.",
+    body: "Witness how AI can fundamentally change how your team operates, with no commitment to continue afterwards.",
     copy: { left: 48, top: 56, width: 300 },
     visual: { left: 736, top: 156, width: 376 },
     card: <BlitzQuotes />,
