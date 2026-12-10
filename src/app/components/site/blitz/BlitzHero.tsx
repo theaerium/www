@@ -16,7 +16,9 @@ export default function BlitzHero() {
         <h1 className="bz-hero-title">
           <SplitWords text="Aerium Accelerate" />
         </h1>
-        <p className="bz-hero-sub">Reimagine what’s possible with your data in just 3–5 days</p>
+        <p className="bz-hero-sub">
+          Reimagine what’s possible with your data in just <span className="whitespace-nowrap">3 to 5 days</span>
+        </p>
         <a href="#book" className="b-btn b-btn-white">
           <RollLabel>Book a scoping call</RollLabel>
         </a>

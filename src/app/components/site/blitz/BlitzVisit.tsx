@@ -27,8 +27,8 @@ const MOMENTS: Moment[] = [
   },
   {
     title: "We come to you",
-    when: "3–5 days on site",
-    body: "Aerium engineers build beside your team for 3–5 days with your real data and the context of your challenges.",
+    when: "3 to 5 days on site",
+    body: "Aerium engineers build beside your team for 3 to 5 days with your real data and the context of your challenges.",
     rows: [
       ["On site with your team", "Your estimators shape it as it’s built"],
       ["On your own data", "Connected where it already lives, API or not"],
