@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 interface TestimonialCardProps {
   backgroundColor: string;
   text?: string;
@@ -30,7 +32,7 @@ export default function TestimonialCard({
         style={{ backgroundColor }}
       >
         <div className="absolute top-4 left-4 text-6xl lg:text-7xl xl:text-8xl font-medium" style={{ color: textColor, fontFamily: 'General Sans', fontWeight: 500 }}>
-            {'"'}
+            <TranslatedText>{'"'}</TranslatedText>
         </div>
 
         {text && (
@@ -39,7 +41,7 @@ export default function TestimonialCard({
               className="text-lg lg:text-xl xl:text-2xl font-medium text-center leading-tight"
               style={{ color: textColor, fontFamily: 'General Sans', fontWeight: 500 }}
             >
-              {text}
+              <TranslatedText>{text}</TranslatedText>
             </p>
           </div>
         )}
@@ -50,10 +52,10 @@ export default function TestimonialCard({
             className="text-lg font-medium pr-2"
             style={{ color: bottomTextColor, fontFamily: 'General Sans', fontWeight: 500 }}
           >
-            {bottomText}
+            <TranslatedText>{bottomText}</TranslatedText>
           </p>
           <div className="transition-transform duration-200 ease-out group-hover:translate-x-1">
-            {arrowIcon()}
+            <TranslatedText>{arrowIcon()}</TranslatedText>
           </div>
         </div>
       )}

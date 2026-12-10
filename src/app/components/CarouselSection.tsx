@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useRef } from "react";
 import Carousel from "./carousel/Carousel";
@@ -7,6 +9,7 @@ import theme from "../config/theme";
 import CostIntelligenceChart from "./carousel/CostIntelligenceChart";
 
 export default function CarouselSection() {
+  const { t: localize } = useLanguage();
   const carouselRef = useRef<{
     goToNext: () => void;
     goToPrevious: () => void;
@@ -85,9 +88,7 @@ export default function CarouselSection() {
       <div className="w-full">
         {/* Section Header with Navigation */}
         <div className="mb-8 flex items-start justify-between">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-black text-left">
-            Product suite
-          </h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-black text-left">{localize("Product suite")}</h2>
           <div className="flex space-x-2">
             <Button
               text=""

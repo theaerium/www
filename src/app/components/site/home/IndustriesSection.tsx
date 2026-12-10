@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import { routes } from "../routes";
 import ExpandingCards from "./ExpandingCards";
 
@@ -38,8 +40,8 @@ export default function IndustriesSection() {
   return (
     <section className="b-industries">
       <div className="b-wrap b-industries-intro" data-reveal="stagger">
-        <div className="b-eyebrow">Industries</div>
-        <h2 className="b-h2">Built for the companies that build everything else</h2>
+        <div className="b-eyebrow"><TranslatedText>{"Industries"}</TranslatedText></div>
+        <h2 className="b-h2"><TranslatedText>{"Built for the companies that build everything else"}</TranslatedText></h2>
       </div>
       <ExpandingCards defaultIndex={0} activeGrow={800 / 284} className="b-industry-cards" hashIds={INDUSTRY_HASH_IDS}>
         {INDUSTRIES.map((industry) => (
@@ -49,11 +51,11 @@ export default function IndustriesSection() {
             className="b-industry-card"
             style={{ ["--industry-image" as string]: `url(${industry.image})` }}
           >
-            <span className="b-industry-title-compact">{industry.title}</span>
+            <span className="b-industry-title-compact"><TranslatedText>{industry.title}</TranslatedText></span>
             <span className="b-industry-detail">
-              <span className="b-industry-title">{industry.title}</span>
+              <span className="b-industry-title"><TranslatedText>{industry.title}</TranslatedText></span>
               <span className="b-industry-footer">
-                <span className="b-industry-body">{industry.body}</span>
+                <span className="b-industry-body"><TranslatedText>{industry.body}</TranslatedText></span>
               </span>
             </span>
           </a>

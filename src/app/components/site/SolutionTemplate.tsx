@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import SiteShell from "./SiteShell";
 import { Eyebrow, Section, SiteButton } from "./primitives";
 import { routes } from "./routes";
@@ -26,7 +28,7 @@ export default function SolutionTemplate({ data }: { data: SolutionData }) {
         slides={[{ poster: data.heroPoster }]}
         gradient="linear-gradient(180deg,rgba(23,17,13,0.86) 0%,rgba(23,17,13,0.74) 55%,rgba(23,17,13,0.9) 100%)"
       >
-        <Eyebrow style={{ color: "var(--site-amber)", display: "block", marginBottom: 20 }}>{data.eyebrow}</Eyebrow>
+        <Eyebrow style={{ color: "var(--site-amber)", display: "block", marginBottom: 20 }}><TranslatedText>{data.eyebrow}</TranslatedText></Eyebrow>
         <h1
           style={{
             margin: 0,
@@ -38,18 +40,14 @@ export default function SolutionTemplate({ data }: { data: SolutionData }) {
             maxWidth: "17ch",
           }}
         >
-          {data.h1}
+          <TranslatedText>{data.h1}</TranslatedText>
         </h1>
         <p style={{ margin: "24px 0 0", color: "rgba(255,255,255,0.82)", fontSize: 18, lineHeight: 1.65, maxWidth: 600 }}>
-          {data.subhead}
+          <TranslatedText>{data.subhead}</TranslatedText>
         </p>
         <div style={{ display: "flex", gap: 14, marginTop: 36, flexWrap: "wrap" }}>
-          <SiteButton href={routes.bookDemo} variant="amber" style={{ fontSize: 15.5, padding: "14px 26px" }}>
-            Book a demo
-          </SiteButton>
-          <SiteButton href={routes.platform} variant="outline-light" style={{ fontSize: 15.5, padding: "14px 26px" }}>
-            Explore the platform
-          </SiteButton>
+          <SiteButton href={routes.bookDemo} variant="amber" style={{ fontSize: 15.5, padding: "14px 26px" }}><TranslatedText>{"Book a demo"}</TranslatedText></SiteButton>
+          <SiteButton href={routes.platform} variant="outline-light" style={{ fontSize: 15.5, padding: "14px 26px" }}><TranslatedText>{"Explore the platform"}</TranslatedText></SiteButton>
         </div>
       </VideoHero>
 
@@ -62,9 +60,9 @@ export default function SolutionTemplate({ data }: { data: SolutionData }) {
           {data.stats.map((s) => (
             <div key={s.caption}>
               <div className="mono" style={{ color: "var(--site-ink)", fontSize: 32, fontWeight: 600 }}>
-                {s.value}
+                <TranslatedText>{s.value}</TranslatedText>
               </div>
-              <div style={{ color: "#6E635B", fontSize: 14, marginTop: 6 }}>{s.caption}</div>
+              <div style={{ color: "#6E635B", fontSize: 14, marginTop: 6 }}><TranslatedText>{s.caption}</TranslatedText></div>
             </div>
           ))}
         </div>
@@ -73,19 +71,19 @@ export default function SolutionTemplate({ data }: { data: SolutionData }) {
       {/* Workflow cards */}
       <Section>
         <div style={{ maxWidth: 1120, margin: "0 auto 56px", textAlign: "center" }}>
-          <Eyebrow style={{ display: "block", marginBottom: 18 }}>EXAMPLE USE CASES</Eyebrow>
+          <Eyebrow style={{ display: "block", marginBottom: 18 }}><TranslatedText>{"EXAMPLE USE CASES"}</TranslatedText></Eyebrow>
           <h2 style={{ fontSize: "clamp(30px, 4.4vw, 44px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1 }}>
-            {data.workflowHeading}
+            <TranslatedText>{data.workflowHeading}</TranslatedText>
           </h2>
         </div>
         <div className={data.workflowCols === 3 ? "site-grid-3" : "site-grid-2"}>
           {data.workflowCards.map((c) => (
             <div key={c.num} className="site-card" style={{ padding: 32 }}>
               <div className="mono" style={{ color: "var(--site-link)", fontSize: 13, marginBottom: 12 }}>
-                {c.num}
+                <TranslatedText>{c.num}</TranslatedText>
               </div>
-              <h3 className="wf-title" style={{ margin: "0 0 10px", fontSize: 19, fontWeight: 700 }}>{c.title}</h3>
-              <p style={{ margin: 0, color: "var(--site-body)", fontSize: 15, lineHeight: 1.6 }}>{c.body}</p>
+              <h3 className="wf-title" style={{ margin: "0 0 10px", fontSize: 19, fontWeight: 700 }}><TranslatedText>{c.title}</TranslatedText></h3>
+              <p style={{ margin: 0, color: "var(--site-body)", fontSize: 15, lineHeight: 1.6 }}><TranslatedText>{c.body}</TranslatedText></p>
             </div>
           ))}
         </div>
@@ -96,9 +94,7 @@ export default function SolutionTemplate({ data }: { data: SolutionData }) {
         <div className="rail-lines" aria-hidden="true" />
         <div style={{ maxWidth: 1240, margin: "0 auto" }}>
           <div style={{ maxWidth: 820, margin: "0 auto 56px", textAlign: "center" }}>
-            <Eyebrow style={{ color: "var(--site-amber)", display: "block", marginBottom: 18 }}>
-              A DAY WITH THE WORKFORCE
-            </Eyebrow>
+            <Eyebrow style={{ color: "var(--site-amber)", display: "block", marginBottom: 18 }}><TranslatedText>{"A DAY WITH THE WORKFORCE"}</TranslatedText></Eyebrow>
             <h2
               style={{
                 color: "#FFFFFF",
@@ -109,7 +105,7 @@ export default function SolutionTemplate({ data }: { data: SolutionData }) {
                 textWrap: "balance",
               }}
             >
-              {data.dayHeading}
+              <TranslatedText>{data.dayHeading}</TranslatedText>
             </h2>
           </div>
           <div style={{ maxWidth: 820, margin: "0 auto" }}>
@@ -126,10 +122,10 @@ export default function SolutionTemplate({ data }: { data: SolutionData }) {
                 }}
               >
                 <span className="mono" style={{ color: "var(--site-amber)", fontSize: 13, paddingTop: 3 }}>
-                  {s.num}
+                  <TranslatedText>{s.num}</TranslatedText>
                 </span>
                 <div style={{ color: "rgba(255,255,255,0.85)", fontSize: 15.5, lineHeight: 1.6 }}>
-                  <strong style={{ color: "#FFFFFF" }}>{s.lead}</strong> {s.rest}
+                  <strong style={{ color: "#FFFFFF" }}><TranslatedText>{s.lead}</TranslatedText></strong> <TranslatedText>{s.rest}</TranslatedText>
                 </div>
               </div>
             ))}

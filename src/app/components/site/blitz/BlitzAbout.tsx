@@ -1,3 +1,4 @@
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import { routes } from "../routes";
 import { RuledColumns, SectionIntro, SiteLink } from "../sections";
 
@@ -28,11 +29,17 @@ export default function BlitzAbout() {
           lede={
             <>
               <p>
-                Aerium turns the data already in your systems into faster quotes, healthier margins, and growth, built
-                around how your team works.
+                <TranslatedText>
+                  {
+                    "Aerium turns the data already in your systems into faster quotes, healthier margins, and growth, built around how your team works."
+                  }
+                </TranslatedText>
               </p>
-              <SiteLink href={routes.products.foundation} className="b-text-link bz-about-link">
-                Explore the platform
+              <SiteLink
+                href={routes.products.foundation}
+                className="b-text-link bz-about-link"
+              >
+                <TranslatedText>{"Explore the platform"}</TranslatedText>
               </SiteLink>
             </>
           }

@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useState, useRef, createContext, useContext } from "react";
 import Link from "next/link";
@@ -18,6 +20,7 @@ interface NavDropdownGroupProps {
 }
 
 export function NavDropdownGroup({ children }: NavDropdownGroupProps) {
+  const { t: localize } = useLanguage();
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -25,7 +28,7 @@ export function NavDropdownGroup({ children }: NavDropdownGroupProps) {
     <NavContext.Provider
       value={{ activeDropdown, setActiveDropdown, closeTimeoutRef }}
     >
-      {children}
+      {localize(children)}
     </NavContext.Provider>
   );
 }
@@ -45,6 +48,7 @@ interface NavDropdownProps {
 }
 
 export default function NavDropdown({ item }: NavDropdownProps) {
+  const { t: localize } = useLanguage();
   const context = useContext(NavContext);
 
   const [localIsOpen, setLocalIsOpen] = useState(false);
@@ -100,7 +104,7 @@ export default function NavDropdown({ item }: NavDropdownProps) {
           if (!isOpen) e.currentTarget.style.color = "#FFFFFF";
         }}
       >
-        {item.label}
+        {localize(item.label)}
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
@@ -127,6 +131,7 @@ interface NavDropdownPanelProps {
 }
 
 export function NavDropdownPanel({ items }: NavDropdownPanelProps) {
+  const { t: localize } = useLanguage();
   const context = useContext(NavContext);
   const activeItem = items.find(
     (item) => item.label === context?.activeDropdown,
@@ -179,7 +184,7 @@ export function NavDropdownPanel({ items }: NavDropdownPanelProps) {
                 color: "#390007",
               }}
             >
-              {activeItem?.heading}
+              {localize(activeItem?.heading)}
             </h3>
             <div className="max-w-lg space-y-8">
               {activeItem?.subItems.map((subItem) => (
@@ -196,13 +201,13 @@ export function NavDropdownPanel({ items }: NavDropdownPanelProps) {
                       fontFamily: "var(--font-body)",
                     }}
                   >
-                    {subItem.label}
+                    {localize(subItem.label)}
                   </span>
                   <span
                     className="block text-sm mt-2 leading-relaxed"
                     style={{ color: "#8C5A50" }}
                   >
-                    {subItem.description}
+                    {localize(subItem.description)}
                   </span>
                 </Link>
               ))}

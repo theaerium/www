@@ -1,3 +1,6 @@
+import { LocalizedElement } from "@/lib/i18n/localized-element";
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import Image from "next/image";
 
 export default function DeploymentSection() {
@@ -16,9 +19,7 @@ export default function DeploymentSection() {
                 fontFamily: "var(--font-display)",
                 color: "#390007",
               }}
-            >
-              Built for your team, securely
-            </h2>
+            ><TranslatedText>{"Built for your team, securely"}</TranslatedText></h2>
             <div className="mt-10 space-y-6">
               <div
                 className="bevel-box"
@@ -27,10 +28,7 @@ export default function DeploymentSection() {
                 <p
                   className="text-lg sm:text-xl leading-relaxed"
                   style={{ color: "#4A1018" }}
-                >
-                  Aeri is customized to your business: ways of working,
-                  integrations, SOPs, and more
-                </p>
+                ><TranslatedText>{"Aeri is customized to your business: ways of working, integrations, SOPs, and more"}</TranslatedText></p>
               </div>
               <div
                 className="bevel-box"
@@ -39,10 +37,7 @@ export default function DeploymentSection() {
                 <p
                   className="text-lg sm:text-xl leading-relaxed"
                   style={{ color: "#4A1018" }}
-                >
-                  Aeri can be deployed fully on-prem, giving you complete
-                  control over your data
-                </p>
+                ><TranslatedText>{"Aeri can be deployed fully on-prem, giving you complete control over your data"}</TranslatedText></p>
               </div>
               <div
                 className="bevel-box"
@@ -51,10 +46,7 @@ export default function DeploymentSection() {
                 <p
                   className="text-lg sm:text-xl leading-relaxed"
                   style={{ color: "#4A1018" }}
-                >
-                  Add checkpoints for your team to verify Aeri&apos;s work and
-                  ensure everything runs smoothly
-                </p>
+                ><TranslatedText>{"Add checkpoints for your team to verify Aeri's work and ensure everything runs smoothly"}</TranslatedText></p>
               </div>
             </div>
           </div>
@@ -77,9 +69,7 @@ export default function DeploymentSection() {
                 <span
                   className="text-xs uppercase tracking-widest font-bold"
                   style={{ color: "#FD870B" }}
-                >
-                  Secure Deployment
-                </span>
+                ><TranslatedText>{"Secure Deployment"}</TranslatedText></span>
               </div>
               <div className="relative" style={{ background: "#FAEEE8" }}>
                 <div
@@ -91,14 +81,14 @@ export default function DeploymentSection() {
                   }}
                 >
                   <div className="relative overflow-hidden">
-                    <Image
+                    <LocalizedElement><Image
                       src="/ui/plane.png"
                       alt="Airplane in flight representing global deployment"
                       width={552}
                       height={728}
                       className="w-full h-auto"
                       style={{ filter: "blur(2px)" }}
-                    />
+                    /></LocalizedElement>
                     {/* Warm tint overlay */}
                     <div
                       className="absolute inset-0"
@@ -115,7 +105,7 @@ export default function DeploymentSection() {
                     padding: "0.5rem 0.75rem",
                   }}
                 >
-                  <Image
+                  <LocalizedElement><Image
                     src="/ui/fde.svg"
                     alt=""
                     width={80}
@@ -123,7 +113,7 @@ export default function DeploymentSection() {
                     className="w-16 h-auto"
                     style={{ filter: "brightness(0) invert(1) opacity(0.8)" }}
                     aria-hidden="true"
-                  />
+                  /></LocalizedElement>
                 </div>
               </div>
             </div>

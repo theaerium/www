@@ -1,10 +1,13 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import Link from "next/link";
 import Button from "./button";
 import { arrowIcon } from "./header";
 
 export default function HeroSection() {
+  const { t: localize } = useLanguage();
   return (
     <section style={{ background: "#FAEEE8" }}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -30,9 +33,7 @@ export default function HeroSection() {
                 fontFamily: "var(--font-display)",
                 color: "#FFFFFF",
               }}
-            >
-              Welcome to Aerium &mdash; Supply Chain Intelligence
-            </h2>
+            >{localize("Welcome to Aerium — Supply Chain Intelligence")}</h2>
           </div>
 
           <div className="p-6 sm:p-10">
@@ -51,18 +52,11 @@ export default function HeroSection() {
                       fontFamily: "var(--font-display)",
                       color: "#390007",
                     }}
-                  >
-                    The AI Supply Chain Analyst,
-                    <br />
-                    Built for Manufacturers and Distributors.
-                  </h1>
+                  >{localize("The AI Supply Chain Analyst,")}<br />{localize("Built for Manufacturers and Distributors.")}</h1>
                   <p
                     className="leading-relaxed text-lg font-medium"
                     style={{ color: "#4A1018" }}
-                  >
-                    From aeri@yourcompany.com, Aeri gets work done like the best
-                    employees on your team.
-                  </p>
+                  >{localize("From aeri@yourcompany.com, Aeri gets work done like the best employees on your team.")}</p>
                 </div>
 
                 <hr className="fancy" />
@@ -82,9 +76,7 @@ export default function HeroSection() {
                     <div
                       className="text-xs uppercase tracking-wider"
                       style={{ color: "#FD870B" }}
-                    >
-                      Profitability Increase
-                    </div>
+                    >{localize("Profitability Increase")}</div>
                   </div>
                   <div className="bevel-box">
                     <div
@@ -99,9 +91,7 @@ export default function HeroSection() {
                     <div
                       className="text-xs uppercase tracking-wider"
                       style={{ color: "#FD870B" }}
-                    >
-                      Team Productivity Increase
-                    </div>
+                    >{localize("Team Productivity Increase")}</div>
                   </div>
                   <div className="bevel-box">
                     <div
@@ -110,15 +100,11 @@ export default function HeroSection() {
                         color: "#390007",
                         fontFamily: "var(--font-mono)",
                       }}
-                    >
-                      &lt;6mo
-                    </div>
+                    >{localize("<6mo")}</div>
                     <div
                       className="text-xs uppercase tracking-wider"
                       style={{ color: "#FD870B" }}
-                    >
-                      To positive ROI
-                    </div>
+                    >{localize("To positive ROI")}</div>
                   </div>
                 </div>
 
@@ -165,9 +151,7 @@ export default function HeroSection() {
                     <h4
                       className="text-sm font-bold uppercase tracking-wider"
                       style={{ color: "#fff" }}
-                    >
-                      &bull; Popular Use Cases &bull;
-                    </h4>
+                    >{localize("• Popular Use Cases •")}</h4>
                   </div>
                   <div
                     className="p-4 space-y-3 text-sm"
@@ -182,13 +166,8 @@ export default function HeroSection() {
                       <div
                         className="text-sm font-bold"
                         style={{ color: "#FD870B" }}
-                      >
-                        Tail Spend Automation
-                      </div>
-                      <div style={{ color: "#390007" }}>
-                        Put your MRO, other indirects, and remaining tail spend
-                        on autopilot.
-                      </div>
+                      >{localize("Tail Spend Automation")}</div>
+                      <div style={{ color: "#390007" }}>{localize("Put your MRO, other indirects, and remaining tail spend on autopilot.")}</div>
                     </div>
                     <div
                       style={{
@@ -199,13 +178,8 @@ export default function HeroSection() {
                       <div
                         className="text-sm font-bold"
                         style={{ color: "#FD870B" }}
-                      >
-                        Should-Cost Modeling
-                      </div>
-                      <div style={{ color: "#390007" }}>
-                        Move supplier conversations to transparent, data-backed
-                        discussions rather than comparing quotes.
-                      </div>
+                      >{localize("Should-Cost Modeling")}</div>
+                      <div style={{ color: "#390007" }}>{localize("Move supplier conversations to transparent, data-backed discussions rather than comparing quotes.")}</div>
                     </div>
                     <div
                       style={{
@@ -216,27 +190,15 @@ export default function HeroSection() {
                       <div
                         className="text-sm font-bold"
                         style={{ color: "#FD870B" }}
-                      >
-                        Sales Pricing Optimization
-                      </div>
-                      <div style={{ color: "#390007" }}>
-                        Cluster historical sales data and real-time market
-                        signals to quote quicker with optimal pricing that
-                        maximizes your margins.
-                      </div>
+                      >{localize("Sales Pricing Optimization")}</div>
+                      <div style={{ color: "#390007" }}>{localize("Cluster historical sales data and real-time market signals to quote quicker with optimal pricing that maximizes your margins.")}</div>
                     </div>
                     <div>
                       <div
                         className="text-sm font-bold"
                         style={{ color: "#FD870B" }}
-                      >
-                        Category, Supplier, &amp; Inventory Management
-                      </div>
-                      <div style={{ color: "#390007" }}>
-                        Feed operations and risk data directly into your
-                        sourcing decisions. Improve procurement planning for
-                        shutdowns &amp; turnarounds.
-                      </div>
+                      >{localize("Category, Supplier, & Inventory Management")}</div>
+                      <div style={{ color: "#390007" }}>{localize("Feed operations and risk data directly into your sourcing decisions. Improve procurement planning for shutdowns & turnarounds.")}</div>
                     </div>
                   </div>
                 </div>

@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 // From https://github.com/tanishqsh/Card-Animation-Palladium/tree/main
 
 import { motion } from 'framer-motion';
@@ -14,13 +16,13 @@ const Card = ({ id, cardNumber, className, style, cvv, expirationDate }: CardPro
 			style={style}
 		>
 			<div id="card-inner" className="font-space-mono align-left">
-				<p className="text-sm text-white text-left">AERIUM</p>
+				<p className="text-sm text-white text-left"><TranslatedText>{"AERIUM"}</TranslatedText></p>
 				<div className="absolute bottom-6">
 					<div className="flex space-x-2">
-						<p className="text-[10px] text-white">{expirationDate}</p>
-						<p className="text-[10px] text-white">{cvv}</p>
+						<p className="text-[10px] text-white"><TranslatedText>{expirationDate}</TranslatedText></p>
+						<p className="text-[10px] text-white"><TranslatedText>{cvv}</TranslatedText></p>
 					</div>
-					<p className="mt-1 text-xl text-white">{cardNumber}</p>
+					<p className="mt-1 text-xl text-white"><TranslatedText>{cardNumber}</TranslatedText></p>
 				</div>
 			</div>
 		</motion.div>

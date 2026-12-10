@@ -1,3 +1,6 @@
+import { LocalizedElement } from "@/lib/i18n/localized-element";
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import Image from 'next/image';
 
 interface DetailCardProps {
@@ -39,18 +42,18 @@ export default function DetailCard({
         <div className={`flex flex-col ${isReversed ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12 lg:gap-20`}>
           <div className="flex-1 space-y-8">
             <h3 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-black">
-              {title}
+              <TranslatedText>{title}</TranslatedText>
             </h3>
             <p className="text-lg sm:text-xl text-black leading-relaxed">
-              {description}
+              <TranslatedText>{description}</TranslatedText>
             </p>
             <div className={`flex items-center ${showArrow ? 'group cursor-pointer' : ''}`}>
               <p className={`text-sm sm:text-base text-black ${showArrow ? 'pr-2' : ''}`}>
-                {subText}
+                <TranslatedText>{subText}</TranslatedText>
               </p>
               {showArrow && (
                 <div className="transition-transform duration-200 ease-out group-hover:translate-x-1">
-                  {arrowIcon()}
+                  <TranslatedText>{arrowIcon()}</TranslatedText>
                 </div>
               )}
             </div>
@@ -61,14 +64,14 @@ export default function DetailCard({
                 className={`w-full h-full sm:h-80 lg:h-96 bg-gray-200 rounded-xl flex items-center justify-center ${imageTouchesBottom ? 'p-4 pb-0' : 'p-4'}`}
                 style={{ backgroundColor }}
             >
-              <Image
+              <LocalizedElement><Image
                 src={imageSrc}
                 alt={imageAlt}
                 width={400}
                 height={300}
                 className="object-contain w-full h-full"
                 draggable={false}
-              />
+              /></LocalizedElement>
             </div>
           </div>
         </div>

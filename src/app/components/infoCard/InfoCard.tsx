@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -26,6 +28,7 @@ export default function InfoCard({
   link,
   isMobile = false
 }: InfoCardProps) {
+  const { t: localize } = useLanguage();
   const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseEnter = () => {
@@ -64,14 +67,14 @@ export default function InfoCard({
           {/* Content */}
           <div className="relative z-10 p-4 h-full flex flex-col">
             <h3 className="text-lg font-bold mb-2 text-white">
-              {title}
+              {localize(title)}
             </h3>
             
             {/* Spacer to push subtext to bottom */}
             <div className="flex-grow" />
             
             <p className="text-sm text-white/90">
-              {description}
+              {localize(description)}
             </p>
             
             {/* Arrow Button */}
@@ -118,14 +121,14 @@ export default function InfoCard({
         {/* Content */}
         <div className="relative z-10 p-4 sm:p-6 lg:p-8 h-full flex flex-col">
           <h3 className={`text-lg sm:text-xl lg:text-2xl font-bold mb-2 sm:mb-3 lg:mb-4 transition-all duration-500 ${titleOpacityClass} ${type === 'student' ? 'text-white' : 'text-white'}`}>
-            {title}
+            {localize(title)}
           </h3>
           
           {/* Spacer to push subtext to bottom */}
           <div className="flex-grow" />
           
           <p className={`mt-auto pt-6 sm:pt-8 lg:pt-10 text-sm sm:text-base transition-all duration-500 font-bold ${subtextOpacityClass} ${type === 'student' ? 'text-white/90' : 'text-white/90'}`}>
-            {description}
+            {localize(description)}
           </p>
           
           {/* Arrow Button */}

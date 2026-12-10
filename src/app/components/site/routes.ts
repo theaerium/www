@@ -35,7 +35,10 @@ export const routes = {
   },
   customers: "/#customer-story",
   accelerate: "/accelerate",
-  research: "https://research.aeriumhq.com",
+  research:
+    process.env.NODE_ENV === "development"
+      ? "http://localhost:3001"
+      : "https://research.aeriumhq.com",
   resources: "/media-events",
   security: "/#security",
   seeItInAction: "/book-a-demo",

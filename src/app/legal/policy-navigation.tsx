@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -11,6 +13,7 @@ type PolicyNavigationProps = {
 };
 
 export default function PolicyNavigation({ currentSlug }: PolicyNavigationProps) {
+  const { t: localize } = useLanguage();
   const router = useRouter();
   const currentPolicy = useMemo(() => POLICIES.find((policy) => policy.slug === currentSlug), [currentSlug]);
 
@@ -21,9 +24,7 @@ export default function PolicyNavigation({ currentSlug }: PolicyNavigationProps)
           htmlFor="policy-selector"
           className="mb-2 block text-sm font-semibold uppercase tracking-wider"
           style={{ color: "#390007" }}
-        >
-          Select policy
-        </label>
+        >{localize("Select policy")}</label>
         <select
           id="policy-selector"
           value={currentPolicy?.slug ?? ""}
@@ -47,9 +48,7 @@ export default function PolicyNavigation({ currentSlug }: PolicyNavigationProps)
         <p
           className="text-xs font-bold uppercase tracking-widest"
           style={{ color: "#FD870B" }}
-        >
-          Policies
-        </p>
+        >{localize("Policies")}</p>
         <ul className="mt-4 space-y-1">
           {POLICIES.map((policy) => {
             const isActive = policy.slug === currentSlug;
@@ -72,7 +71,7 @@ export default function PolicyNavigation({ currentSlug }: PolicyNavigationProps)
                         }
                   }
                 >
-                  {policy.title}
+                  {localize(policy.title)}
                 </Link>
               </li>
             );

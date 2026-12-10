@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 // From https://github.com/tanishqsh/Card-Animation-Palladium/tree/main
 
 import React, { useMemo } from 'react';
@@ -35,7 +37,7 @@ const CardStrip = React.memo(() => {
 				<div className="m-auto h-[50px] w-[500px] rounded-full bg-white opacity-10 blur-3xl"></div>
 			</motion.div>
 			<div className="hovering-cards absolute mt-[500px] flex space-x-52 transition-all duration-500 md:mt-[-50px]">
-				{cards}
+				<TranslatedText>{cards}</TranslatedText>
 			</div>
 		</>
 	);

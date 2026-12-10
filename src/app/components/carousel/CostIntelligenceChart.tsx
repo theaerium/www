@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useMemo } from "react";
 
@@ -18,6 +20,7 @@ const chartData = [
 ];
 
 export default function CostIntelligenceChart() {
+  const { t: localize } = useLanguage();
   const { pathD, areaD, points } = useMemo(() => {
     const width = 280;
     const height = 160;
@@ -57,8 +60,8 @@ export default function CostIntelligenceChart() {
     <div className="w-full h-full flex flex-col items-center justify-center p-4">
       <div className="bg-white rounded-lg p-4 shadow-sm w-full max-w-xs">
         <div className="mb-2">
-          <h3 className="text-sm font-semibold text-gray-900">SKU #11098047</h3>
-          <p className="text-xs text-gray-500">$/unit over 12 months</p>
+          <h3 className="text-sm font-semibold text-gray-900">{localize("SKU #11098047")}</h3>
+          <p className="text-xs text-gray-500">{localize("$/unit over 12 months")}</p>
         </div>
 
         <svg viewBox="0 0 280 160" className="w-full h-auto">
@@ -107,7 +110,7 @@ export default function CostIntelligenceChart() {
                 textAnchor="middle"
                 className="text-[8px] fill-gray-500"
               >
-                {point.month}
+                {localize(point.month)}
               </text>
             ))}
 
@@ -120,7 +123,7 @@ export default function CostIntelligenceChart() {
               textAnchor="end"
               className="text-[8px] fill-gray-500"
             >
-              ${val.toFixed(2)}
+              ${localize(val.toFixed(2))}
             </text>
           ))}
         </svg>
@@ -139,9 +142,7 @@ export default function CostIntelligenceChart() {
                 strokeWidth={2}
                 d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
               />
-            </svg>
-            15% savings identified
-          </span>
+            </svg>{localize("15% savings identified")}</span>
         </div>
       </div>
     </div>

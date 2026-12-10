@@ -119,3 +119,30 @@ export const CURATED_PATHS: CuratedPath[] = [
     body: "Demand forecast and safety stock adjusted",
   },
 ];
+
+/** Display labels are explicit: vendor names and record IDs are not prose. */
+export const FRENCH_GRAPH_LABELS: Record<string, string> = {
+  "agents.quote": "Agent · devis",
+  "agents.supply": "Agent · approvisionnement",
+  "agents.costing": "Agent · calcul des coûts",
+  parts: "Pièces", jobs: "Ordres de fabrication", customers: "Clients",
+  suppliers: "Fournisseurs", machines: "Machines",
+  "erp.sales_orders": "ERP · commandes clients",
+  "erp.bom_lines": "ERP · nomenclature de fabrication (BOM)",
+  "outlook.rfqs": "Outlook · demandes de prix",
+  "cad.drawings": "CAO · dessins techniques",
+  "qms.ncrs": "Qualité · non-conformités",
+  "plc.cycle_logs": "Automates · journaux de cycle",
+  "edi.lead_times": "EDI · délais fournisseurs",
+  "excel.price_lists": "Excel · tarifs",
+  "erp.dynamics": "Microsoft Dynamics",
+  solidworks: "SOLIDWORKS", sharepoint: "SharePoint", outlook: "Outlook",
+  "excel.shared": "Excel · fichiers partagés",
+  qms: "Gestion de la qualité", mes: "Suivi de production (MES)",
+  "edi.suppliers": "EDI · fournisseurs",
+  "plc.pressbrake_3": "Automate · presse plieuse 3",
+};
+
+export function graphNodeLabel(node: GraphNode, language: "en" | "fr") {
+  return language === "fr" ? FRENCH_GRAPH_LABELS[node.id] ?? node.label : node.label;
+}

@@ -1,6 +1,9 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import Link from "next/link";
+import LanguageSelector from "./LanguageSelector";
 import { useEffect, useRef, useState } from "react";
 import AeriumLogo from "./AeriumLogo";
 import RollLabel from "./RollLabel";
@@ -111,19 +114,20 @@ const Arrow = () => (
 const isPlainAnchor = (href: string) => /^(mailto:|https?:)/.test(href) || href.includes("#");
 
 function MenuAnchor({ link, className, onNavigate }: { link: MenuLink; className: string; onNavigate: () => void }) {
+  const { t: localize } = useLanguage();
   const content = (
     <>
-      <span className="b-mega-link-title">{link.title}</span>
-      {link.desc && <span className="b-mega-link-desc">{link.desc}</span>}
+      <span className="b-mega-link-title">{localize(link.title)}</span>
+      {link.desc && <span className="b-mega-link-desc">{localize(link.desc)}</span>}
     </>
   );
   return isPlainAnchor(link.href) ? (
     <a href={link.href} className={className} onClick={onNavigate}>
-      {content}
+      {localize(content)}
     </a>
   ) : (
     <Link href={link.href} className={className} onClick={onNavigate}>
-      {content}
+      {localize(content)}
     </Link>
   );
 }
@@ -133,6 +137,7 @@ function MenuAnchor({ link, className, onNavigate }: { link: MenuLink; className
  * page scrolls, then it settles into the solid white bar used everywhere else.
  */
 export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
+  const { t: localize } = useLanguage();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -179,7 +184,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
         onMouseLeave={scheduleClose}
       >
         <div className="b-nav-inner">
-          <Link href={routes.home} className="b-nav-brand" aria-label="Aerium home" onMouseEnter={close}>
+          <Link href={routes.home} className="b-nav-brand" aria-label={localize("Aerium home")} onMouseEnter={close}>
             {transparent ? <AeriumLogo color="#FFFFFF" gap="#1A0D0E" /> : <AeriumLogo color="#111111" gap="#FFFFFF" />}
           </Link>
 
@@ -194,17 +199,17 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
                 onMouseEnter={() => open(menu.id)}
                 onClick={() => (openMenu === menu.id ? close() : open(menu.id))}
               >
-                {menu.title}
+                {localize(menu.title)}
               </button>
             ))}
             {LINKS.map((l) =>
               isPlainAnchor(l.href) ? (
                 <a key={l.title} href={l.href} className="b-nav-link" onMouseEnter={close}>
-                  {l.title}
+                  {localize(l.title)}
                 </a>
               ) : (
                 <Link key={l.title} href={l.href} className="b-nav-link" onMouseEnter={close}>
-                  {l.title}
+                  {localize(l.title)}
                 </Link>
               ),
             )}
@@ -218,7 +223,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
                 onMouseEnter={() => open(menu.id)}
                 onClick={() => (openMenu === menu.id ? close() : open(menu.id))}
               >
-                {menu.title}
+                {localize(menu.title)}
               </button>
             ))}
           </nav>
@@ -228,9 +233,10 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
               <RollLabel>See it in action</RollLabel>
               <Arrow />
             </Link>
+            <LanguageSelector />
             <button
               className="b-nav-burger"
-              aria-label="Toggle menu"
+              aria-label={localize("Toggle menu")}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
             >
@@ -256,7 +262,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
             <div className="b-mega-columns">
               {menu.columns.map((column) => (
                 <div key={column.label} className={`b-mega-col b-mega-col-${column.size ?? "regular"}`}>
-                  <div className="b-mega-label">{column.label}</div>
+                  <div className="b-mega-label">{localize(column.label)}</div>
                   {column.links.map((link) => (
                     <MenuAnchor key={link.title} link={link} className="b-mega-link" onNavigate={close} />
                   ))}
@@ -264,10 +270,10 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
               ))}
             </div>
             <SiteLink href={menu.featured.href} className="b-mega-featured" onClick={close}>
-              <div className="b-mega-label">{menu.featured.label}</div>
+              <div className="b-mega-label">{localize(menu.featured.label)}</div>
               <span className="b-mega-featured-image" style={{ backgroundImage: `url(${menu.featured.image})` }} />
               <span className="b-mega-featured-caption">
-                {menu.featured.caption} <Arrow />
+                {localize(menu.featured.caption)} <Arrow />
               </span>
             </SiteLink>
           </div>
@@ -279,15 +285,15 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
               <div key={menu.id} className="b-nav-mobile-group">
                 {menu.columns.map((column) => (
                   <div key={column.label}>
-                    <div className="b-nav-mobile-label">{column.label}</div>
+                    <div className="b-nav-mobile-label">{localize(column.label)}</div>
                     {column.links.map((link) =>
                       isPlainAnchor(link.href) ? (
                         <a key={link.title} href={link.href} className="b-nav-mobile-sub" onClick={() => setMobileOpen(false)}>
-                          {link.title}
+                          {localize(link.title)}
                         </a>
                       ) : (
                         <Link key={link.title} href={link.href} className="b-nav-mobile-sub" onClick={() => setMobileOpen(false)}>
-                          {link.title}
+                          {localize(link.title)}
                         </Link>
                       ),
                     )}
@@ -297,7 +303,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
             ))}
             {LINKS.map((l) => (
               <a key={l.title} href={l.href} onClick={() => setMobileOpen(false)}>
-                {l.title}
+                {localize(l.title)}
               </a>
             ))}
             <Link

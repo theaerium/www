@@ -1,3 +1,5 @@
+
+import { LocalizedElement } from "@/lib/i18n/localized-element";
 interface EmailBoxProps {
   placeholder?: string;
   value?: string;
@@ -7,7 +9,7 @@ interface EmailBoxProps {
 export default function EmailBox({ placeholder, value, onChange }: EmailBoxProps) {
   return (
     <div className="relative w-full">
-      <input
+      <LocalizedElement><input
         type="email"
         placeholder={placeholder}
         value={value}
@@ -20,7 +22,7 @@ export default function EmailBox({ placeholder, value, onChange }: EmailBoxProps
           boxShadow: "3px 3px 0px #FD870B",
           fontFamily: "var(--font-body)",
         }}
-      />
+      /></LocalizedElement>
     </div>
   )
 }

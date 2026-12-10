@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import { SiteLink } from "../sections";
 import { routes } from "../routes";
 import ExpandingCards from "./ExpandingCards";
@@ -48,25 +50,25 @@ const SOURCES: {
   highlight?: boolean;
 }[] = [
   { name: "Dynamics 365", detail: "18,240 orders", icon: "database", left: 16, top: 14 },
-  { name: "SolidWorks", detail: "41,305 drawings", icon: "cube", left: 196, top: 14 },
-  { name: "Outlook", detail: "9,870 RFQs", icon: "mail", left: 50, top: 74 },
-  { name: "Excel", detail: "312 price lists", icon: "grid", left: 210, top: 74 },
-  { name: "Snowflake", detail: "2.4M rows", icon: "snowflake", left: 16, top: 134 },
-  { name: "Quality system", detail: "1,204 NCRs", icon: "check", left: 196, top: 134 },
-  { name: "Press brake PLC", detail: "No API, connected", icon: "chip", left: 30, top: 194, highlight: true },
-  { name: "Supplier EDI", detail: "88 suppliers", icon: "swap", left: 220, top: 194 },
+  { name: "SolidWorks", detail: "41,305 drawings", icon: "cube", left: 200, top: 14 },
+  { name: "Outlook", detail: "9,870 RFQs", icon: "mail", left: 16, top: 86 },
+  { name: "Excel", detail: "312 price lists", icon: "grid", left: 200, top: 86 },
+  { name: "Snowflake", detail: "2.4M rows", icon: "snowflake", left: 16, top: 158 },
+  { name: "Quality system", detail: "1,204 NCRs", icon: "check", left: 200, top: 158 },
+  { name: "Press brake PLC", detail: "No API, connected", icon: "chip", left: 16, top: 230, highlight: true },
+  { name: "Supplier EDI", detail: "88 suppliers", icon: "swap", left: 200, top: 230 },
 ];
 
 const SOURCE_WIRES = [
-  "M91 54 C91 140 195 220 195 330",
-  "M271 54 C271 140 195 220 195 330",
-  "M125 114 C125 190 195 240 195 330",
-  "M285 114 C285 190 195 240 195 330",
-  "M91 174 C91 240 195 260 195 330",
-  "M271 174 C271 240 195 260 195 330",
-  "M295 234 C295 290 195 290 195 330",
+  "M103 78 C103 160 195 240 195 330",
+  "M287 78 C287 160 195 240 195 330",
+  "M103 150 C103 215 195 260 195 330",
+  "M287 150 C287 215 195 260 195 330",
+  "M103 222 C103 270 195 285 195 330",
+  "M287 222 C287 270 195 285 195 330",
+  "M287 294 C287 315 195 315 195 330",
 ];
-const HIGHLIGHTED_WIRE = "M115 234 C115 290 195 290 195 330";
+const HIGHLIGHTED_WIRE = "M103 294 C103 315 195 315 195 330";
 
 function FoundationVisual() {
   return (
@@ -85,20 +87,20 @@ function FoundationVisual() {
         >
           <span className="b-source-icon">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.2">
-              {SOURCE_ICONS[source.icon]}
+              <TranslatedText>{SOURCE_ICONS[source.icon]}</TranslatedText>
             </svg>
           </span>
           <span className="b-source-text">
-            <strong>{source.name}</strong>
-            <span>{source.detail}</span>
+            <strong><TranslatedText>{source.name}</TranslatedText></strong>
+            <span><TranslatedText>{source.detail}</TranslatedText></span>
           </span>
         </div>
       ))}
       <div className="b-foundation-hub">
         <span className="b-dot" />
         <span>
-          <strong>Aerium Foundation</strong>
-          <span>8 sources, one live model</span>
+          <strong><TranslatedText>{"Aerium Foundation"}</TranslatedText></strong>
+          <span><TranslatedText>{"8 sources, one live model"}</TranslatedText></span>
         </span>
       </div>
     </div>
@@ -118,40 +120,38 @@ function ForgeVisual() {
       <div className="b-panel-head b-forge-head">
         <div>
           <div className="b-panel-title">
-            <span className="b-dot" />
-            quote-model-v3
-          </div>
-          <div className="b-panel-sub">Private model, retrained every week</div>
+            <span className="b-dot" /><TranslatedText>{"quote-model-v3"}</TranslatedText></div>
+          <div className="b-panel-sub"><TranslatedText>{"Private model, retrained every week"}</TranslatedText></div>
         </div>
-        <span className="b-pill">Runs on-prem</span>
+        <span className="b-pill"><TranslatedText>{"Runs on-prem"}</TranslatedText></span>
       </div>
       <div className="b-forge-section b-forge-bars">
-        <div className="b-panel-label">Learned from</div>
+        <div className="b-panel-label"><TranslatedText>{"Learned from"}</TranslatedText></div>
         {TRAINING_DATA.map((row) => (
           <div key={row.label} className="b-forge-bar">
-            <span>{row.label}</span>
+            <span><TranslatedText>{row.label}</TranslatedText></span>
             <span className="b-forge-track">
               <span style={{ width: `${row.share}%` }} />
             </span>
-            <span className="b-forge-count">{row.count}</span>
+            <span className="b-forge-count"><TranslatedText>{row.count}</TranslatedText></span>
           </div>
         ))}
       </div>
       <div className="b-forge-section">
-        <div className="b-panel-label">New RFQ</div>
+        <div className="b-panel-label"><TranslatedText>{"New RFQ"}</TranslatedText></div>
         <div className="b-forge-rfq">
           <div>
-            <div className="b-forge-part">Bracket, 304 SS, 2 bends, qty 500</div>
-            <div className="b-panel-sub">Matched to 37 similar past jobs</div>
+            <div className="b-forge-part"><TranslatedText>{"Bracket, 304 SS, 2 bends, qty 500"}</TranslatedText></div>
+            <div className="b-panel-sub"><TranslatedText>{"Matched to 37 similar past jobs"}</TranslatedText></div>
           </div>
           <div className="b-forge-price">
             <strong>$14.20</strong>
-            <span>per unit</span>
+            <span><TranslatedText>{"per unit"}</TranslatedText></span>
           </div>
         </div>
         <div className="b-forge-pills">
-          <span className="b-pill b-pill-burgundy">94% confidence</span>
-          <span className="b-pill">Margin 31%</span>
+          <span className="b-pill b-pill-burgundy"><TranslatedText>{"94% confidence"}</TranslatedText></span>
+          <span className="b-pill"><TranslatedText>{"Margin 31%"}</TranslatedText></span>
         </div>
       </div>
     </div>
@@ -170,18 +170,16 @@ function WorkforceVisual() {
     <div className="b-panel b-workforce" aria-hidden="true">
       <div className="b-panel-head b-workforce-head">
         <div className="b-panel-title">
-          <span className="b-dot b-dot-live" />
-          Supply agent
-        </div>
-        <div className="b-panel-sub">Running for 6 days, watching 412 open POs</div>
+          <span className="b-dot b-dot-live" /><TranslatedText>{"Supply agent"}</TranslatedText></div>
+        <div className="b-panel-sub"><TranslatedText>{"Running for 6 days, watching 412 open POs"}</TranslatedText></div>
       </div>
       <div className="b-workforce-log">
         {AGENT_LOG.map((entry) => (
           <div key={entry.time} className="b-workforce-row">
-            <span className="b-workforce-time">{entry.time}</span>
+            <span className="b-workforce-time"><TranslatedText>{entry.time}</TranslatedText></span>
             <span className={`b-workforce-text ${entry.current ? "is-current" : ""}`}>
-              {entry.text}
-              {entry.approval && <span className="b-pill b-pill-burgundy b-pill-xs">{entry.approval}</span>}
+              <TranslatedText>{entry.text}</TranslatedText>
+              {entry.approval && <span className="b-pill b-pill-burgundy b-pill-xs"><TranslatedText>{entry.approval}</TranslatedText></span>}
             </span>
           </div>
         ))}
@@ -220,25 +218,20 @@ export default function LayersSection() {
   return (
     <section id="platform" className="b-layers">
       <div className="b-wrap b-layers-intro" data-reveal="stagger">
-        <div className="b-eyebrow">Platform</div>
-        <h2 className="b-h2">Three layers, built from the ground up</h2>
-        <p className="b-lede">
-          Start with the data foundation, live in weeks. Then add models and agents one workflow at a time, on the same
-          foundation.
-        </p>
-        <SiteLink href={routes.products.foundation} className="b-text-link b-layers-link">
-          Explore the platform
-        </SiteLink>
+        <div className="b-eyebrow"><TranslatedText>{"Platform"}</TranslatedText></div>
+        <h2 className="b-h2"><TranslatedText>{"Three layers, built from the ground up"}</TranslatedText></h2>
+        <p className="b-lede"><TranslatedText>{"Start with the data foundation, live in weeks. Then add models and agents one workflow at a time, on the same foundation."}</TranslatedText></p>
+        <SiteLink href={routes.products.foundation} className="b-text-link b-layers-link"><TranslatedText>{"Explore the platform"}</TranslatedText></SiteLink>
       </div>
       <ExpandingCards defaultIndex={1} activeGrow={588 / 390} className="b-layer-cards" hashIds={LAYER_HASH_IDS}>
         {LAYERS.map((layer) => (
           <a key={layer.title} href={layer.href} className="b-layer-card">
             <div className="b-layer-visual">
-              <FitToBox>{layer.visual}</FitToBox>
+              <FitToBox><TranslatedText>{layer.visual}</TranslatedText></FitToBox>
             </div>
             <div className="b-layer-copy">
-              <span className="b-layer-title">{layer.title}</span>
-              <p>{layer.body}</p>
+              <span className="b-layer-title"><TranslatedText>{layer.title}</TranslatedText></span>
+              <p><TranslatedText>{layer.body}</TranslatedText></p>
             </div>
           </a>
         ))}

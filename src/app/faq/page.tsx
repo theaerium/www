@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import type { Metadata } from "next";
 import SiteShell from "../components/site/SiteShell";
 import FaqAccordion, { type FaqEntry } from "../components/site/faq/FaqAccordion";
@@ -99,15 +101,15 @@ export default function FaqPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
 
       <GrainHeader title="Questions we hear most">
-        <p className="b-header-sub">How we protect your data, how much of your team’s time it takes, and how quickly you see value.</p>
+        <p className="b-header-sub"><TranslatedText>{"How we protect your data, how much of your team’s time it takes, and how quickly you see value."}</TranslatedText></p>
       </GrainHeader>
 
       {FAQ_GROUPS.map((group, i) => (
         <section key={group.eyebrow} className={`b-section b-${i % 2 === 0 ? "white" : "stone"}`}>
           <div className="b-wrap b-faq-group">
             <div className="b-faq-heading" data-reveal="stagger">
-              <div className="b-eyebrow">{group.eyebrow}</div>
-              <h2 className="b-h2">{group.title}</h2>
+              <div className="b-eyebrow"><TranslatedText>{group.eyebrow}</TranslatedText></div>
+              <h2 className="b-h2"><TranslatedText>{group.title}</TranslatedText></h2>
             </div>
             <div data-reveal="stagger">
               <FaqAccordion entries={group.entries} />

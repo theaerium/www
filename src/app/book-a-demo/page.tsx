@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import type { Metadata } from "next";
 import SiteShell from "../components/site/SiteShell";
 import CalEmbed from "../components/site/CalEmbed";
@@ -19,7 +21,7 @@ export default function BookADemoPage() {
   return (
     <SiteShell navOverlay>
       <GrainHeader eyebrow="Book a demo" title="Learn how we would approach your toughest challenges">
-        <p className="b-header-sub">Fifteen minutes with the team building Aerium, on the work your business actually does.</p>
+        <p className="b-header-sub"><TranslatedText>{"Fifteen minutes with the team building Aerium, on the work your business actually does."}</TranslatedText></p>
       </GrainHeader>
 
       <section className="b-section b-white">
@@ -34,8 +36,8 @@ export default function BookADemoPage() {
             <CalEmbed />
           </div>
           <div className="b-demo-fallback">
-            <p className="b-body-copy">Calendar not loading, or no time that works?</p>
-            <ArrowLink href={`mailto:${CONTACT_EMAIL}?subject=Demo request`}>{CONTACT_EMAIL}</ArrowLink>
+            <p className="b-body-copy"><TranslatedText>{"Calendar not loading, or no time that works?"}</TranslatedText></p>
+            <ArrowLink href={`mailto:${CONTACT_EMAIL}?subject=Demo request`}><TranslatedText>{CONTACT_EMAIL}</TranslatedText></ArrowLink>
           </div>
         </div>
       </section>

@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useState } from "react";
 import CareerItem from "./CareerItem";
@@ -23,6 +25,7 @@ interface CareersListProps {
 }
 
 export default function CareersList({ careers }: CareersListProps) {
+  const { t: localize } = useLanguage();
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
   const handleToggle = (slug: string) => {
@@ -46,15 +49,13 @@ export default function CareersList({ careers }: CareersListProps) {
         <span
           className="text-xs uppercase tracking-widest font-bold"
           style={{ color: "#FD870B" }}
-        >
-          Open Positions
-        </span>
+        >{localize("Open Positions")}</span>
       </div>
       <div style={{ background: "#FFF8F5" }}>
         {careers.map((career, i) => (
           <CareerItem
             key={career.slug}
-            title={career.title}
+            title={localize(career.title)}
             content={career.content}
             meta={career.meta}
             isOpen={openSlug === career.slug}

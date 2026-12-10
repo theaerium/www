@@ -1,8 +1,12 @@
+import { LocalizedElement } from "@/lib/i18n/localized-element";
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
+import { FormattedDate } from "@/lib/i18n/formatted-text";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "../components/site/SiteShell";
 import { ArrowLink, GrainHeader, PressSection, SectionIntro } from "../components/site/sections";
-import { articlePath, formatDate, getArticles, type Article } from "@/utils/content";
+import { articlePath, getArticles, type Article } from "@/utils/content";
 
 export const metadata: Metadata = {
   title: "Media & Events | Aerium",
@@ -34,8 +38,8 @@ const EVENTS = [
 function NewsMeta({ article }: { article: Article }) {
   return (
     <div className="b-news-meta">
-      <span className="b-tag b-tag-accent">{article.category}</span>
-      {article.date && <span>{formatDate(article.date)}</span>}
+      <span className="b-tag b-tag-accent"><TranslatedText>{article.category}</TranslatedText></span>
+      {article.date && <span><FormattedDate value={article.date} /></span>}
     </div>
   );
 }
@@ -46,7 +50,7 @@ export default function MediaEventsPage() {
   return (
     <SiteShell navOverlay>
       <GrainHeader eyebrow="Media and events" title="The latest from Aerium">
-        <p className="b-header-sub">Company news and where to find the Aerium team on the road in 2026.</p>
+        <p className="b-header-sub"><TranslatedText>{"Company news and where to find the Aerium team on the road in 2026."}</TranslatedText></p>
       </GrainHeader>
 
       {featured && (
@@ -54,16 +58,16 @@ export default function MediaEventsPage() {
           <div className="b-wrap">
             <SectionIntro eyebrow="Company news" title="News and announcements" />
             <article className="b-news-feature" data-reveal="rise">
-              <Link href={articlePath(featured.slug)} className="b-news-feature-photo" aria-label={featured.title} style={{ ["--photo" as string]: `url(${featured.image})` }} />
+              <LocalizedElement><Link href={articlePath(featured.slug)} className="b-news-feature-photo" aria-label={featured.title} style={{ ["--photo" as string]: `url(${featured.image})` }} /></LocalizedElement>
               <div className="b-news-feature-copy">
                 <div className="b-news-feature-text">
                   <NewsMeta article={featured} />
                   <h3 className="b-news-feature-title">
-                    <Link href={articlePath(featured.slug)}>{featured.title}</Link>
+                    <Link href={articlePath(featured.slug)}><TranslatedText>{featured.title}</TranslatedText></Link>
                   </h3>
-                  <p className="b-body-copy">{featured.summary}</p>
+                  <p className="b-body-copy"><TranslatedText>{featured.summary}</TranslatedText></p>
                 </div>
-                <ArrowLink href={articlePath(featured.slug)}>Read the article</ArrowLink>
+                <ArrowLink href={articlePath(featured.slug)}><TranslatedText>{"Read the article"}</TranslatedText></ArrowLink>
               </div>
             </article>
             {earlier.length > 0 && (
@@ -71,7 +75,7 @@ export default function MediaEventsPage() {
                 {earlier.map((article) => (
                   <Link key={article.slug} href={articlePath(article.slug)} className="b-news-row">
                     <NewsMeta article={article} />
-                    <span className="b-news-row-title">{article.title}</span>
+                    <span className="b-news-row-title"><TranslatedText>{article.title}</TranslatedText></span>
                   </Link>
                 ))}
               </div>
@@ -87,25 +91,23 @@ export default function MediaEventsPage() {
             {EVENTS.map((event) => (
               <div key={event.title} className="b-event">
                 <div className="b-event-date">
-                  <span>{event.dates}</span>
-                  <small>{event.year}</small>
+                  <span><TranslatedText>{event.dates}</TranslatedText></span>
+                  <small><TranslatedText>{event.year}</TranslatedText></small>
                 </div>
                 <div className="b-event-main">
                   <div className="b-role-row-title">
-                    <span className="b-event-title">{event.title}</span>
+                    <span className="b-event-title"><TranslatedText>{event.title}</TranslatedText></span>
                     {event.tags.map((tag) => (
                       <span key={tag} className={`b-tag ${tag === "Speaking" ? "b-tag-accent" : ""}`}>
-                        {tag}
+                        <TranslatedText>{tag}</TranslatedText>
                       </span>
                     ))}
                   </div>
-                  <div className="b-role-row-detail">{event.org}</div>
-                  <p className="b-body-copy">{event.body}</p>
+                  <div className="b-role-row-detail"><TranslatedText>{event.org}</TranslatedText></div>
+                  <p className="b-body-copy"><TranslatedText>{event.body}</TranslatedText></p>
                 </div>
                 <div className="b-event-link">
-                  <ArrowLink href={event.href} external>
-                    Event details
-                  </ArrowLink>
+                  <ArrowLink href={event.href} external><TranslatedText>{"Event details"}</TranslatedText></ArrowLink>
                 </div>
               </div>
             ))}

@@ -1,3 +1,5 @@
+
+import { LocalizedElement } from "@/lib/i18n/localized-element";
 import { useId } from "react";
 
 // Geometry from the final logo file (public/site/aerium-logo.svg), cropped to its ink.
@@ -21,7 +23,7 @@ export default function AeriumLogo({ color = "#111111", gap = "#FFFFFF", height 
   const separatorWidth = Math.max(6, (2 * VIEW_BOX.height) / height);
 
   return (
-    <svg
+    <LocalizedElement><svg
       width={(height * VIEW_BOX.width) / VIEW_BOX.height}
       height={height}
       viewBox={`${VIEW_BOX.x} ${VIEW_BOX.y} ${VIEW_BOX.width} ${VIEW_BOX.height}`}
@@ -39,6 +41,6 @@ export default function AeriumLogo({ color = "#111111", gap = "#FFFFFF", height 
           <path d={layer} stroke={gap} strokeWidth={separatorWidth} fill="none" mask={`url(#${id}-${i})`} />
         </g>
       ))}
-    </svg>
+    </svg></LocalizedElement>
   );
 }

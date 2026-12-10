@@ -1,3 +1,6 @@
+import { LocalizedElement } from "@/lib/i18n/localized-element";
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import Image from "next/image";
 import { ReactNode } from "react";
 
@@ -90,7 +93,7 @@ export default function CarouselCard({
         {customContent ? (
           customContent
         ) : imageSrc ? (
-          <Image
+          <LocalizedElement><Image
             src={imageSrc}
             alt={imageAlt}
             width={1632}
@@ -98,12 +101,12 @@ export default function CarouselCard({
             className={`object-contain rounded-lg ${getImageSizeClasses()}`}
             style={{ height: imageSize === "full" ? "85%" : "auto" }}
             draggable={false}
-          />
+          /></LocalizedElement>
         ) : null}
         {text && (
           <div className="absolute bottom-4 left-4 right-4">
             <p className="text-sm font-medium" style={{ color: textColor }}>
-              {text}
+              <TranslatedText>{text}</TranslatedText>
             </p>
           </div>
         )}
@@ -120,10 +123,10 @@ export default function CarouselCard({
             className="text-lg font-medium pr-2"
             style={{ color: bottomTextColor }}
           >
-            {bottomText}
+            <TranslatedText>{bottomText}</TranslatedText>
           </p>
           <div className="transition-transform duration-200 ease-out group-hover:translate-x-1">
-            {arrowIcon()}
+            <TranslatedText>{arrowIcon()}</TranslatedText>
           </div>
         </div>
       )}

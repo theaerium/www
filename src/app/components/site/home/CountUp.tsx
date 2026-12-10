@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useEffect, useRef, useState } from "react";
 
@@ -6,6 +8,7 @@ const DURATION_MS = 1400;
 
 /** Counts the leading number of `value` (e.g. "90%", "10 hrs") up from zero when it scrolls into view. */
 export default function CountUp({ value }: { value: string }) {
+  const { t: localize } = useLanguage();
   const match = value.match(/^(\d+)(.*)$/);
   const target = match ? Number(match[1]) : 0;
   const suffix = match ? match[2] : value;
@@ -40,10 +43,10 @@ export default function CountUp({ value }: { value: string }) {
   }, [target]);
 
   return (
-    <span ref={ref} aria-label={value}>
+    <span ref={ref} aria-label={localize(value)}>
       <span aria-hidden="true">
-        {match ? current : ""}
-        {suffix}
+        {localize(match ? current : "")}
+        {localize(suffix)}
       </span>
     </span>
   );

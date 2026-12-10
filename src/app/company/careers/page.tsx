@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import { readFile, readdir } from "fs/promises";
 import path from "path";
 import Header from "../../components/header";
@@ -120,9 +122,7 @@ export default async function CareersPage() {
               <span
                 className="text-xs uppercase tracking-widest font-bold"
                 style={{ color: "#FD870B" }}
-              >
-                Careers
-              </span>
+              ><TranslatedText>{"Careers"}</TranslatedText></span>
             </div>
             <div className="p-8 sm:p-10" style={{ background: "#FFF8F5" }}>
               <h1
@@ -131,9 +131,7 @@ export default async function CareersPage() {
                   fontFamily: "var(--font-display)",
                   color: "#390007",
                 }}
-              >
-                Interested in doing your best work? Join us!
-              </h1>
+              ><TranslatedText>{"Interested in doing your best work? Join us!"}</TranslatedText></h1>
             </div>
           </div>
 
@@ -144,9 +142,7 @@ export default async function CareersPage() {
               <p
                 className="text-lg"
                 style={{ color: "#6B3030" }}
-              >
-                No open positions at this time. Check back soon!
-              </p>
+              ><TranslatedText>{"No open positions at this time. Check back soon!"}</TranslatedText></p>
             </div>
           )}
         </div>

@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import FAQItem from "./faq/FAQItem";
 
@@ -29,6 +31,7 @@ const faqData = [
 ];
 
 export default function FAQSection() {
+  const { t: localize } = useLanguage();
   return (
     <section
       className="px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24"
@@ -56,9 +59,7 @@ export default function FAQSection() {
                 fontFamily: "var(--font-display)",
                 color: "#FFFFFF",
               }}
-            >
-              Common Questions
-            </h2>
+            >{localize("Common Questions")}</h2>
           </div>
 
           <div style={{ background: "#FFF8F5" }}>

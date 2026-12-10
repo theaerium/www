@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteShell from "../../components/site/SiteShell";
@@ -54,7 +56,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
         <div className="b-chips">
           {[role.type, role.workStyle, role.location].map((chip) => (
             <span key={chip} className="b-chip-outline">
-              {chip}
+              <TranslatedText>{chip}</TranslatedText>
             </span>
           ))}
         </div>
@@ -64,21 +66,21 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
         <div className="b-wrap b-role">
           <div className="b-role-main">
             <div className="b-role-intro">
-              <div className="b-eyebrow">About the role</div>
-              <h2 className="b-role-headline">{role.headline}</h2>
+              <div className="b-eyebrow"><TranslatedText>{"About the role"}</TranslatedText></div>
+              <h2 className="b-role-headline"><TranslatedText>{role.headline}</TranslatedText></h2>
             </div>
             <Markdown className="b-prose-role">{role.body}</Markdown>
           </div>
           <aside className="b-role-card">
             <div className="b-role-card-head">
-              <div className="b-role-card-title">{role.title}</div>
-              <div className="b-role-card-team">{role.team}</div>
+              <div className="b-role-card-title"><TranslatedText>{role.title}</TranslatedText></div>
+              <div className="b-role-card-team"><TranslatedText>{role.team}</TranslatedText></div>
             </div>
             <dl className="b-role-facts">
               {facts.map(([label, value]) => (
                 <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
+                  <dt><TranslatedText>{label}</TranslatedText></dt>
+                  <dd><TranslatedText>{value}</TranslatedText></dd>
                 </div>
               ))}
             </dl>
@@ -86,7 +88,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
               <SiteLink href={applyHref(role)} className="b-btn b-btn-burgundy" style={{ fontWeight: 600 }}>
                 <RollLabel>Apply for this role</RollLabel>
               </SiteLink>
-              <p>Or write to {CONTACT_EMAIL}</p>
+              <p><TranslatedText>{"Or write to "}</TranslatedText><TranslatedText>{CONTACT_EMAIL}</TranslatedText></p>
             </div>
           </aside>
         </div>

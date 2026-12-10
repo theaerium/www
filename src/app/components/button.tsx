@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 interface ButtonProps {
   text: string;
   icon?: React.ReactNode;
@@ -45,7 +47,7 @@ export default function Button({
   return (
     <button
       onClick={onClick}
-      className={`${padding} font-semibold uppercase tracking-wider flex items-center ${text ? "gap-2" : ""} ${fontSizeClasses[fontSize as keyof typeof fontSizeClasses]} ${className}`}
+      className={`${padding} max-w-full min-w-0 font-semibold uppercase tracking-wider flex items-center [&>svg]:shrink-0 ${text ? "gap-2" : ""} ${fontSizeClasses[fontSize as keyof typeof fontSizeClasses]} ${className}`}
       style={{
         backgroundColor: backgroundColor,
         color: textColor,
@@ -59,8 +61,8 @@ export default function Button({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      {text && <span>{text}</span>}
-      {icon}
+      {text && <span className="min-w-0 break-words"><TranslatedText>{text}</TranslatedText></span>}
+      <TranslatedText>{icon}</TranslatedText>
     </button>
   );
 }

@@ -1,3 +1,6 @@
+import { LocalizedElement } from "@/lib/i18n/localized-element";
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import Image from "next/image";
 
 export default function ProductOverview() {
@@ -15,16 +18,11 @@ export default function ProductOverview() {
               fontFamily: "var(--font-display)",
               color: "#390007",
             }}
-          >
-            Aeri handles your supply chain from BOM to buy, giving you new
-            insights into cost drivers and savings opportunities.
-          </h2>
+          ><TranslatedText>{"Aeri handles your supply chain from BOM to buy, giving you new insights into cost drivers and savings opportunities."}</TranslatedText></h2>
           <p
             className="mt-6 text-xl sm:text-2xl lg:text-3xl leading-snug"
             style={{ color: "#6B3030" }}
-          >
-            Built by Aerium, tailored to your business alongside your team.
-          </p>
+          ><TranslatedText>{"Built by Aerium, tailored to your business alongside your team."}</TranslatedText></p>
         </div>
 
         {/* Product screenshot with retro frame */}
@@ -47,9 +45,7 @@ export default function ProductOverview() {
             <span
               className="text-xs uppercase tracking-widest font-bold"
               style={{ color: "#FD870B" }}
-            >
-              Aeri Overview
-            </span>
+            ><TranslatedText>{"Aeri Overview"}</TranslatedText></span>
           </div>
           {/* Image */}
           <div className="p-4 sm:p-6 lg:p-8" style={{ background: "#FFF8F5" }}>
@@ -61,13 +57,13 @@ export default function ProductOverview() {
                 padding: "0.0rem",
               }}
             >
-              <Image
+              <LocalizedElement><Image
                 src="/ui/platform_full.svg"
                 alt="Aeri overview"
                 width={1512}
                 height={982}
                 className="w-full h-auto"
-              />
+              /></LocalizedElement>
             </div>
           </div>
         </div>

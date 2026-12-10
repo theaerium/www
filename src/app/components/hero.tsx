@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +9,7 @@ import Button from "./button";
 import { arrowIcon } from "./header";
 
 export default function Hero() {
+  const { t: localize } = useLanguage();
   const scrollToDetails = () => {
     const detailSection = document.getElementById("detail-cards-section");
     if (detailSection) {
@@ -24,13 +27,8 @@ export default function Hero() {
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
             {/* Left side - Text content */}
             <div className="flex-1 space-y-6">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium text-black leading-tight">
-                The operating system for supply chain teams
-              </h1>
-              <p className="text-lg sm:text-xl lg:text-2xl text-gray-600 leading-relaxed max-w-xl">
-                Easy to use data-cleaning, RFQ orchestration, and cost analysis
-                tools to turn supply chain into your advantage
-              </p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium text-black leading-tight">{localize("The operating system for supply chain teams")}</h1>
+              <p className="text-lg sm:text-xl lg:text-2xl text-gray-600 leading-relaxed max-w-xl">{localize("Easy to use data-cleaning, RFQ orchestration, and cost analysis tools to turn supply chain into your advantage")}</p>
 
               {/* Buttons */}
               <div className="flex flex-col items-start gap-4 pt-4">
@@ -48,9 +46,7 @@ export default function Hero() {
                 <button
                   onClick={scrollToDetails}
                   className="inline-flex items-center gap-2 text-gray-600 hover:text-black transition-colors text-base font-medium"
-                >
-                  Explore product
-                  <svg
+                >{localize("Explore product")}<svg
                     className="w-4 h-4"
                     fill="none"
                     stroke="currentColor"
@@ -71,7 +67,7 @@ export default function Hero() {
             <div className="flex-1 lg:flex-[1.5] ml-12">
               <Image
                 src="/hero/hero_img.png"
-                alt="Aerium supply chain platform"
+                alt={localize("Aerium supply chain platform")}
                 width={1500}
                 height={1125}
                 className="object-contain w-full h-auto scale-125 lg:scale-150"

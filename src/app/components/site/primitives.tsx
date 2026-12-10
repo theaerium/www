@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import Link from "next/link";
 import React from "react";
 
@@ -34,13 +36,13 @@ export function SiteButton({
         style={style}
         {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
       >
-        {children}
+        <TranslatedText>{children}</TranslatedText>
       </a>
     );
   }
   return (
     <Link href={href} className={cls} style={style}>
-      {children}
+      <TranslatedText>{children}</TranslatedText>
     </Link>
   );
 }
@@ -56,7 +58,7 @@ export function Eyebrow({
 }) {
   return (
     <span className={`site-eyebrow ${className}`} style={style}>
-      {children}
+      <TranslatedText>{children}</TranslatedText>
     </span>
   );
 }
@@ -77,7 +79,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={`site-section ${className}`} style={style}>
-      {container ? <div className="site-container">{children}</div> : children}
+      {container ? <div className="site-container"><TranslatedText>{children}</TranslatedText></div> : children}
     </section>
   );
 }

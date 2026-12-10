@@ -1,9 +1,12 @@
 'use client';
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useState } from 'react';
 import InfoCard from './InfoCard';
 
 export default function InfoCardContainer() {
+  const { t: localize } = useLanguage();
   const [lastHoveredIndex, setLastHoveredIndex] = useState<number>(0);
 
   const handleCardHover = (index: number) => {
@@ -15,8 +18,8 @@ export default function InfoCardContainer() {
       {/* Mobile Layout - Stacked Cards */}
       <div className="block lg:hidden space-y-4">
         <InfoCard
-          title="Deposit"
-          description="Deposit pictures of items you're ready to part with"
+          title={localize("Deposit")}
+          description={localize("Deposit pictures of items you're ready to part with")}
           backgroundImage="/content/deposit.png"
           type="mentor"
           onHover={() => handleCardHover(0)}
@@ -27,8 +30,8 @@ export default function InfoCardContainer() {
         />
         
         <InfoCard
-          title="Spend"
-          description="Spend with your Aerium Mastercard anywhere Mastercard is accepted"
+          title={localize("Spend")}
+          description={localize("Spend with your Aerium Mastercard anywhere Mastercard is accepted")}
           backgroundImage="/content/spend.png"
           type="student"
           onHover={() => handleCardHover(1)}
@@ -42,8 +45,8 @@ export default function InfoCardContainer() {
       {/* Desktop Layout - Animated Cards */}
       <div className="hidden lg:block relative h-[500px] overflow-hidden">
         <InfoCard
-          title="Deposit"
-          description="Deposit pictures of items you’re ready to part with"
+          title={localize("Deposit")}
+          description={localize("Deposit pictures of items you’re ready to part with")}
           backgroundImage="/content/deposit.png"
           type="mentor"
           onHover={() => handleCardHover(0)}
@@ -54,8 +57,8 @@ export default function InfoCardContainer() {
         />
         
         <InfoCard
-          title="Spend"
-          description="Spend with your Aerium Mastercard anywhere Mastercard is accepted"
+          title={localize("Spend")}
+          description={localize("Spend with your Aerium Mastercard anywhere Mastercard is accepted")}
           backgroundImage="/content/spend.png"
           type="student"
           onHover={() => handleCardHover(1)}

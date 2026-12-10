@@ -1,3 +1,6 @@
+
+import { LocalizedElement } from "@/lib/i18n/localized-element";
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "./components/site/SiteShell";
@@ -165,12 +168,9 @@ export default function HomePage() {
 
       <section className="b-graph">
         <div className="b-wrap b-graph-copy" data-reveal="stagger">
-          <div className="b-eyebrow">Grow or fall behind</div>
-          <h2 className="b-h2">More AI, more silos, less return</h2>
-          <p className="b-lede">
-            Each new tool adds another island of data. Without a way to connect it, AI spend generates negative ROI. Aerium is the
-            layer that makes it pay off.
-          </p>
+          <div className="b-eyebrow"><TranslatedText>{"Grow or fall behind"}</TranslatedText></div>
+          <h2 className="b-h2"><TranslatedText>{"More AI, more silos, less return"}</TranslatedText></h2>
+          <p className="b-lede"><TranslatedText>{"Each new tool adds another island of data. Without a way to connect it, AI spend generates negative ROI. Aerium is the layer that makes it pay off."}</TranslatedText></p>
         </div>
         <ContextGraph />
       </section>
@@ -211,16 +211,14 @@ export default function HomePage() {
       <IndustriesSection />
 
       <section id="customer-story" className="b-story">
-        <div className="b-story-photo" data-reveal="mask" role="img" aria-label="Ward Industrials leadership on the shop floor" />
+        <LocalizedElement><div className="b-story-photo" data-reveal="mask" role="img" aria-label="Ward Industrials leadership on the shop floor" /></LocalizedElement>
         <div className="b-story-copy">
           <div className="b-story-copy-inner" data-reveal="stagger">
-            <div className="b-eyebrow">Customer story</div>
-            <blockquote className="b-story-quote">
-              “Aerium’s workforce is already automating 90% of the work we need to do.”
-            </blockquote>
+            <div className="b-eyebrow"><TranslatedText>{"Customer story"}</TranslatedText></div>
+            <blockquote className="b-story-quote"><TranslatedText>{"“Aerium’s workforce is already automating 90% of the work we need to do.”"}</TranslatedText></blockquote>
             <div className="b-story-attribution">
-              <strong>Michael Ward</strong>
-              <span>President, Ward Industrials</span>
+              <strong><TranslatedText>{"Michael Ward"}</TranslatedText></strong>
+              <span><TranslatedText>{"President, Ward Industrials"}</TranslatedText></span>
             </div>
             <dl className="b-story-stats">
               {STORY_STATS.map((stat) => (
@@ -228,7 +226,7 @@ export default function HomePage() {
                   <dt>
                     <CountUp value={stat.value} />
                   </dt>
-                  <dd>{stat.label}</dd>
+                  <dd><TranslatedText>{stat.label}</TranslatedText></dd>
                 </div>
               ))}
             </dl>
@@ -250,15 +248,10 @@ export default function HomePage() {
       <section id="security" className="b-section b-stone">
         <div className="b-wrap b-security">
           <div className="b-security-copy" data-reveal="stagger">
-            <div className="b-eyebrow">Security</div>
-            <h2 className="b-h2">Enterprise-grade security, wherever your data lives</h2>
-            <p className="b-body-copy">
-              You keep full ownership of your data and models. Host in Canada or the US, or run Aerium on-prem or in your
-              own cloud. Your data is never used to train anyone else’s models.
-            </p>
-            <Link href={routes.security} className="b-arrow-link">
-              More about security
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <div className="b-eyebrow"><TranslatedText>{"Security"}</TranslatedText></div>
+            <h2 className="b-h2"><TranslatedText>{"Enterprise-grade security, wherever your data lives"}</TranslatedText></h2>
+            <p className="b-body-copy"><TranslatedText>{"You keep full ownership of your data and models. Host in Canada or the US, or run Aerium on-prem or in your own cloud. Your data is never used to train anyone else’s models."}</TranslatedText></p>
+            <Link href={routes.security} className="b-arrow-link"><TranslatedText>{"More about security"}</TranslatedText><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
@@ -267,10 +260,10 @@ export default function HomePage() {
             {SECURITY_ITEMS.map((item) => (
               <div key={item.title} className="b-security-item">
                 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                  {item.icon}
+                  <TranslatedText>{item.icon}</TranslatedText>
                 </svg>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
+                <h3><TranslatedText>{item.title}</TranslatedText></h3>
+                <p><TranslatedText>{item.body}</TranslatedText></p>
               </div>
             ))}
           </div>

@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import type { Metadata } from "next";
 import SiteShell from "../components/site/SiteShell";
 import { ClosingCta, PhotoHero, RuledColumns, SectionIntro } from "../components/site/sections";
@@ -25,8 +27,8 @@ export default function AboutPage() {
         sub="Our name comes from -arium, a place for. Aerium is where the people who make, move, and maintain things get AI built for their work."
       >
         <div className="b-definition">
-          <span className="b-definition-word">ae·ri·um</span>
-          <span className="b-definition-note">noun, from -arium: a place for</span>
+          <span className="b-definition-word"><TranslatedText>{"ae·ri·um"}</TranslatedText></span>
+          <span className="b-definition-note"><TranslatedText>{"noun, from -arium: a place for"}</TranslatedText></span>
         </div>
       </PhotoHero>
 
@@ -44,17 +46,10 @@ export default function AboutPage() {
       <section className="b-split">
         <div className="b-split-photo" data-reveal="mask" style={{ ["--photo" as string]: "url(/site/pages/about-story.jpg)" }} />
         <div className="b-split-copy" data-reveal="stagger">
-          <div className="b-eyebrow">Our story</div>
-          <h2 className="b-h2">Built with industrials</h2>
-          <p className="b-lede">
-            Manufacturers and distributors run on knowledge that lives in people’s heads, inboxes, and spreadsheets.
-            General-purpose AI is of little use until it understands their equipment, their margins, and their customers.
-          </p>
-          <p className="b-lede">
-            So our engineers go on site. They learn how the work actually flows, connect every system that holds it, and
-            deploy an AI workforce grounded in each customer’s context, one that takes real work off people’s plates and
-            helps their teams win.
-          </p>
+          <div className="b-eyebrow"><TranslatedText>{"Our story"}</TranslatedText></div>
+          <h2 className="b-h2"><TranslatedText>{"Built with industrials"}</TranslatedText></h2>
+          <p className="b-lede"><TranslatedText>{"Manufacturers and distributors run on knowledge that lives in people’s heads, inboxes, and spreadsheets. General-purpose AI is of little use until it understands their equipment, their margins, and their customers."}</TranslatedText></p>
+          <p className="b-lede"><TranslatedText>{"So our engineers go on site. They learn how the work actually flows, connect every system that holds it, and deploy an AI workforce grounded in each customer’s context, one that takes real work off people’s plates and helps their teams win."}</TranslatedText></p>
         </div>
       </section>
 

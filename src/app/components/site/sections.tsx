@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import Link from "next/link";
 import RollLabel from "./RollLabel";
 import SplitWords from "./SplitWords";
@@ -42,7 +44,7 @@ export function PlusMinus({ open }: { open: boolean }) {
 export function ArrowLink({ href, children, external = false }: { href: string; children: React.ReactNode; external?: boolean }) {
   return (
     <SiteLink href={href} className="b-underline-link">
-      <span>{children}</span>
+      <span><TranslatedText>{children}</TranslatedText></span>
       {external ? <ExternalIcon /> : <ArrowIcon />}
     </SiteLink>
   );
@@ -52,10 +54,10 @@ export function SectionIntro({ eyebrow, title, lede }: { eyebrow: string; title:
   return (
     <div className="b-intro" data-reveal="stagger">
       <div className="b-intro-heading">
-        <div className="b-eyebrow">{eyebrow}</div>
-        <h2 className="b-h2">{title}</h2>
+        <div className="b-eyebrow"><TranslatedText>{eyebrow}</TranslatedText></div>
+        <h2 className="b-h2"><TranslatedText>{title}</TranslatedText></h2>
       </div>
-      {lede && <div className="b-lede b-intro-lede">{lede}</div>}
+      {lede && <div className="b-lede b-intro-lede"><TranslatedText>{lede}</TranslatedText></div>}
     </div>
   );
 }
@@ -65,9 +67,9 @@ export function RuledColumns({ items, numbered = false }: { items: { title: stri
     <div className="b-ruled-cols" data-reveal="stagger" style={{ ["--cols" as string]: items.length }}>
       {items.map((item, i) => (
         <div key={item.title} className="b-ruled-col">
-          {numbered && <span className="b-ruled-num">{i + 1}</span>}
-          <h3>{item.title}</h3>
-          <p>{item.body}</p>
+          {numbered && <span className="b-ruled-num"><TranslatedText>{i + 1}</TranslatedText></span>}
+          <h3><TranslatedText>{item.title}</TranslatedText></h3>
+          <p><TranslatedText>{item.body}</TranslatedText></p>
         </div>
       ))}
     </div>
@@ -103,8 +105,8 @@ export function PhotoHero({ image, title, sub, children }: { image: string; titl
         <h1 className="b-page-hero-title">
           <SplitWords text={title} />
         </h1>
-        {sub && <p className="b-hero-sub">{sub}</p>}
-        {children && <div className="b-page-hero-extra">{children}</div>}
+        {sub && <p className="b-hero-sub"><TranslatedText>{sub}</TranslatedText></p>}
+        {children && <div className="b-page-hero-extra"><TranslatedText>{children}</TranslatedText></div>}
       </div>
     </section>
   );
@@ -134,18 +136,18 @@ export function GrainHeader({
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M13 8H3M6 4L2 8l4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
             </svg>
-            {back.label}
+            <TranslatedText>{back.label}</TranslatedText>
           </Link>
         )}
         <div className="b-header-row">
           <div className={`b-header-main b-header-main-${size}`}>
-            {eyebrow && <div className="b-header-eyebrow">{eyebrow}</div>}
+            {eyebrow && <div className="b-header-eyebrow"><TranslatedText>{eyebrow}</TranslatedText></div>}
             <h1 className="b-header-title">
               <SplitWords text={title} />
             </h1>
-            {children}
+            <TranslatedText>{children}</TranslatedText>
           </div>
-          {aside && <div className="b-header-aside">{aside}</div>}
+          {aside && <div className="b-header-aside"><TranslatedText>{aside}</TranslatedText></div>}
         </div>
       </div>
     </section>
@@ -157,12 +159,12 @@ export function PressSection({ tone = "white" }: { tone?: "white" | "stone" }) {
     <section className={`b-section b-${tone}`}>
       <div className="b-wrap b-intro b-intro-flush" data-reveal="stagger">
         <div className="b-intro-heading">
-          <div className="b-eyebrow">Press and media</div>
-          <h2 className="b-h2">Writing about Aerium?</h2>
+          <div className="b-eyebrow"><TranslatedText>{"Press and media"}</TranslatedText></div>
+          <h2 className="b-h2"><TranslatedText>{"Writing about Aerium?"}</TranslatedText></h2>
         </div>
         <div className="b-intro-lede b-press-copy">
-          <p className="b-lede">For interviews, speaking requests, and media inquiries, write to the founders.</p>
-          <ArrowLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</ArrowLink>
+          <p className="b-lede"><TranslatedText>{"For interviews, speaking requests, and media inquiries, write to the founders."}</TranslatedText></p>
+          <ArrowLink href={`mailto:${CONTACT_EMAIL}`}><TranslatedText>{CONTACT_EMAIL}</TranslatedText></ArrowLink>
         </div>
       </div>
     </section>

@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useId, useState } from "react";
 import { PlusMinus } from "../sections";
@@ -7,6 +9,7 @@ export type FaqEntry = { question: string; answer: string };
 
 /** Each question opens and closes on its own, so readers can compare answers side by side. */
 export default function FaqAccordion({ entries }: { entries: FaqEntry[] }) {
+  const { t: localize } = useLanguage();
   const [openQuestions, setOpenQuestions] = useState<Set<string>>(new Set());
   const idPrefix = useId();
 
@@ -32,12 +35,12 @@ export default function FaqAccordion({ entries }: { entries: FaqEntry[] }) {
               aria-controls={panelId}
               onClick={() => toggle(entry.question)}
             >
-              <span>{entry.question}</span>
+              <span>{localize(entry.question)}</span>
               <PlusMinus open={open} />
             </button>
             <div id={panelId} className={`b-accordion-panel ${open ? "is-open" : ""}`} role="region">
               <div className="b-accordion-panel-inner">
-                <p>{entry.answer}</p>
+                <p>{localize(entry.answer)}</p>
               </div>
             </div>
           </div>

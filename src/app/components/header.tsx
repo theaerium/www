@@ -1,7 +1,10 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import LanguageSelector from "./site/LanguageSelector";
 import Image from "next/image";
 import AeriumLogoSvg from "@/components/AeriumLogo_no_background.svg";
 import Button from "./button";
@@ -36,6 +39,7 @@ export default function Header() {
 }
 
 function HeaderInner() {
+  const { t: localize } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showBanner, setShowBanner] = useState(true);
   const [headerVisible, setHeaderVisible] = useState(true);
@@ -87,12 +91,7 @@ function HeaderInner() {
             "max-height 0.3s ease, padding 0.3s ease, border-bottom-width 0.3s ease",
         }}
       >
-        <span>
-          *** Aerium &mdash; AI Supply Chain Intelligence for Manufacturers and
-          Distributors &mdash; Monitor Prices &bull; Automate Purchasing &bull;
-          Identify Savings &mdash; Book a Demo Today &mdash; Trusted by
-          Industrial Manufacturers Across North America ***
-        </span>
+        <span>{localize("*** Aerium — AI Supply Chain Intelligence for Manufacturers and Distributors — Monitor Prices • Automate Purchasing • Identify Savings — Book a Demo Today — Trusted by Industrial Manufacturers Across North America ***")}</span>
       </div>
 
       {/* Main header bar */}
@@ -116,7 +115,7 @@ function HeaderInner() {
               >
                 <Image
                   src={AeriumLogoSvg}
-                  alt="Aerium logo"
+                  alt={localize("Aerium logo")}
                   width={52}
                   height={52}
                 />
@@ -128,15 +127,11 @@ function HeaderInner() {
                     fontFamily: "var(--font-display)",
                     color: "#390007",
                   }}
-                >
-                  Aerium
-                </h1>
+                >{localize("Aerium")}</h1>
                 <p
                   className="text-xs tracking-widest uppercase"
                   style={{ color: "#FD870B" }}
-                >
-                  Supply Chain Intelligence
-                </p>
+                >{localize("Supply Chain Intelligence")}</p>
               </div>
             </Link>
 
@@ -172,6 +167,7 @@ function HeaderInner() {
               </button>
             </div>
 
+            <LanguageSelector />
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center">
               <Link href="/demo">
@@ -225,7 +221,7 @@ function HeaderInner() {
                   fontFamily: "var(--font-display)",
                 }}
               >
-                {item.label}
+                {localize(item.label)}
               </Link>
             ))}
             <div

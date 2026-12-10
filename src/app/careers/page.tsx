@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "../components/site/SiteShell";
@@ -55,14 +57,14 @@ export default function CareersPage() {
               <div key={role.slug} className="b-role-row">
                 <div className="b-role-row-main">
                   <div className="b-role-row-title">
-                    <Link href={rolePath(role.slug)}>{role.title}</Link>
+                    <Link href={rolePath(role.slug)}><TranslatedText>{role.title}</TranslatedText></Link>
                   </div>
-                  <p className="b-body-copy">{role.summary}</p>
+                  <p className="b-body-copy"><TranslatedText>{role.summary}</TranslatedText></p>
                 </div>
                 <div className="b-role-row-meta">
                   <div>
-                    <div className="b-role-row-team">{role.team}</div>
-                    <div className="b-role-row-detail">{role.availability}</div>
+                    <div className="b-role-row-team"><TranslatedText>{role.team}</TranslatedText></div>
+                    <div className="b-role-row-detail"><TranslatedText>{role.availability}</TranslatedText></div>
                   </div>
                   <Link href={rolePath(role.slug)} className="b-btn b-btn-burgundy b-btn-small">
                     <RollLabel>View role</RollLabel>
@@ -73,10 +75,10 @@ export default function CareersPage() {
             ))}
             <div className="b-role-row b-role-row-open">
               <div>
-                <div className="b-role-row-title">Don’t see your role?</div>
-                <p className="b-body-copy">We hire ahead of the org chart for exceptional people. Tell us what you would build.</p>
+                <div className="b-role-row-title"><TranslatedText>{"Don’t see your role?"}</TranslatedText></div>
+                <p className="b-body-copy"><TranslatedText>{"We hire ahead of the org chart for exceptional people. Tell us what you would build."}</TranslatedText></p>
               </div>
-              <ArrowLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</ArrowLink>
+              <ArrowLink href={`mailto:${CONTACT_EMAIL}`}><TranslatedText>{CONTACT_EMAIL}</TranslatedText></ArrowLink>
             </div>
           </div>
         </div>

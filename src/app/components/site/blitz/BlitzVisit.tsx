@@ -1,6 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { TranslatedText } from "@/lib/i18n/translated-text";
+import { useLanguage } from "@/lib/i18n/language";
+
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { Ghost, MiniMark, MiniStack, Plate, PLATE } from "./plates";
 import { BlitzQuotes, BuildCard, DrawingCard, ReviewCard } from "./cards";
 
@@ -65,16 +75,42 @@ const MOMENTS: Moment[] = [
 const MARK_SCALE = 130 / PLATE.hw;
 const RUN_SCALE = 0.92;
 const STEPS = [
-  { plates: [[604, 412, 1], [604, 244, 0], [604, 126, 0]], ghosts: [0, 1, 1], gx: 604, connector: [774, 412, 804] },
-  { plates: [[604, 412, 1], [604, 294, 1], [604, 126, 0]], ghosts: [0, 0, 1], gx: 604, connector: [774, 294, 804] },
   {
-    plates: [[480, 412, 1, RUN_SCALE], [480, 294, 1, RUN_SCALE], [480, 176, 1, RUN_SCALE]],
+    plates: [
+      [604, 412, 1],
+      [604, 244, 0],
+      [604, 126, 0],
+    ],
+    ghosts: [0, 1, 1],
+    gx: 604,
+    connector: [774, 412, 804],
+  },
+  {
+    plates: [
+      [604, 412, 1],
+      [604, 294, 1],
+      [604, 126, 0],
+    ],
+    ghosts: [0, 0, 1],
+    gx: 604,
+    connector: [774, 294, 804],
+  },
+  {
+    plates: [
+      [480, 412, 1, RUN_SCALE],
+      [480, 294, 1, RUN_SCALE],
+      [480, 176, 1, RUN_SCALE],
+    ],
     ghosts: [0, 0, 0],
     gx: 480,
     connector: [480 + PLATE.hw * RUN_SCALE, 176, 664],
   },
   {
-    plates: [[542, 357, 1, MARK_SCALE], [542, 300, 1, MARK_SCALE], [542, 243, 1, MARK_SCALE]],
+    plates: [
+      [542, 357, 1, MARK_SCALE],
+      [542, 300, 1, MARK_SCALE],
+      [542, 243, 1, MARK_SCALE],
+    ],
     ghosts: [0, 0, 0],
     gx: 542,
     connector: null,
@@ -94,17 +130,18 @@ const PANEL_MAX = 760;
 const STEP_VH = 70;
 
 function Copy({ m }: { m: Moment }) {
+  const { t: localize } = useLanguage();
   return (
     <>
-      <h3 className="bz-copy-title">{m.title}</h3>
-      <p className="bz-copy-body">{m.body}</p>
-      {m.extra && <p className="bz-copy-body">{m.extra}</p>}
+      <h3 className="bz-copy-title">{localize(m.title)}</h3>
+      <p className="bz-copy-body">{localize(m.body)}</p>
+      {m.extra && <p className="bz-copy-body">{localize(m.extra)}</p>}
       {m.rows && (
         <div className="bz-rows">
           {m.rows.map(([title, sub]) => (
             <div key={title}>
-              <strong>{title}</strong>
-              <span>{sub}</span>
+              <strong>{localize(title)}</strong>
+              <span>{localize(sub)}</span>
             </div>
           ))}
         </div>
@@ -114,6 +151,7 @@ function Copy({ m }: { m: Moment }) {
 }
 
 export default function BlitzVisit() {
+  const { t: localize } = useLanguage();
   const [step, setStep] = useState(0);
   // Stage scale and its offset inside the panel, all computed here so placement never depends on stylesheet timing.
   const [fit, setFit] = useState({ scale: 1, height: STAGE_H, x: 0, y: 0 });
@@ -132,7 +170,9 @@ export default function BlitzVisit() {
       const travel = rect.height - window.innerHeight;
       if (travel <= 0) return;
       const progress = Math.min(1, Math.max(0, -rect.top / travel));
-      setStep(Math.min(MOMENTS.length - 1, Math.floor(progress * MOMENTS.length)));
+      setStep(
+        Math.min(MOMENTS.length - 1, Math.floor(progress * MOMENTS.length)),
+      );
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -156,7 +196,10 @@ export default function BlitzVisit() {
       const tabs = tabsRef.current?.offsetHeight ?? 0;
       const room = window.innerHeight - PIN_TOP - tabs - TAB_GAP - PIN_BOTTOM;
       const height = Math.min(PANEL_MAX, room);
-      const scale = Math.max(0.6, Math.min(1, box.clientWidth / STAGE_W, height / STAGE_H));
+      const scale = Math.max(
+        0.6,
+        Math.min(1, box.clientWidth / STAGE_W, height / STAGE_H),
+      );
       const panel = Math.max(height, STAGE_H * scale);
       setFit({
         scale,
@@ -168,6 +211,7 @@ export default function BlitzVisit() {
     fit();
     const observer = new ResizeObserver(fit);
     if (pinnedRef.current) observer.observe(pinnedRef.current);
+    if (tabsRef.current) observer.observe(tabsRef.current);
     window.addEventListener("resize", fit);
     return () => {
       observer.disconnect();
@@ -181,17 +225,25 @@ export default function BlitzVisit() {
     if (!track) return;
     const top = track.getBoundingClientRect().top + window.scrollY;
     const travel = track.offsetHeight - window.innerHeight;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: top + (travel * (index + 0.5)) / MOMENTS.length, behavior: reduce ? "auto" : "smooth" });
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({
+      top: top + (travel * (index + 0.5)) / MOMENTS.length,
+      behavior: reduce ? "auto" : "smooth",
+    });
   }, []);
 
   const onTabKey = (event: React.KeyboardEvent) => {
-    const delta = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    const delta =
+      event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     if (!delta) return;
     event.preventDefault();
     const next = (step + delta + MOMENTS.length) % MOMENTS.length;
     goTo(next);
-    tabsRef.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[next]?.focus();
+    tabsRef.current
+      ?.querySelectorAll<HTMLButtonElement>("[role=tab]")
+      [next]?.focus();
   };
 
   const s = STEPS[step];
@@ -199,19 +251,37 @@ export default function BlitzVisit() {
   return (
     <section className="bz-visit" id="how-it-works">
       <div className="b-wrap bz-visit-intro" data-reveal="stagger">
-        <div className="b-eyebrow">Why Aerium Accelerate works</div>
-        <h2 className="b-h2">By the last day, your team runs it</h2>
-        <p className="b-lede">Aerium engineers will visit your team on site to build with your people and deploy a real solution.</p>
+        <div className="b-eyebrow">
+          <TranslatedText>{"Why Aerium Accelerate works"}</TranslatedText>
+        </div>
+        <h2 className="b-h2">
+          <TranslatedText>
+            {"By the last day, your team runs it"}
+          </TranslatedText>
+        </h2>
+        <p className="b-lede">
+          <TranslatedText>
+            {
+              "Aerium engineers will visit your team on site to build with your people and deploy a real solution."
+            }
+          </TranslatedText>
+        </p>
       </div>
 
       {/* Desktop: headings and stage stay pinned while scrolling advances the steps. */}
-      <div className="bz-track" ref={trackRef} style={{ height: `calc(100svh + ${STEP_VH * (MOMENTS.length - 1)}svh)` }}>
+      <div
+        className="bz-track"
+        ref={trackRef}
+        style={{
+          height: `calc(100svh + ${STEP_VH * (MOMENTS.length - 1)}svh)`,
+        }}
+      >
         <div className="bz-sticky">
           <div className="b-wrap bz-pinned" ref={pinnedRef}>
             <div
               className="bz-tabs"
               role="tablist"
-              aria-label="The visit, step by step"
+              aria-label={localize("The visit, step by step")}
               ref={tabsRef}
               onKeyDown={onTabKey}
             >
@@ -228,8 +298,8 @@ export default function BlitzVisit() {
                   onClick={() => goTo(i)}
                 >
                   <span className="bz-tab-num">{i + 1} /</span>
-                  <span className="bz-tab-title">{m.title}</span>
-                  <span className="bz-tab-when">{m.when}</span>
+                  <span className="bz-tab-title">{localize(m.title)}</span>
+                  <span className="bz-tab-when">{localize(m.when)}</span>
                 </button>
               ))}
             </div>
@@ -237,11 +307,29 @@ export default function BlitzVisit() {
             <div className="bz-stage-fit" style={{ height: fit.height }}>
               <div
                 className={`bz-stage bz-step-${step + 1}`}
-                style={{ left: fit.x, top: fit.y, transform: `scale(${fit.scale})`, transformOrigin: "0 0" }}
+                style={{
+                  left: fit.x,
+                  top: fit.y,
+                  transform: `scale(${fit.scale})`,
+                  transformOrigin: "0 0",
+                }}
               >
-                <svg className="bz-plates" width={STAGE_W} height={STAGE_H} viewBox={`0 0 ${STAGE_W} ${STAGE_H}`} aria-hidden="true">
+                <svg
+                  className="bz-plates"
+                  width={STAGE_W}
+                  height={STAGE_H}
+                  viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}
+                  aria-hidden="true"
+                >
                   {SLOT_Y.map((y, i) => (
-                    <g key={`ghost-${i}`} className="bz-anim" style={{ transform: `translate(${s.gx}px, ${y}px)`, opacity: s.ghosts[i] }}>
+                    <g
+                      key={`ghost-${i}`}
+                      className="bz-anim"
+                      style={{
+                        transform: `translate(${s.gx}px, ${y}px)`,
+                        opacity: s.ghosts[i],
+                      }}
+                    >
                       <Ghost />
                     </g>
                   ))}
@@ -249,13 +337,21 @@ export default function BlitzVisit() {
                     <g
                       key={`plate-${i}`}
                       className="bz-anim bz-plate"
-                      style={{ transform: `translate(${p[0]}px, ${p[1]}px) scale(${p[3] ?? 1})`, opacity: p[2] }}
+                      style={{
+                        transform: `translate(${p[0]}px, ${p[1]}px) scale(${p[3] ?? 1})`,
+                        opacity: p[2],
+                      }}
                     >
                       <Plate index={i} />
                     </g>
                   ))}
                   {s.connector && (
-                    <g className="bz-anim" style={{ transform: `translate(${s.connector[0]}px, ${s.connector[1]}px)` }}>
+                    <g
+                      className="bz-anim"
+                      style={{
+                        transform: `translate(${s.connector[0]}px, ${s.connector[1]}px)`,
+                      }}
+                    >
                       <path
                         d={`M6 0H${s.connector[2] - s.connector[0]}`}
                         fill="none"
@@ -299,10 +395,10 @@ export default function BlitzVisit() {
           <article key={m.title} className="bz-moment">
             <div className="bz-moment-top">
               <span className="bz-tab-num">{i + 1} /</span>
-              <span className="bz-tab-when">{m.when}</span>
+              <span className="bz-tab-when">{localize(m.when)}</span>
             </div>
-            <h3 className="bz-moment-title">{m.title}</h3>
-            <p className="bz-moment-body">{m.body}</p>
+            <h3 className="bz-moment-title">{localize(m.title)}</h3>
+            <p className="bz-moment-body">{localize(m.body)}</p>
             <div className="bz-moment-visual">
               {i < 3 ? <MiniStack placed={i + 1} /> : <MiniMark />}
               {m.card}

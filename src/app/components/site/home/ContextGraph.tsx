@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
@@ -6,6 +8,7 @@ import { Line2 } from "three/examples/jsm/lines/Line2.js";
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import {
+  graphNodeLabel,
   AGENTS,
   ARTBOARD,
   CURATED_PATHS,
@@ -144,12 +147,12 @@ function pathForNode(nodeId: string, currentPath: number) {
 }
 
 export default function ContextGraph() {
+  const { language, t: localize } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const labelRefs = useRef(new Map<string, HTMLDivElement>());
   const calloutRef = useRef<HTMLDivElement>(null);
   const [activePath, setActivePath] = useState(0);
   const activePathRef = useRef(0);
-  const [webglFailed, setWebglFailed] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -159,8 +162,9 @@ export default function ContextGraph() {
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
     } catch {
-      setWebglFailed(true);
-      return;
+      // Keep the fallback in the same DOM lifecycle as the WebGL canvas.
+      container.classList.add("is-static");
+      return () => container.classList.remove("is-static");
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x000000, 0);
@@ -365,7 +369,7 @@ export default function ContextGraph() {
       }
       const segments = highlightSegments.data.array as Float32Array;
       const sample = new THREE.Vector3();
-      let previous = stops[0].clone();
+      const previous = stops[0].clone();
       let leg = 0;
       for (let s = 1; s <= PATH_SAMPLES; s++) {
         const f = s / PATH_SAMPLES;
@@ -492,8 +496,11 @@ export default function ContextGraph() {
         const radius = node.kind === "entity" ? 70 : 22;
         let distance = Math.hypot(pointer.x - pos.x, pointer.y - pos.y);
         if (label && node.kind !== "entity") {
-          const labelLeft = pos.x + 10;
-          if (pointer.x >= labelLeft && pointer.x <= labelLeft + label.offsetWidth && Math.abs(pointer.y - pos.y) < 12) distance = 0;
+          const bounds = label.getBoundingClientRect();
+          const canvasBounds = container.getBoundingClientRect();
+          const x = pointer.x + canvasBounds.left;
+          const y = pointer.y + canvasBounds.top;
+          if (x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom) distance = 0;
         }
         if (distance < radius && distance < bestDistance) {
           best = id;
@@ -657,7 +664,15 @@ export default function ContextGraph() {
           labelPos = pos;
         }
         screen.set(node.id, pos);
-        el.style.transform = `translate3d(${labelPos.x.toFixed(1)}px, ${labelPos.y.toFixed(1)}px, 0)`;
+        // Text can grow when translated. Keep its entire box in the canvas,
+        // including the span's centred/offset anchor and hover displacement.
+        const labelWidth = el.offsetWidth;
+        const labelHeight = el.offsetHeight;
+        const offsetX = cluster ? -labelWidth / 2 : node.id === hoveredId ? 14 : 10;
+        const offsetY = cluster ? -labelHeight - 6 : -labelHeight / 2;
+        const x = Math.min(Math.max(labelPos.x, 8 - offsetX), layout.width - 8 - labelWidth - offsetX);
+        const y = Math.min(Math.max(labelPos.y, 8 - offsetY), layout.height - 8 - labelHeight - offsetY);
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
         const stopIndex = activeNodes.indexOf(node.id);
         el.classList.toggle("is-active", stopIndex >= 0 && progress + 0.001 >= stopFractions[stopIndex]);
         el.classList.toggle("is-hovered", node.id === hoveredId);
@@ -708,27 +723,24 @@ export default function ContextGraph() {
   const path = CURATED_PATHS[activePath];
 
   return (
-    <div ref={containerRef} className={`b-graph-canvas ${webglFailed ? "is-static" : ""}`}>
-      {!webglFailed &&
-        LABELLED_NODES.map((node) => (
-          <div
-            key={node.id}
-            ref={(el) => {
-              if (el) labelRefs.current.set(node.id, el);
-              else labelRefs.current.delete(node.id);
-            }}
-            className={`b-graph-label b-graph-label-${node.kind}`}
-            aria-hidden="true"
-          >
-            <span>{node.label}</span>
-          </div>
-        ))}
-      {!webglFailed && (
-        <div ref={calloutRef} className="b-graph-callout" aria-live="polite">
-          <strong>{path.title}</strong>
-          <span>{path.body}</span>
+    <div ref={containerRef} className="b-graph-canvas">
+      {LABELLED_NODES.map((node) => (
+        <div
+          key={node.id}
+          ref={(el) => {
+            if (el) labelRefs.current.set(node.id, el);
+            else labelRefs.current.delete(node.id);
+          }}
+          className={`b-graph-label b-graph-label-${node.kind}`}
+          aria-hidden="true"
+        >
+          <span>{graphNodeLabel(node, language)}</span>
         </div>
-      )}
+      ))}
+      <div ref={calloutRef} className="b-graph-callout" aria-live="polite">
+        <strong>{localize(path.title)}</strong>
+        <span>{localize(path.body)}</span>
+      </div>
     </div>
   );
 }

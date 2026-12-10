@@ -1,7 +1,10 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { PlusMinus, SiteLink } from "../sections";
 import { useEffect, useRef, useState } from "react";
+import LocalizedScreenshot from "./LocalizedScreenshot";
 
 export type ShowcaseItem = {
   /** Opens this item when the URL hash is `#<section id>-<slug>`. */
@@ -40,6 +43,7 @@ export default function Showcase({
   /** Screenshot frame proportions, in px; the frame scales with the column. */
   frame: { width: number; height: number };
 }) {
+  const { t: localize } = useLanguage();
   const [openIndex, setOpenIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -65,8 +69,8 @@ export default function Showcase({
     <section id={id} ref={sectionRef} className={`b-showcase b-showcase-media-${mediaSide}`}>
       <div className="b-showcase-copy">
         <div className="b-showcase-copy-inner" data-reveal="stagger">
-          <div className="b-eyebrow">{eyebrow}</div>
-          <h2 className="b-h2 b-showcase-title">{title}</h2>
+          <div className="b-eyebrow">{localize(eyebrow)}</div>
+          <h2 className="b-h2 b-showcase-title">{localize(title)}</h2>
           <div className="b-accordion">
             {items.map((item, i) => {
               const open = i === openIndex;
@@ -80,15 +84,13 @@ export default function Showcase({
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(i)}
                   >
-                    <span>{item.title}</span>
+                    <span>{localize(item.title)}</span>
                     <PlusMinus open={open} />
                   </button>
                   <div id={panelId} className={`b-accordion-panel ${open ? "is-open" : ""}`} role="region">
                     <div className="b-accordion-panel-inner">
-                      <p>{item.body}</p>
-                      <SiteLink href={item.href} className="b-text-link" tabIndex={open ? 0 : -1}>
-                        Learn more
-                      </SiteLink>
+                      <p>{localize(item.body)}</p>
+                      <SiteLink href={item.href} className="b-text-link" tabIndex={open ? 0 : -1}>{localize("Learn more")}</SiteLink>
                     </div>
                   </div>
                 </div>
@@ -113,12 +115,11 @@ export default function Showcase({
           {shots.map((shot) => {
             const visible = shot.image === active.image;
             return (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <LocalizedScreenshot
                 key={shot.image}
                 src={shot.image}
-                alt={visible ? shot.imageAlt : ""}
-                aria-hidden={!visible}
+                alt={localize(visible ? shot.imageAlt : "")}
+                visible={visible}
                 className={`b-showcase-shot ${visible ? "is-visible" : ""}`}
                 style={{
                   width: `${shot.crop?.width ?? 100}%`,

@@ -1,3 +1,6 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
+import { FormattedDate, FormattedNames } from "@/lib/i18n/formatted-text";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteShell from "../../components/site/SiteShell";
@@ -5,7 +8,7 @@ import RollLabel from "../../components/site/RollLabel";
 import Markdown from "../../components/site/content/Markdown";
 import { GrainHeader, PressSection, SiteLink } from "../../components/site/sections";
 import { routes } from "../../components/site/routes";
-import { formatDate, getArticle, getArticles, readingMinutes } from "@/utils/content";
+import { getArticle, getArticles, readingMinutes } from "@/utils/content";
 
 export const dynamicParams = false;
 
@@ -23,14 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-const joinNames = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
-
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const article = getArticle((await params).slug);
   if (!article) notFound();
 
-  const authorNames = joinNames(article.authors.map((author) => author.name));
-  const byline = [article.authorRole, formatDate(article.date), `${readingMinutes(article.body)} min read`].filter(Boolean).join(" · ");
+  const authorNames = article.authors.map((author) => author.name);
 
   return (
     <SiteShell navOverlay>
@@ -38,12 +38,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className="b-byline">
           <div className="b-avatars" aria-hidden="true">
             {article.authors.map((author) => (
-              <span key={author.name}>{author.initials}</span>
+              <span key={author.name}><TranslatedText>{author.initials}</TranslatedText></span>
             ))}
           </div>
           <div>
-            <div className="b-byline-names">{authorNames}</div>
-            <div className="b-byline-meta">{byline}</div>
+            <div className="b-byline-names"><FormattedNames names={authorNames} /></div>
+            <div className="b-byline-meta">
+              <TranslatedText>{article.authorRole}</TranslatedText>
+              {article.date && <> · <FormattedDate value={article.date} /></>}
+              {" · "}<TranslatedText>{`${readingMinutes(article.body)} min read`}</TranslatedText>
+            </div>
           </div>
         </div>
       </GrainHeader>
@@ -55,8 +59,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             {article.hiringCallout && (
               <aside className="b-article-callout">
                 <div>
-                  <div className="b-role-row-title">We are hiring in Toronto</div>
-                  <p>Forward deployed engineers who take solutions from idea to deployment.</p>
+                  <div className="b-role-row-title"><TranslatedText>{"We are hiring in Toronto"}</TranslatedText></div>
+                  <p><TranslatedText>{"Forward deployed engineers who take solutions from idea to deployment."}</TranslatedText></p>
                 </div>
                 <SiteLink href={`${routes.careers}#open-roles`} className="b-btn b-btn-burgundy b-btn-small">
                   <RollLabel>See open roles</RollLabel>
@@ -64,10 +68,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </aside>
             )}
             <footer className="b-article-signoff">
-              <div>{authorNames}</div>
+              <div><FormattedNames names={authorNames} /></div>
               <span>
-                {article.authorRole}, Aerium
-              </span>
+                <TranslatedText>{article.authorRole}</TranslatedText><TranslatedText>{", Aerium"}</TranslatedText></span>
             </footer>
           </div>
         </div>

@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { Children, useEffect, useRef, useState } from "react";
 
@@ -22,6 +24,7 @@ export default function ExpandingCards({
   className?: string;
   hashIds?: string[];
 }) {
+  const { t: localize } = useLanguage();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [pinnedIndex, setPinnedIndex] = useState(defaultIndex);
   const activeIndex = hoveredIndex ?? pinnedIndex;
@@ -60,7 +63,7 @@ export default function ExpandingCards({
           onMouseEnter={() => setHoveredIndex(i)}
           onFocus={() => setHoveredIndex(i)}
         >
-          {child}
+          {localize(child)}
         </div>
       ))}
     </div>

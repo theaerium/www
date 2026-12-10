@@ -11,6 +11,7 @@ import {
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
+import { LanguageProvider } from "@/lib/i18n/language";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -125,7 +126,7 @@ export default function RootLayout({
           fontFamily: "'DM Sans', sans-serif",
         }}
       >
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         <Analytics />
         <Script
           id="apollo-tracking"

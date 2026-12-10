@@ -1,10 +1,13 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import Link from "next/link";
 import Button from "./button";
 import { arrowIcon } from "./header";
 
 export default function Footer() {
+  const { t: localize } = useLanguage();
   return (
     <footer style={{ background: "#390007" }}>
       {/* CTA Section */}
@@ -21,9 +24,7 @@ export default function Footer() {
                 fontFamily: "var(--font-display)",
                 color: "#FFFFFF",
               }}
-            >
-              Upgrade Your Supply Chain
-            </h2>
+            >{localize("Upgrade Your Supply Chain")}</h2>
             <div
               className="w-48 mx-auto mt-2"
               style={{ borderTop: "2px solid #FD870B" }}
@@ -33,10 +34,7 @@ export default function Footer() {
           <p
             className="text-lg sm:text-xl text-center max-w-xl mx-auto mb-8 leading-relaxed"
             style={{ color: "#D4A89C" }}
-          >
-            Aerium will help you get ahead, like your best employees help you
-            do.
-          </p>
+          >{localize("Aerium will help you get ahead, like your best employees help you do.")}</p>
 
           <div className="flex justify-center">
             <Link href="/demo">
@@ -70,16 +68,11 @@ export default function Footer() {
                 <h4
                   className="font-bold uppercase tracking-wider text-sm mb-3"
                   style={{ color: "#FFFFFF" }}
-                >
-                  About Aerium
-                </h4>
+                >{localize("About Aerium")}</h4>
                 <p
                   className="text-sm leading-relaxed"
                   style={{ color: "#D4A89C" }}
-                >
-                  The AI supply chain analyst, built for manufacturers and
-                  distributors.
-                </p>
+                >{localize("The AI supply chain analyst, built for manufacturers and distributors.")}</p>
               </div>
             </div>
 
@@ -95,24 +88,18 @@ export default function Footer() {
                 <h4
                   className="font-bold uppercase tracking-wider text-sm mb-3"
                   style={{ color: "#FFFFFF" }}
-                >
-                  Contact Us
-                </h4>
+                >{localize("Contact Us")}</h4>
                 <div className="space-y-2 text-sm">
                   <a
                     href="https://www.linkedin.com/company/aeriumhq"
                     className="block underline"
                     style={{ color: "#D4A89C" }}
-                  >
-                    LinkedIn
-                  </a>
+                  >{localize("LinkedIn")}</a>
                   <a
                     href="mailto:founders@aeriumhq.com"
                     className="block underline"
                     style={{ color: "#D4A89C" }}
-                  >
-                    founders@aeriumhq.com
-                  </a>
+                  >{localize("founders@aeriumhq.com")}</a>
                 </div>
               </div>
             </div>
@@ -122,9 +109,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="text-center text-xs" style={{ color: "#D4A89C" }}>
-          &copy; 2026 Senchi Technologies Inc. All Rights Reserved.
-        </div>
+        <div className="text-center text-xs" style={{ color: "#D4A89C" }}>{localize("© 2026 Senchi Technologies Inc. All Rights Reserved.")}</div>
       </div>
     </footer>
   );

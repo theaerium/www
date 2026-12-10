@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useRef, useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
@@ -40,6 +42,7 @@ export default function CareerItem({
   onToggle,
   isLast = false,
 }: CareerItemProps) {
+  const { t: localize } = useLanguage();
   const [height, setHeight] = useState<number | undefined>(undefined);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -78,19 +81,19 @@ export default function CareerItem({
               color: "#390007",
             }}
           >
-            {title}
+            {localize(title)}
           </span>
           {meta && (
             <div
               className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm"
               style={{ color: "#8C5A50" }}
             >
-              {meta.location && <span>{meta.location}</span>}
-              {meta.department && <span>{meta.department}</span>}
-              {meta.employmentType && <span>{meta.employmentType}</span>}
+              {meta.location && <span>{localize(meta.location)}</span>}
+              {meta.department && <span>{localize(meta.department)}</span>}
+              {meta.employmentType && <span>{localize(meta.employmentType)}</span>}
               {meta.compensation && (
                 <span style={{ color: "#FD870B", fontWeight: 600 }}>
-                  {meta.compensation}
+                  {localize(meta.compensation)}
                 </span>
               )}
             </div>
@@ -107,7 +110,7 @@ export default function CareerItem({
             fontWeight: 700,
           }}
         >
-          {isOpen ? "\u2212" : "+"}
+          {localize(isOpen ? "\u2212" : "+")}
         </div>
       </button>
 
@@ -128,7 +131,7 @@ export default function CareerItem({
                       fontWeight: 600,
                     }}
                   >
-                    {children}
+                    {localize(children)}
                   </h2>
                 ),
                 h3: ({ children }) => (
@@ -140,21 +143,21 @@ export default function CareerItem({
                       fontWeight: 600,
                     }}
                   >
-                    {children}
+                    {localize(children)}
                   </h3>
                 ),
                 p: ({ children }) => (
-                  <p style={{ color: "#6B3030" }}>{children}</p>
+                  <p style={{ color: "#6B3030" }}>{localize(children)}</p>
                 ),
                 ul: ({ children }) => (
-                  <ul className="list-disc pl-6 space-y-1.5">{children}</ul>
+                  <ul className="list-disc pl-6 space-y-1.5">{localize(children)}</ul>
                 ),
                 li: ({ children }) => (
-                  <li style={{ color: "#6B3030" }} className="pl-1">{children}</li>
+                  <li style={{ color: "#6B3030" }} className="pl-1">{localize(children)}</li>
                 ),
                 strong: ({ children }) => (
                   <strong style={{ color: "#390007", fontWeight: 600 }}>
-                    {children}
+                    {localize(children)}
                   </strong>
                 ),
                 a: ({ href, children }) => (
@@ -163,7 +166,7 @@ export default function CareerItem({
                     className="underline"
                     style={{ color: "#FD870B" }}
                   >
-                    {children}
+                    {localize(children)}
                   </a>
                 ),
               }}

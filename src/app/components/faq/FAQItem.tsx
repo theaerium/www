@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useState } from "react";
 
@@ -17,6 +19,7 @@ export default function FAQItem({
   onToggle,
   isLast = false,
 }: FAQItemProps) {
+  const { t: localize } = useLanguage();
   const [isExpanded, setIsExpanded] = useState(isOpen);
 
   const handleToggle = () => {
@@ -45,7 +48,7 @@ export default function FAQItem({
             color: "#390007",
           }}
         >
-          {question}
+          {localize(question)}
         </span>
         <div
           className="flex-shrink-0 w-6 h-6 flex items-center justify-center"
@@ -58,7 +61,7 @@ export default function FAQItem({
             fontWeight: 700,
           }}
         >
-          {isExpanded ? "−" : "+"}
+          {localize(isExpanded ? "−" : "+")}
         </div>
       </button>
 
@@ -71,7 +74,7 @@ export default function FAQItem({
             className="leading-relaxed text-base sm:text-lg"
             style={{ color: "#6B3030" }}
           >
-            {answer}
+            {localize(answer)}
           </p>
         </div>
       )}

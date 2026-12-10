@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
@@ -37,7 +39,13 @@ const teamSizeOptions = [
   { label: "100+", value: 150 },
 ];
 
-function formatCurrency(value: number): string {
+function formatCurrency(value: number, language: "en" | "fr"): string {
+  if (language === "fr") {
+    return new Intl.NumberFormat("fr-CA", {
+      notation: "compact",
+      maximumFractionDigits: value >= 1000000 ? 1 : 0,
+    }).format(value) + "\u00a0$";
+  }
   if (value >= 1000000) {
     return `$${(value / 1000000).toFixed(1)}M`;
   }
@@ -58,6 +66,7 @@ function BubbleSelector({
   selectedIndex,
   onSelect,
 }: BubbleSelectorProps) {
+  const { t: localize } = useLanguage();
   return (
     <div className="flex flex-wrap gap-2">
       {options.map((option, index) => (
@@ -81,7 +90,7 @@ function BubbleSelector({
                 }
           }
         >
-          {option.label}
+          {localize(option.label)}
         </button>
       ))}
     </div>
@@ -89,6 +98,7 @@ function BubbleSelector({
 }
 
 export default function ROICalculator() {
+  const { language, t: localize } = useLanguage();
   const [totalSKUs, setTotalSKUs] = useState(5000);
   const [revenueTierIndex, setRevenueTierIndex] = useState(3);
   const [teamSizeIndex, setTeamSizeIndex] = useState(3);
@@ -134,12 +144,8 @@ export default function ROICalculator() {
             fontFamily: "var(--font-display)",
             color: "#390007",
           }}
-        >
-          Learn What Aeri Can Save You
-        </h2>
-        <p className="text-lg text-center mb-12" style={{ color: "#8C5A50" }}>
-          Estimates based on previous deployments
-        </p>
+        >{localize("Learn What Aeri Can Save You")}</h2>
+        <p className="text-lg text-center mb-12" style={{ color: "#8C5A50" }}>{localize("Estimates based on previous deployments")}</p>
 
         {/* Main calculator card */}
         <div
@@ -159,9 +165,7 @@ export default function ROICalculator() {
             <span
               className="text-sm uppercase tracking-widest font-bold"
               style={{ color: "#FD870B" }}
-            >
-              ROI Calculator
-            </span>
+            >{localize("ROI Calculator")}</span>
           </div>
 
           <div
@@ -173,9 +177,7 @@ export default function ROICalculator() {
               <p
                 className="text-xs font-bold uppercase tracking-widest"
                 style={{ color: "#FD870B" }}
-              >
-                Company Details
-              </p>
+              >{localize("Company Details")}</p>
 
               {/* SKUs Slider */}
               <div>
@@ -183,9 +185,7 @@ export default function ROICalculator() {
                   <label
                     className="text-base font-semibold"
                     style={{ color: "#390007" }}
-                  >
-                    Total # of SKUs
-                  </label>
+                  >{localize("Total # of SKUs")}</label>
                   <span
                     className="px-3 py-1 text-sm font-bold"
                     style={{
@@ -195,7 +195,7 @@ export default function ROICalculator() {
                       border: "1px solid #FD870B",
                     }}
                   >
-                    {totalSKUs.toLocaleString()}
+                    {totalSKUs.toLocaleString(language === "fr" ? "fr-CA" : "en-US")}
                   </span>
                 </div>
                 <div className="relative">
@@ -220,7 +220,7 @@ export default function ROICalculator() {
                   }}
                 >
                   <span>100</span>
-                  <span>10,000</span>
+                  <span>{(10000).toLocaleString(language === "fr" ? "fr-CA" : "en-US")}</span>
                 </div>
               </div>
 
@@ -229,9 +229,7 @@ export default function ROICalculator() {
                 <label
                   className="block text-base font-semibold mb-4"
                   style={{ color: "#390007" }}
-                >
-                  Total annual revenue
-                </label>
+                >{localize("Total annual revenue")}</label>
                 <BubbleSelector
                   options={revenueTiers}
                   selectedIndex={revenueTierIndex}
@@ -244,9 +242,7 @@ export default function ROICalculator() {
                 <label
                   className="block text-base font-semibold mb-4"
                   style={{ color: "#390007" }}
-                >
-                  Size of procurement team
-                </label>
+                >{localize("Size of procurement team")}</label>
                 <BubbleSelector
                   options={teamSizeOptions}
                   selectedIndex={teamSizeIndex}
@@ -268,9 +264,7 @@ export default function ROICalculator() {
                 <p
                   className="text-xs uppercase tracking-widest font-bold mb-2"
                   style={{ color: "#FD870B" }}
-                >
-                  Estimated Annual Savings
-                </p>
+                >{localize("Estimated Annual Savings")}</p>
                 <p
                   className="text-5xl sm:text-6xl font-bold"
                   style={{
@@ -278,19 +272,17 @@ export default function ROICalculator() {
                     fontFamily: "var(--font-mono)",
                   }}
                 >
-                  {formatCurrency(calculations.totalSavings)}
+                  {formatCurrency(calculations.totalSavings, language)}
                 </p>
               </div>
 
               {/* Breakdown */}
-              <div className="flex gap-8 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
                 <div className="bevel-box flex-1">
                   <p
                     className="text-xs uppercase tracking-wider font-bold mb-1"
                     style={{ color: "#FD870B" }}
-                  >
-                    Time savings
-                  </p>
+                  >{localize("Time savings")}</p>
                   <p
                     className="text-lg font-bold"
                     style={{
@@ -298,13 +290,11 @@ export default function ROICalculator() {
                       fontFamily: "var(--font-mono)",
                     }}
                   >
-                    {formatCurrency(calculations.timeSavings)}
+                    {formatCurrency(calculations.timeSavings, language)}
                     <span
                       className="text-xs font-normal ml-1"
                       style={{ color: "#B08074" }}
-                    >
-                      /year
-                    </span>
+                    >{localize("/year")}</span>
                   </p>
                 </div>
 
@@ -312,9 +302,7 @@ export default function ROICalculator() {
                   <p
                     className="text-xs uppercase tracking-wider font-bold mb-1"
                     style={{ color: "#FD870B" }}
-                  >
-                    Spend savings
-                  </p>
+                  >{localize("Spend savings")}</p>
                   <p
                     className="text-lg font-bold"
                     style={{
@@ -322,22 +310,17 @@ export default function ROICalculator() {
                       fontFamily: "var(--font-mono)",
                     }}
                   >
-                    {formatCurrency(calculations.procurementSavings)}
+                    {formatCurrency(calculations.procurementSavings, language)}
                     <span
                       className="text-xs font-normal ml-1"
                       style={{ color: "#B08074" }}
-                    >
-                      /year
-                    </span>
+                    >{localize("/year")}</span>
                   </p>
                 </div>
               </div>
 
               <div className="mt-auto">
-                <p className="text-xs mb-4" style={{ color: "#8C5A50" }}>
-                  This is only directional. We offer more accurate estimates
-                  once we better understanding of your specific situation.
-                </p>
+                <p className="text-xs mb-4" style={{ color: "#8C5A50" }}>{localize("This is only directional. We offer more accurate estimates once we better understanding of your specific situation.")}</p>
                 <Link href="/demo">
                   <Button
                     text=">> Book a Demo"

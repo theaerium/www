@@ -1,10 +1,13 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import { readFile } from "fs/promises";
 import path from "path";
 
-import ReactMarkdown from "react-markdown";
+import Markdown from "../components/site/content/Markdown";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import LanguageSelector from "../components/site/LanguageSelector";
 import PolicyNavigation from "./policy-navigation";
 import { findPolicy } from "./policies";
 import AeriumLogo from "../../components/AeriumLogo";
@@ -40,6 +43,7 @@ export function createPolicyPage(slug: string) {
         className="mx-auto w-full max-w-6xl px-4 py-16 lg:px-10"
         style={{ background: "#FFF8F5" }}
       >
+        <div className="mb-4 flex justify-end"><LanguageSelector /></div>
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:gap-16">
           <div className="md:w-64">
             <div className="mb-6">
@@ -55,9 +59,7 @@ export function createPolicyPage(slug: string) {
               <p
                 className="text-xs font-bold uppercase tracking-widest"
                 style={{ color: "#FD870B" }}
-              >
-                Legal
-              </p>
+              ><TranslatedText>{"Legal"}</TranslatedText></p>
               <h1
                 className="text-3xl md:text-4xl"
                 style={{
@@ -65,11 +67,11 @@ export function createPolicyPage(slug: string) {
                   color: "#390007",
                 }}
               >
-                {policy.title}
+                <TranslatedText>{policy.title}</TranslatedText>
               </h1>
             </header>
             <article className="legal-content">
-              <ReactMarkdown>{file}</ReactMarkdown>
+              <Markdown>{file}</Markdown>
             </article>
           </div>
         </div>

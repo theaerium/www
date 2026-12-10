@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import { useRef } from 'react';
 import TestimonialCarousel from './carousel/TestimonialCarousel';
@@ -6,6 +8,7 @@ import Button from './button';
 import theme from '../config/theme';
 
 export default function TestimonialSection() {
+  const { t: localize } = useLanguage();
   const carouselRef = useRef<{ goToNext: () => void; goToPrevious: () => void }>(null);
   const testimonialCards = [
     {
@@ -39,7 +42,7 @@ export default function TestimonialSection() {
       <div className="w-full">
         <div className="mb-8 flex items-start justify-between">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-black text-left">
-            {'"Aerium has made me feel so much better about spending on everything. From groceries to my afternoon treat."'}
+            {localize('"Aerium has made me feel so much better about spending on everything. From groceries to my afternoon treat."')}
           </h2>
           <div className="flex space-x-2">
             <Button

@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import { SiteButton } from "./primitives";
 import { routes } from "./routes";
 
@@ -32,16 +34,12 @@ export default function CtaBand({
             textWrap: "balance",
           }}
         >
-          {headline}
+          <TranslatedText>{headline}</TranslatedText>
         </h2>
         <div style={{ display: "flex", gap: 14, justifyContent: "flex-end", flexWrap: "wrap" }}>
-          <SiteButton href={routes.bookDemo} variant="dark">
-            Book a demo
-          </SiteButton>
+          <SiteButton href={routes.bookDemo} variant="dark"><TranslatedText>{"Book a demo"}</TranslatedText></SiteButton>
           {showExplore && (
-            <SiteButton href={routes.platform} variant="outline-dark">
-              Explore the platform
-            </SiteButton>
+            <SiteButton href={routes.platform} variant="outline-dark"><TranslatedText>{"Explore the platform"}</TranslatedText></SiteButton>
           )}
         </div>
       </div>

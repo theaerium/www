@@ -1,3 +1,6 @@
+
+import { LocalizedElement } from "@/lib/i18n/localized-element";
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import HeroMedia from "../HeroMedia";
 import {
   PLATFORM_HERO_INTERVAL_MS,
@@ -31,10 +34,7 @@ export default function HomeHero() {
         <h1 className="b-hero-title">
           <SplitWords text="Operationalizing manufacturer data to grow margin." />
         </h1>
-        <p className="b-hero-sub">
-          Every new system and AI tool adds another silo. Aerium turns all of it into faster quotes, healthier margins, and
-          growth, before your competitors do.
-        </p>
+        <p className="b-hero-sub"><TranslatedText>{"Every new system and AI tool adds another silo. Aerium turns all of it into faster quotes, healthier margins, and growth, before your competitors do."}</TranslatedText></p>
         <div className="b-btn-row">
           <Link href={routes.bookDemo} className="b-btn b-btn-white">
             <RollLabel>Book a demo</RollLabel>
@@ -47,12 +47,12 @@ export default function HomeHero() {
 
       <div className="b-hero-logos">
         {LOGOS.map((logo) => (
-          <a key={logo.src} href={logo.href} target="_blank" rel="noreferrer" aria-label={logo.alt}>
+          <LocalizedElement key={logo.src}><a href={logo.href} target="_blank" rel="noreferrer" aria-label={logo.alt}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} />
-          </a>
+            <LocalizedElement><img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} /></LocalizedElement>
+          </a></LocalizedElement>
         ))}
-        <span className="b-hero-logos-more">+ more</span>
+        <span className="b-hero-logos-more"><TranslatedText>{"+ more"}</TranslatedText></span>
       </div>
     </section>
   );

@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import { Metadata } from "next";
 import Header from "../../components/header";
 import Footer from "../../components/footer";
@@ -36,7 +38,7 @@ function SectionCard({
           className="text-xs uppercase tracking-widest font-bold"
           style={{ color: "#FD870B" }}
         >
-          {label}
+          <TranslatedText>{label}</TranslatedText>
         </span>
       </div>
       <div className="p-8 sm:p-10" style={{ background: "#FFF8F5" }}>
@@ -47,7 +49,7 @@ function SectionCard({
             color: "#390007",
           }}
         >
-          {title}
+          <TranslatedText>{title}</TranslatedText>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {items.map((item) => (
@@ -60,13 +62,13 @@ function SectionCard({
                 className="text-lg font-semibold mb-2"
                 style={{ color: "#390007" }}
               >
-                {item.title}
+                <TranslatedText>{item.title}</TranslatedText>
               </h3>
               <p
                 className="leading-relaxed"
                 style={{ color: "#6B3030" }}
               >
-                {item.description}
+                <TranslatedText>{item.description}</TranslatedText>
               </p>
             </div>
           ))}
@@ -156,25 +158,18 @@ export default function DataProtectionPage() {
             <p
               className="text-xs uppercase tracking-widest font-bold mb-4"
               style={{ color: "#FD870B" }}
-            >
-              Security
-            </p>
+            ><TranslatedText>{"Security"}</TranslatedText></p>
             <h1
               className="text-4xl sm:text-5xl lg:text-6xl mb-6"
               style={{
                 fontFamily: "var(--font-display)",
                 color: "#390007",
               }}
-            >
-              Data Protection & Encryption
-            </h1>
+            ><TranslatedText>{"Data Protection & Encryption"}</TranslatedText></h1>
             <p
               className="text-xl sm:text-2xl leading-relaxed"
               style={{ color: "#6B3030" }}
-            >
-              Your data is protected with industry-leading encryption and
-              comprehensive data protection policies.
-            </p>
+            ><TranslatedText>{"Your data is protected with industry-leading encryption and comprehensive data protection policies."}</TranslatedText></p>
             <hr className="fancy mx-auto mt-8" style={{ maxWidth: "200px" }} />
           </div>
         </section>

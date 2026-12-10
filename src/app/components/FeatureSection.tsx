@@ -1,3 +1,6 @@
+import { LocalizedElement } from "@/lib/i18n/localized-element";
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import Image from "next/image";
 
 interface FeatureSectionProps {
@@ -34,7 +37,7 @@ export default function FeatureSection({
                 color: "#390007",
               }}
             >
-              {headline}
+              <TranslatedText>{headline}</TranslatedText>
             </h2>
             <div className="mt-10 space-y-6">
               {bullets.map((bullet, i) => (
@@ -47,7 +50,7 @@ export default function FeatureSection({
                     className="text-lg sm:text-xl leading-relaxed"
                     style={{ color: "#4A1018" }}
                   >
-                    {bullet}
+                    <TranslatedText>{bullet}</TranslatedText>
                   </p>
                 </div>
               ))}
@@ -74,7 +77,7 @@ export default function FeatureSection({
                   className="text-xs uppercase tracking-widest font-bold"
                   style={{ color: "#FD870B" }}
                 >
-                  {label}
+                  <TranslatedText>{label}</TranslatedText>
                 </span>
               </div>
               {/* Image content */}
@@ -87,13 +90,13 @@ export default function FeatureSection({
                     padding: "0.5rem",
                   }}
                 >
-                  <Image
+                  <LocalizedElement><Image
                     src={imageSrc}
                     alt={imageAlt}
                     width={552}
                     height={728}
                     className="w-full h-auto"
-                  />
+                  /></LocalizedElement>
                 </div>
               </div>
             </div>

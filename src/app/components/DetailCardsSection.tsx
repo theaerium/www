@@ -1,4 +1,6 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/language";
+
 
 import theme from "../config/theme";
 import DetailCard from "./detail-cards/DetailCard";
@@ -6,6 +8,7 @@ import SecurityCard from "./detail-cards/SecurityCard";
 import ROICalculator from "./ROICalculator";
 
 export default function DetailCardsSection() {
+  const { t: localize } = useLanguage();
   const detailCards = [
     {
       title: "Data Ingestion & Cleaning", // TODO: reframe
@@ -62,8 +65,8 @@ export default function DetailCardsSection() {
       {detailCards.map((card, index) => (
         <div key={card.title} data-card-index={index}>
           <DetailCard
-            title={card.title}
-            description={card.description}
+            title={localize(card.title)}
+            description={localize(card.description)}
             subText={card.subText}
             imageSrc={card.imageSrc}
             imageAlt={card.imageAlt}

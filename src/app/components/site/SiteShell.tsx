@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import React from "react";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
@@ -21,7 +23,7 @@ export default function SiteShell({
       <ScrollReveal />
       <div className="site-rails" aria-hidden="true" />
       <SiteNav overlay={navOverlay} />
-      <main>{children}</main>
+      <main><TranslatedText>{children}</TranslatedText></main>
       <SiteFooter />
     </div>
   );

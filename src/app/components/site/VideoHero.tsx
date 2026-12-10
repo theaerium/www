@@ -1,3 +1,5 @@
+
+import { TranslatedText } from "@/lib/i18n/translated-text";
 import HeroMedia, { type HeroSlide } from "./HeroMedia";
 
 export type { HeroSlide };
@@ -36,7 +38,7 @@ export default function VideoHero({
       <HeroMedia slides={slides} sequence={sequence} intervalMs={intervalMs} />
       <div style={{ position: "absolute", inset: 0, background: gradient }} />
       <div className="hero-rails" aria-hidden="true" />
-      <div style={{ position: "relative", zIndex: 2, maxWidth: 1240, margin: "0 auto", width: "100%" }}>{children}</div>
+      <div style={{ position: "relative", zIndex: 2, maxWidth: 1240, margin: "0 auto", width: "100%" }}><TranslatedText>{children}</TranslatedText></div>
     </section>
   );
 }
