@@ -203,7 +203,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
               </button>
             ))}
             {LINKS.map((l) =>
-              isPlainAnchor(l.href) ? (
+              l.href === routes.research || isPlainAnchor(l.href) ? (
                 <a key={l.title} href={l.href} className="b-nav-link" onMouseEnter={close}>
                   {localize(l.title)}
                 </a>

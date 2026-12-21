@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
+import { researchOrigin } from "./src/lib/research";
+
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      {
+        source: "/research/:path*",
+        destination: `${researchOrigin}/zone/research/:path*`,
+      },
+    ];
+  },
   async redirects() {
     return [
       // Aerium Blitz was renamed Aerium Accelerate; keep links to the old page working.
