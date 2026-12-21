@@ -6,8 +6,14 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/research/:path*",
-        destination: `${researchOrigin}/zone/research/:path*`,
+        // Vercel otherwise adds a trailing slash for an empty catch-all,
+        // exposing the upstream path in Next's trailing-slash redirect.
+        source: "/research",
+        destination: `${researchOrigin}/zone/research`,
+      },
+      {
+        source: "/research/:path+",
+        destination: `${researchOrigin}/zone/research/:path+`,
       },
     ];
   },
