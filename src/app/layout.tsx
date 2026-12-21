@@ -61,6 +61,7 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aeriumhq.com"),
+  alternates: { canonical: "./" },
   title: "Aerium | Industrial AI Workforce",
   description:
     "AI purpose-built for industrial manufacturers and distributors. An always-on workforce across supply chain, operations, commercial, and back office, deployed in your environment.",
@@ -77,7 +78,7 @@ export const metadata: Metadata = {
     title: "Aerium | Industrial AI Workforce",
     description:
       "AI purpose-built for industrial manufacturers and distributors. An always-on workforce across supply chain, operations, commercial, and back office, deployed in your environment.",
-    url: "https://aeriumhq.com",
+    url: "./",
     siteName: "Aerium",
     images: [
       {

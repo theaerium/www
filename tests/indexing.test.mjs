@@ -2,41 +2,85 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getRoles, getArticles } from "../src/utils/content.ts";
 
-// Run with both applications running: node --import tsx --test tests/indexing.test.mjs
+// Start both real apps first. Override TEST_SITE to check a deployment.
 const site = process.env.TEST_SITE || "http://localhost:3000";
 const canonical = "https://aeriumhq.com";
 async function read(path) {
   const response = await fetch(site + path, { redirect: "manual" });
   assert.equal(response.status, 200, path);
+  assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", /noindex/i, path);
   return response.text();
 }
+
+test("legacy company links go straight to their replacements with query strings intact", async () => {
+  for (const [from, to] of [["/company", "/about"], ["/company/careers", "/careers"]]) {
+    const response = await fetch(site + from + "?ref=old", { redirect: "manual" });
+    assert.equal(response.status, 308, from);
+    assert.equal(new URL(response.headers.get("location"), site).href, site + to + "?ref=old");
+  }
+  const careers = await read("/careers");
+  for (const role of getRoles().filter((role) => role.private)) {
+    const path = "/careers/" + role.slug;
+    assert.ok(!careers.includes(`href="${path}"`));
+    assert.match(await read(path), /<meta name="robots" content="[^"]*noindex/i);
+  }
+});
 
 test("crawler files list only live, indexable pages and current public reports", async () => {
   const robots = await read("/robots.txt");
   assert.match(robots, /User-Agent: \*\s+Allow: \//i);
+  for (const dir of ["/api/", "/research/api/"]) assert.ok(robots.includes("Disallow: " + dir));
   assert.ok(robots.includes(`Sitemap: ${canonical}/sitemap.xml`));
   const xml = await read("/sitemap.xml");
-  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(new Set(urls).size, urls.length);
-  assert.ok(urls.includes(canonical + "/"));
-  assert.ok(urls.includes(canonical + "/research"));
-  for (const { slug, private: hidden } of getRoles()) {
-    assert.equal(urls.includes(canonical + "/careers/" + slug), !hidden);
-  }
-  for (const { slug } of getArticles()) {
-    assert.ok(urls.includes(canonical + "/news/" + slug));
-  }
-  const reports = JSON.parse(await read("/research/manifest.json"));
-  assert.deepEqual(
-    urls.filter((url) => url.startsWith(canonical + "/research/")).sort(),
-    reports.map((slug) => canonical + "/research/" + slug).sort(),
-  );
-  for (const url of urls) {
-    assert.equal(new URL(url).origin, canonical);
-    const html = await read(new URL(url).pathname);
-    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, url);
-    if (url.startsWith(canonical + "/research")) {
-      assert.ok(html.includes(`rel="canonical" href="${url}"`), url);
+  assert.doesNotMatch(xml, /<priority>|<changefreq>/);
+  const entries = new Map();
+  for (const [, entry] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const url = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    const date = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    if (date) {
+      assert.equal(new Date(date).toISOString().slice(0, 10), date);
+      assert.ok(date <= new Date().toISOString().slice(0, 10));
     }
+    const path = new URL(url).pathname;
+    assert.equal(url, canonical + path);
+    assert.ok(!entries.has(path), path);
+    assert.doesNotMatch(path, /^\/(?:company|(?:research\/)?api)(?:\/|$)/);
+    entries.set(path, date);
   }
+  assert.ok(entries.has("/") && entries.has("/research"));
+  for (const { slug, private: hidden } of getRoles()) {
+    assert.equal(entries.has("/careers/" + slug), !hidden);
+  }
+  for (const { slug } of getArticles()) assert.ok(entries.has("/news/" + slug));
+
+  const feed = async (name) => {
+    const response = await fetch(`${site}/research/${name}.json`, { redirect: "manual" });
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("x-robots-tag") ?? "", /noindex/i);
+    return response.json();
+  };
+  const reports = await feed("sitemap");
+  const slugs = await feed("manifest");
+  assert.deepEqual(reports.map(({ slug }) => slug).sort(), slugs.sort());
+  assert.deepEqual(
+    [...entries.keys()].filter((path) => path.startsWith("/research/")).sort(),
+    slugs.map((slug) => "/research/" + slug).sort(),
+  );
+  for (const { slug, lastModified } of reports) {
+    assert.equal(entries.get("/research/" + slug), lastModified);
+  }
+  const links = new Map();
+  for (const path of entries.keys()) {
+    const html = await read(path);
+    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, path);
+    const tags = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+    assert.equal(tags.length, 1, path);
+    assert.equal(new URL(tags[0][1]).href, canonical + path);
+    links.set(path, [...html.matchAll(/<a\b[^>]*\bhref="(\/[^"?#]*)/g)].map(([, href]) => href));
+  }
+  const reachable = new Set(["/"]);
+  for (const path of reachable) {
+    for (const href of links.get(path) ?? []) reachable.add(href);
+  }
+  for (const path of entries.keys()) assert.ok(reachable.has(path), `Unlinked page: ${path}`);
 });

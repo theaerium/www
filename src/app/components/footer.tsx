@@ -37,7 +37,7 @@ export default function Footer() {
           >{localize("Aerium will help you get ahead, like your best employees help you do.")}</p>
 
           <div className="flex justify-center">
-            <Link href="/demo">
+            <Link href="/book-a-demo">
               <Button
                 text=">> Book a Demo"
                 fontSize="large"

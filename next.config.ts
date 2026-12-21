@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/company", destination: "/about", permanent: true },
+      { source: "/company/careers", destination: "/careers", permanent: true },
       // Aerium Blitz was renamed Aerium Accelerate; keep links to the old page working.
       // Temporary while the name settles, so browsers don't cache it for good.
       {

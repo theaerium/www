@@ -7,7 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint src",
-    "test": "node --import tsx --test src/lib/i18n/*.test.ts"
+    "test": "node --import tsx --test src/lib/i18n/*.test.ts",
+    "predev": "tsx scripts/prepare-sitemap.ts",
+    "prebuild": "tsx scripts/prepare-sitemap.ts",
+    "postbuild": "node scripts/check-sitemap.mjs",
+    "test:indexing": "node --import tsx --test tests/indexing.test.mjs"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",

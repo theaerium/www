@@ -9,6 +9,7 @@ const columns = [
   {
     title: "Products",
     links: [
+      { label: "Platform", href: routes.platformOverview },
       { label: "Foundation", href: routes.products.foundation },
       { label: "Forge", href: routes.products.forge },
       { label: "Workforce", href: routes.products.workforce },
@@ -20,15 +21,16 @@ const columns = [
       { label: "Quoting, estimation, & costing", href: routes.useCases.quoting },
       { label: "Supply Chain Planning", href: routes.useCases.supplyChain },
       { label: "Plant & Warehouse Operations", href: routes.useCases.operations },
+      { label: "ROI Calculator", href: routes.roiCalculator },
     ],
   },
   {
     title: "Industries",
     links: [
-      { label: "Power and electrical", href: routes.industries.power },
-      { label: "Design to manufacture", href: routes.industries.designToManufacture },
-      { label: "Chemicals", href: routes.industries.chemicals },
-      { label: "Distributors", href: routes.industries.distributors },
+      { label: "Equipment manufacturing", href: routes.solutions.equipment },
+      { label: "Metal fabrication", href: routes.solutions.metal },
+      { label: "Specialty chemicals", href: routes.solutions.chemicals },
+      { label: "Distribution", href: routes.solutions.distribution },
     ],
   },
   {
@@ -72,6 +74,7 @@ export default function SiteFooter() {
       <div className="b-footer-bottom">
         <span><TranslatedText>{"© 2026 Senchi Technologies Inc."}</TranslatedText></span>
         <span className="b-footer-bottom-links">
+          <Link href={routes.dataProtection} className="b-footer-bottom-link"><TranslatedText>{"Data Protection"}</TranslatedText></Link>
           <Link href={routes.privacy} className="b-footer-bottom-link"><TranslatedText>{"Privacy Policy"}</TranslatedText></Link>
           <span><TranslatedText>{"Toronto and New York"}</TranslatedText></span>
         </span>

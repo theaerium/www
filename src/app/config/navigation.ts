@@ -52,17 +52,17 @@ export const navigationConfig: NavItem[] = [
   },
   {
     label: "Company",
-    href: "/company",
+    href: "/about",
     heading: "Manufacturing advantage",
     subItems: [
       {
         label: "About Us",
-        href: "/company",
+        href: "/about",
         description: "Our mission to accelerate manufacturing.",
       },
       {
         label: "Careers",
-        href: "/company/careers",
+        href: "/careers",
         description: "Join our team and shape the future of manufacturing.",
       },
     ],

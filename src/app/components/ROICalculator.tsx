@@ -321,7 +321,7 @@ export default function ROICalculator() {
 
               <div className="mt-auto">
                 <p className="text-xs mb-4" style={{ color: "#8C5A50" }}>{localize("This is only directional. We offer more accurate estimates once we better understanding of your specific situation.")}</p>
-                <Link href="/demo">
+                <Link href="/book-a-demo">
                   <Button
                     text=">> Book a Demo"
                     fontSize="large"

@@ -170,7 +170,7 @@ function HeaderInner() {
             <LanguageSelector />
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center">
-              <Link href="/demo">
+              <Link href="/book-a-demo">
                 <Button
                   text=">> Get Started"
                   fontSize="small"
@@ -228,7 +228,7 @@ function HeaderInner() {
               className="pt-2 mt-2 px-4 pb-2"
               style={{ borderTop: "1px solid #7A2832" }}
             >
-              <Link href="/demo">
+              <Link href="/book-a-demo">
                 <Button
                   text=">> Get Started"
                   fontSize="small"
