@@ -2,13 +2,6 @@
 export const routes = {
   home: "/",
   platform: "/#platform",
-  platformOverview: "/platform",
-  solutions: {
-    equipment: "/solutions/equipment-manufacturing",
-    chemicals: "/solutions/specialty-chemicals",
-    metal: "/solutions/metal-fabrication",
-    distribution: "/solutions/distribution",
-  },
   about: "/about",
   careers: "/careers",
   media: "/media-events",
@@ -39,8 +32,6 @@ export const routes = {
   research: "/research",
   resources: "/media-events",
   security: "/#security",
-  dataProtection: "/security/data-protection",
-  roiCalculator: "/roi-calculator",
   seeItInAction: "/book-a-demo",
 } as const;
 

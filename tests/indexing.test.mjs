@@ -5,6 +5,13 @@ import { getRoles, getArticles } from "../src/utils/content.ts";
 // Start both real apps first. Override TEST_SITE to check a deployment.
 const site = process.env.TEST_SITE || "http://localhost:3000";
 const canonical = "https://aeriumhq.com";
+const retired = [
+  "/solutions/equipment-manufacturing", "/solutions/metal-fabrication",
+  "/solutions/specialty-chemicals", "/solutions/distribution", "/roi-calculator",
+  "/anti-money-laundering", "/photo-guidelines", "/terms-of-service",
+  "/condition-eligibility", "/condition-and-eligibility-guidelines",
+];
+const moved = new Map([["/platform", "platform"], ["/security/data-protection", "security"]]);
 async function read(path) {
   const response = await fetch(site + path, { redirect: "manual" });
   assert.equal(response.status, 200, path);
@@ -23,6 +30,21 @@ test("legacy company links go straight to their replacements with query strings 
     const path = "/careers/" + role.slug;
     assert.ok(!careers.includes(`href="${path}"`));
     assert.match(await read(path), /<meta name="robots" content="[^"]*noindex/i);
+  }
+});
+
+test("retired pages return 404 and moved sections preserve the query and fragment", async () => {
+  for (const path of retired) {
+    const response = await fetch(site + path, { redirect: "manual" });
+    assert.equal(response.status, 404, path);
+    await response.body?.cancel();
+  }
+  const home = await read("/");
+  for (const [path, section] of moved) {
+    const response = await fetch(site + path + "?ref=old", { redirect: "manual" });
+    assert.equal(response.status, 308, path);
+    assert.equal(new URL(response.headers.get("location"), site).href, site + "/?ref=old#" + section);
+    assert.ok(home.includes(`id="${section}"`));
   }
 });
 
@@ -77,6 +99,12 @@ test("crawler files list only live, indexable pages and current public reports",
     assert.equal(tags.length, 1, path);
     assert.equal(new URL(tags[0][1]).href, canonical + path);
     links.set(path, [...html.matchAll(/<a\b[^>]*\bhref="(\/[^"?#]*)/g)].map(([, href]) => href));
+  }
+  for (const path of [...retired, ...moved.keys()]) {
+    assert.ok(!entries.has(path), `Obsolete sitemap entry: ${path}`);
+    for (const [source, targets] of links) {
+      assert.ok(!targets.includes(path), `Obsolete link from ${source} to ${path}`);
+    }
   }
   const reachable = new Set(["/"]);
   for (const path of reachable) {

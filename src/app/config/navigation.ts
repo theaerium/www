@@ -39,12 +39,12 @@ export const navigationConfig: NavItem[] = [
   },
   {
     label: "Security",
-    href: "/security/data-protection",
+    href: "/#security",
     heading: "Stay in control of your data",
     subItems: [
       {
         label: "Security",
-        href: "/security/data-protection",
+        href: "/#security",
         description:
           "Enterprise-grade encryption and privacy controls. Deployments can be done on-prem to ensure data never leaves your servers.",
       },
@@ -64,18 +64,6 @@ export const navigationConfig: NavItem[] = [
         label: "Careers",
         href: "/careers",
         description: "Join our team and shape the future of manufacturing.",
-      },
-    ],
-  },
-  {
-    label: "ROI Calculator",
-    href: "/roi-calculator",
-    heading: "Drive real enterprise value",
-    subItems: [
-      {
-        label: "ROI Calculator",
-        href: "/roi-calculator",
-        description: "Estimate your potential savings with Aerium.",
       },
     ],
   },

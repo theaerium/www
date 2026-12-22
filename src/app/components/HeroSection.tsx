@@ -120,16 +120,6 @@ export default function HeroSection() {
                       icon={arrowIcon("#FFFFFF")}
                     />
                   </Link>
-                  <Link href="/roi-calculator">
-                    <Button
-                      text=">> Calculate ROI"
-                      fontSize="medium"
-                      padding="px-6 py-3"
-                      backgroundColor="transparent"
-                      textColor="#390007"
-                      hoverColor="#FAEEE8"
-                    />
-                  </Link>
                 </div>
               </div>
 

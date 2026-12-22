@@ -18,8 +18,8 @@ test("GA4 requires a positive choice, the canonical host, and a public page", ()
 });
 
 test("referrals retain a source origin without a private path, query, or fragment", () => {
-  assert.deepEqual(pageFields("/roi-calculator", "https://chatgpt.com/c/private?email=private#private"), {
-    page_location: site + "/roi-calculator",
+  assert.deepEqual(pageFields("/accelerate", "https://chatgpt.com/c/private?email=private#private"), {
+    page_location: site + "/accelerate",
     page_referrer: "https://chatgpt.com",
   });
   assert.equal(pageFields("/", "about:blank")?.page_referrer, "");

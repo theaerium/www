@@ -53,7 +53,7 @@ async function prepare() {
     const dependencies = [...code.matchAll(/from ["'](\.[^"']+)["']/g)]
       .map(([, source]) => relative(".", `${dirname(file)}/${source}`))
       .filter((name) => !name.includes("/components/") || /\/site\/(home|blitz|careers|faq)\//.test(name)
-        || /\/(ROICalculator|platformHeroSlides)$/.test(name))
+        || /\/platformHeroSlides$/.test(name))
       .flatMap((name) => [name + ".tsx", name + ".ts"].filter((candidate) => existsSync(candidate)));
     add(path, lastEdit(file, ...dependencies));
   }

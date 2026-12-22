@@ -251,7 +251,7 @@ export default function HomePage() {
             <div className="b-eyebrow"><TranslatedText>{"Security"}</TranslatedText></div>
             <h2 className="b-h2"><TranslatedText>{"Enterprise-grade security, wherever your data lives"}</TranslatedText></h2>
             <p className="b-body-copy"><TranslatedText>{"You keep full ownership of your data and models. Host in Canada or the US, or run Aerium on-prem or in your own cloud. Your data is never used to train anyone else’s models."}</TranslatedText></p>
-            <Link href={routes.security} className="b-arrow-link"><TranslatedText>{"More about security"}</TranslatedText><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <Link href={routes.faq} className="b-arrow-link"><TranslatedText>{"More about security"}</TranslatedText><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>

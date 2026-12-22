@@ -34,21 +34,10 @@ const nextConfig: NextConfig = {
         destination: "/book-a-demo",
         permanent: true,
       },
-      {
-        source: "/condition-and-eligibility-guidelines",
-        destination: "/legal/condition-eligibility",
-        permanent: true,
-      },
-      {
-        source: "/anti-money-laundering",
-        destination: "/legal/anti-money-laundering",
-        permanent: true,
-      },
-      {
-        source: "/photo-guidelines",
-        destination: "/legal/photo-guidelines",
-        permanent: true,
-      },
+      // These sections now live on the homepage. The retired solution pages
+      // and calculator have no equivalent, so their URLs return a real 404.
+      { source: "/platform", destination: "/#platform", permanent: true },
+      { source: "/security/data-protection", destination: "/#security", permanent: true },
       // The privacy policy lives at the root; send the old legal path and /privacy there.
       {
         source: "/legal/privacy-policy",
@@ -58,17 +47,6 @@ const nextConfig: NextConfig = {
       {
         source: "/privacy",
         destination: "/privacy-policy",
-        permanent: true,
-      },
-      {
-        source: "/terms-of-service",
-        destination: "/legal/terms-of-service",
-        permanent: true,
-      },
-      // Also redirect existing root-level pages to legal section
-      {
-        source: "/condition-eligibility",
-        destination: "/legal/condition-eligibility",
         permanent: true,
       },
       // The seed round announcement moved to the markdown news template; keep the published link working.
