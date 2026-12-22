@@ -50,6 +50,13 @@ declare global {
   }
 }
 
+// The Google tag counts the first page at configuration time. Only later
+// client-side navigations need an explicit page_view.
+export function pageAction(initialized: boolean, previous: string, path: string) {
+  if (!publicPage(path) || previous === path) return "skip";
+  return initialized ? "navigate" : "configure";
+}
+
 let active = false;
 let lastPath = "";
 let initialized = false;
@@ -62,11 +69,13 @@ export function recordPage(path: string, choice: Choice | null) {
     lastPath = "";
     return;
   }
-  if (lastPath === path) return;
+  const action = pageAction(initialized, lastPath, path);
+  if (action === "skip") return;
   const fields = pageFields(path, lastPath ? location.origin : document.referrer);
   if (!fields) return;
+  const resume = initialized && !lastPath;
   lastPath = path;
-  if (!initialized) {
+  if (action === "configure") {
     initialized = true;
     window.dataLayer ??= [];
     window.gtag ??= function () {
@@ -84,7 +93,7 @@ export function recordPage(path: string, choice: Choice | null) {
     window.gtag("set", fields);
     window.gtag("config", id, {
       ...campaign(location.search),
-      send_page_view: false,
+      send_page_view: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_flags: "SameSite=Lax;Secure",
@@ -94,8 +103,9 @@ export function recordPage(path: string, choice: Choice | null) {
     tag.async = true;
     tag.referrerPolicy = "origin";
     document.head.appendChild(tag);
+    return;
   }
-  window.gtag?.("consent", "update", { analytics_storage: "granted" });
+  if (resume) window.gtag?.("consent", "update", { analytics_storage: "granted" });
   window.gtag?.("set", fields);
   window.gtag?.("event", "page_view", { ...fields, page_title: document.title });
 }

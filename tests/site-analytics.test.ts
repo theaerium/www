@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { campaign, eligible, pageFields } from "../src/lib/site-analytics";
+import { campaign, eligible, pageAction, pageFields } from "../src/lib/site-analytics";
 
 const site = "https://aeriumhq.com";
 
@@ -32,4 +32,13 @@ test("only known AI campaign sources survive when referrer information is absent
   });
   assert.deepEqual(campaign("?utm_source=user@example.com"), {});
   assert.deepEqual(campaign("?utm_source=chatgpt.com.example"), {});
+});
+
+test("each page gets either initial tag configuration or a navigation event", () => {
+  assert.equal(pageAction(false, "", "/faq"), "configure");
+  assert.equal(pageAction(true, "/faq", "/faq"), "skip");
+  assert.equal(pageAction(true, "/faq", "/about"), "navigate");
+  assert.equal(pageAction(true, "/about", "/about"), "skip");
+  assert.equal(pageAction(true, "/about", "/faq"), "navigate");
+  assert.equal(pageAction(true, "/about", "/api/accelerate/submissions"), "skip");
 });
