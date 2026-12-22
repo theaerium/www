@@ -1,4 +1,12 @@
 {
+  "December 22, 2026": "22 décembre 2026",
+  "Google Analytics settings": "Paramètres de Google Analytics",
+  "Google Analytics cookies": "Témoins de Google Analytics",
+  "May we use Google Analytics to see how visitors find us, explore our site, and book demos?": "Pouvons-nous utiliser Google Analytics pour comprendre comment les visiteurs nous trouvent, parcourent notre site et réservent une démonstration?",
+  "Allow": "Accepter",
+  "Decline": "Refuser",
+  "With your permission, Google Analytics measures visits to public marketing pages, referral sources, use of the ROI calculator, Accelerate submissions, and completed bookings. We do not send your form answers, booking details, or calculator values to Google Analytics.": "Avec votre accord, Google Analytics mesure les visites de nos pages commerciales publiques, les sources de trafic, l’utilisation du calculateur de rendement, les envois du formulaire Accelerate et les rendez-vous pris. Nous ne transmettons à Google Analytics ni vos réponses aux formulaires, ni les détails de vos réservations, ni les valeurs saisies dans le calculateur.",
+  "Our research site uses essential cookies for features such as signing in to a simulation. Apollo.io sets analytics cookies on our main site. Google Analytics cookies are optional. You can change your choice at any time using Google Analytics settings in the footer. We store this preference in your browser. You can also block or delete cookies in your browser settings.": "Notre site de recherche utilise des témoins essentiels, notamment pour ouvrir une session dans une simulation. Apollo.io utilise des témoins analytiques sur notre site principal. Les témoins de Google Analytics sont facultatifs. Vous pouvez modifier votre choix en tout temps dans les paramètres de Google Analytics au bas de la page. Votre navigateur conserve cette préférence. Vous pouvez aussi bloquer ou supprimer les témoins dans votre navigateur.",
   "Aerium": "Aerium",
   "Foundation": "Foundation",
   "Forge": "Forge",

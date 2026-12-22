@@ -1,4 +1,5 @@
 "use client";
+import { AnalyticsSettings } from "./AnalyticsChoice";
 import { useLanguage } from "@/lib/i18n/language";
 
 
@@ -109,6 +110,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="text-center text-sm text-white mb-3"><AnalyticsSettings /></div>
         <div className="text-center text-xs" style={{ color: "#D4A89C" }}>{localize("© 2026 Senchi Technologies Inc. All Rights Reserved.")}</div>
       </div>
     </footer>

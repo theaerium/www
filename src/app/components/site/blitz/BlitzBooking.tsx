@@ -7,36 +7,22 @@ import {
   ACCELERATE_TIMEFRAMES,
 } from "@/lib/accelerate-intake";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { useBookingCalendar } from "../useBookingCalendar";
+import { trackInterest } from "@/lib/site-analytics";
 import { getCalApi } from "@calcom/embed-react";
 import { CAL_LINK } from "../routes";
 
 const NAMESPACE = "blitz-scoping";
-const BURGUNDY = "#6B0F1A";
 
 export default function BlitzBooking() {
+  useBookingCalendar(NAMESPACE, "accelerate_booking");
   const { t: localize } = useLanguage();
   const [companyError, setCompanyError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const [calendarError, setCalendarError] = useState(false);
   const lastSubmission = useRef<{ answers: string; id: string; saved: boolean } | null>(null);
-
-  useEffect(() => {
-    getCalApi({ namespace: NAMESPACE }).then((cal) => {
-      cal("ui", {
-        theme: "light",
-        cssVarsPerTheme: {
-          light: { "cal-brand": BURGUNDY },
-          dark: { "cal-brand": BURGUNDY },
-        },
-        hideEventTypeDetails: false,
-        layout: "month_view",
-      });
-    }).catch(() => {
-      // If preload fails, submitting the form can still save the answers.
-    });
-  }, []);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -90,6 +76,7 @@ export default function BlitzBooking() {
           signal: AbortSignal.timeout(12_000),
         });
         submission.saved = response.ok;
+        if (submission.saved) trackInterest("accelerate_intake");
         setSaveError(!submission.saved);
       }
     } catch {
