@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "How Aerium collects and uses information on its websites.",
 };
 
-const UPDATED = "November 5, 2026";
+const UPDATED = "December 22, 2026";
 
 const contact = <a href={`mailto:${CONTACT_EMAIL}`}><TranslatedText>{CONTACT_EMAIL}</TranslatedText></a>;
 
@@ -35,11 +35,11 @@ export default function PrivacyPolicyPage() {
               <li>
                 <strong><TranslatedText>{"Research simulations and workshops."}</TranslatedText></strong><TranslatedText>{" If you play a simulation on research.aeriumhq.com, we ask for your first name, last name and email address. Answers to live workshop questions are stored without your name. Questions you type into a simulation or demo are sent to an AI model provider to generate a response."}</TranslatedText></li>
               <li>
-                <strong><TranslatedText>{"Usage information."}</TranslatedText></strong><TranslatedText>{" We use Vercel Analytics to understand which pages are visited, and Apollo.io to understand which companies visit our site. These tools may collect your IP address, browser type, the pages you view and, in Apollo’s case, set cookies. Our hosting provider also keeps standard server logs."}</TranslatedText></li>
+                <strong><TranslatedText>{"Usage information."}</TranslatedText></strong><TranslatedText>{" We use Vercel Analytics to understand which pages are visited, and Apollo.io to understand which companies visit our site. These tools may collect your IP address, browser type, the pages you view and, in Apollo’s case, set cookies. Our hosting provider also keeps standard server logs."}</TranslatedText><TranslatedText>{" With your permission, Google Analytics measures visits to public marketing pages, referral sources, use of the ROI calculator, Accelerate submissions, and completed bookings. We do not send your form answers, booking details, or calculator values to Google Analytics."}</TranslatedText></li>
             </ul>
 
             <h2><TranslatedText>{"Cookies"}</TranslatedText></h2>
-            <p><TranslatedText>{"Our research site uses a few strictly necessary cookies, for example to remember that you signed in to a simulation. Our main site uses cookies set by Apollo.io for visitor analytics. You can block or delete cookies in your browser settings."}</TranslatedText></p>
+            <p><TranslatedText>{"Our research site uses essential cookies for features such as signing in to a simulation. Apollo.io sets analytics cookies on our main site. Google Analytics cookies are optional. You can change your choice at any time using Google Analytics settings in the footer. We store this preference in your browser. You can also block or delete cookies in your browser settings."}</TranslatedText></p>
 
             <h2><TranslatedText>{"How we use information"}</TranslatedText></h2>
             <p><TranslatedText>{"We use this information to respond to you, run demos, simulations and workshops, follow up with people who have shown interest in Aerium, review job applications and improve our websites and research. We do not sell your personal information."}</TranslatedText></p>

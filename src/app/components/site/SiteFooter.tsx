@@ -1,5 +1,6 @@
 import { LocalizedElement } from "@/lib/i18n/localized-element";
 
+import { AnalyticsSettings } from "../AnalyticsChoice";
 import { TranslatedText } from "@/lib/i18n/translated-text";
 import Link from "next/link";
 import AeriumLogo from "./AeriumLogo";
@@ -76,6 +77,7 @@ export default function SiteFooter() {
         <span className="b-footer-bottom-links">
           <Link href={routes.dataProtection} className="b-footer-bottom-link"><TranslatedText>{"Data Protection"}</TranslatedText></Link>
           <Link href={routes.privacy} className="b-footer-bottom-link"><TranslatedText>{"Privacy Policy"}</TranslatedText></Link>
+          <AnalyticsSettings />
           <span><TranslatedText>{"Toronto and New York"}</TranslatedText></span>
         </span>
       </div>

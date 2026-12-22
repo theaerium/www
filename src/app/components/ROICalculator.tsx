@@ -2,7 +2,8 @@
 import { useLanguage } from "@/lib/i18n/language";
 
 
-import { useState, useMemo } from "react";
+import { trackInterest } from "@/lib/site-analytics";
+import { useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import Button from "./button";
 import { arrowIcon } from "./header";
@@ -102,6 +103,13 @@ export default function ROICalculator() {
   const [totalSKUs, setTotalSKUs] = useState(5000);
   const [revenueTierIndex, setRevenueTierIndex] = useState(3);
   const [teamSizeIndex, setTeamSizeIndex] = useState(3);
+
+  const used = useRef(false);
+  function measureUse() {
+    if (used.current) return;
+    used.current = true;
+    trackInterest("roi_calculator_used");
+  }
 
   const calculations = useMemo(() => {
     const annualRevenue = revenueTiers[revenueTierIndex].value;
@@ -205,7 +213,7 @@ export default function ROICalculator() {
                     max="10000"
                     step="100"
                     value={totalSKUs}
-                    onChange={(e) => setTotalSKUs(Number(e.target.value))}
+                    onChange={(e) => { measureUse(); setTotalSKUs(Number(e.target.value)); }}
                     className="w-full h-2 appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-[#390007] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#FD870B] [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:bg-[#390007] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#FD870B] [&::-moz-range-thumb]:cursor-pointer"
                     style={{
                       background: `linear-gradient(to right, #FD870B 0%, #FD870B ${((totalSKUs - 100) / (10000 - 100)) * 100}%, #F0DDD4 ${((totalSKUs - 100) / (10000 - 100)) * 100}%, #F0DDD4 100%)`,
@@ -233,7 +241,7 @@ export default function ROICalculator() {
                 <BubbleSelector
                   options={revenueTiers}
                   selectedIndex={revenueTierIndex}
-                  onSelect={setRevenueTierIndex}
+                  onSelect={(index) => { measureUse(); setRevenueTierIndex(index); }}
                 />
               </div>
 
@@ -246,7 +254,7 @@ export default function ROICalculator() {
                 <BubbleSelector
                   options={teamSizeOptions}
                   selectedIndex={teamSizeIndex}
-                  onSelect={setTeamSizeIndex}
+                  onSelect={(index) => { measureUse(); setTeamSizeIndex(index); }}
                 />
               </div>
             </div>
