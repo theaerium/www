@@ -19,7 +19,6 @@ function Label({
   background = "#fafafa",
   color = "#777",
   weight = 400,
-  serif = false,
   lineHeight = 1.35,
   align = "left",
 }: ScreenshotLabel) {
@@ -33,7 +32,7 @@ function Label({
           color,
           fontSize: size,
           fontWeight: weight,
-          fontFamily: serif ? "Georgia, serif" : "Arial, sans-serif",
+          fontFamily: "Arial, sans-serif",
           lineHeight,
           display: "flex",
           alignItems: "center",
@@ -133,7 +132,7 @@ function MosaicHeader({ view }: { view: "sources" | "graph" | "search" }) {
   );
 }
 
-/** Localized HTML labels retain the original product imagery and stable source IDs. */
+/** Prefer a full localized capture when available, otherwise overlay the translated labels. */
 export default function LocalizedScreenshot({
   src,
   alt,
@@ -148,7 +147,8 @@ export default function LocalizedScreenshot({
   style: CSSProperties;
 }) {
   const { language } = useLanguage();
-  const copy = language === "fr" ? FRENCH_SCREENSHOT_COPY[src] : undefined;
+  const translation = language === "fr" ? FRENCH_SCREENSHOT_COPY[src] : undefined;
+  const copy = translation && "labels" in translation ? translation : undefined;
   return (
     <div
       className={className}
@@ -159,7 +159,7 @@ export default function LocalizedScreenshot({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={src}
+        src={translation && "src" in translation ? translation.src : src}
         alt=""
         style={{ display: "block", width: "100%", height: "auto" }}
       />

@@ -11,7 +11,6 @@ export type ScreenshotLabel = {
   background?: string;
   color?: string;
   weight?: number;
-  serif?: boolean;
   lineHeight?: number;
   align?: "left" | "center" | "right";
 };
@@ -45,9 +44,8 @@ const heading = { color: "#111", size: 29 };
 const metric = { color: "#545454", size: 13 };
 const smallHeading = { color: "#171717", size: 19, weight: 500 };
 const side = { ...smallHeading, background: "#f3f3f3" };
-const sheet = { ...metric, background: "#fdf8f4", color: "#653e36", size: 11 };
 
-export const FRENCH_SCREENSHOT_COPY: Record<string, Copy> = {
+export const FRENCH_SCREENSHOT_COPY: Record<string, Copy | { src: string }> = {
   "/site/home/product-sources.jpg": {
     height: 1667,
     mosaic: "sources",
@@ -214,21 +212,7 @@ export const FRENCH_SCREENSHOT_COPY: Record<string, Copy> = {
       }),
     ],
   },
-  "/site/home/product-job-history.jpg": {
-    width: 1140, height: 947,
-    labels: [
-      label(92, 129, 300, 21, "ESPACE DE VENTE", sheet),
-      label(92, 150, 495, 35, "Historique des travaux", { ...sheet, size: 24, serif: true, color: "#390007" }),
-      label(92, 224, 480, 31, "Les travaux derrière le prix", { ...sheet, size: 21, serif: true, color: "#390007" }),
-      label(92, 255, 699, 22, "Travaux terminés, projets en cours et soumissions perdues. Recherche par texte, critères ou plan.", { ...sheet, size: 12 }),
-      label(852, 241, 245, 29, "Rechercher un projet, produit ou matériau", { ...sheet, size: 12 }),
-      ...[96, 610].flatMap(x => [442, 768].flatMap(y => [
-        label(x + 13, y, 156, 19, "Heures prévues / unité", sheet),
-        label(x + 170, y, 156, 19, "Heures réelles / unité", sheet),
-        label(x + 330, y, 140, 19, "Marge réalisée", sheet),
-      ])),
-    ],
-  },
+  "/site/home/product-job-history.jpg": { src: "/site/home/product-job-history-fr.jpg" },
   "/site/home/use-cases-quote-review.jpg": {
     width: 1410, height: 824,
     labels: [

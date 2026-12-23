@@ -48,7 +48,7 @@ const PRODUCT_ITEMS: ShowcaseItem[] = [
     body: "Drop in a drawing and pull up the closest jobs you’ve run before, with what they cost and how long they took.",
     href: routes.products.forge,
     image: "/site/home/product-job-history.jpg",
-    imageAlt: "Historical jobs with quoted hours, actual hours, and realized margin for electrical cabinets and kiosks.",
+    imageAlt: "A power distribution diagram matched to six past jobs with quoted hours, actual hours, and costs.",
     backdrop: "/site/home/product-backdrop-estimator.jpg",
   },
 ];

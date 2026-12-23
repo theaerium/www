@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { FRENCH_SCREENSHOT_COPY } from "../src/app/components/site/home/screenshot-copy.fr";
 
 // Run against www with /research proxied to the companion Research app.
 // For local production builds, set NEXT_PUBLIC_LOCAL_PREVIEW=1 on Research
@@ -242,4 +243,15 @@ test("The homepage serves one distinct current capture per use case plus job his
     assert.equal(image.status, 200);
     assert.equal(image.headers.get("content-type"), "image/jpeg");
   }
+});
+
+test("The job archive has a separate French capture for the same six electrical jobs", async () => {
+  const src = "/site/home/product-job-history.jpg";
+  const localized = FRENCH_SCREENSHOT_COPY[src];
+  assert.ok(localized && "src" in localized);
+  const [english, french] = await Promise.all([fetch(origin + src), fetch(origin + localized.src)]);
+  assert.equal(french.status, 200);
+  assert.equal(french.headers.get("content-type"), "image/jpeg");
+  assert.ok(!Buffer.from(await english.arrayBuffer()).equals(Buffer.from(await french.arrayBuffer())));
+  assert.ok((await page("/")).includes("A power distribution diagram matched to six past jobs"));
 });
