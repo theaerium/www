@@ -8,7 +8,7 @@ import { Children, useEffect, useRef, useState } from "react";
  * A row of cards where the hovered (or focused) card grows to take more of the
  * row. With nothing hovered, `defaultIndex` holds the larger slot. Cards style
  * their own expanded state from the wrapper's `data-active` attribute.
- * With `hashIds`, a URL hash matching a card's id opens that card and scrolls the row into view.
+ * With `hashIds`, a URL hash matching a card's id opens that card and scrolls it into view.
  */
 export default function ExpandingCards({
   children,
@@ -36,8 +36,12 @@ export default function ExpandingCards({
       const index = hashIds.findIndex((id) => `#${id}` === window.location.hash);
       if (index < 0) return;
       setPinnedIndex(index);
-      // Align the row's bottom with the viewport so the opened card, copy included, is in view.
-      rowRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+      // Align the whole row on desktop, but only the requested card when stacked.
+      const row = rowRef.current;
+      if (!row) return;
+      const stacked = getComputedStyle(row).flexDirection === "column";
+      const target = stacked ? row.children.item(index) : row;
+      target?.scrollIntoView({ behavior: "smooth", block: stacked ? "center" : "end" });
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
