@@ -1,0 +1,30 @@
+.ap .ap-popular h2 { color: var(--b-ink); margin: 12px 0 clamp(30px, 3vw, 50px); }
+.ap-case-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(30px,3.4vw,58px) 4%; }
+.ap-case-list article { border-top: 1px solid #d6d0cb; padding-top: 25px; }
+.ap-case-list svg { display: block; margin-bottom: 19px; color: var(--b-burgundy); }
+.ap .ap-case-list h3 { margin: 0 0 12px; font: 500 clamp(21px,1.68vw,27px)/1.21 var(--font-b-sans); letter-spacing: -.032em; color: var(--b-ink); text-wrap: balance; }
+.ap .ap-case-list p { line-height: 1.54; font-size: clamp(16px,1.1vw,18px); color: #494444; }
+@media (min-width: 651px) {
+  .ap-case-list article { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
+}
+/* A seventh use case follows two complete desktop rows or three tablet rows. */
+@media (min-width: 651px) {
+  .ap-case-list article:nth-child(7):last-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-columns: 31% 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 4%;
+  }
+  .ap-case-list article:nth-child(7):last-child p { grid-area: 1 / 2 / 3; align-self: center; }
+}
+@media (max-width: 1000px) {
+  .ap-case-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 6%; }
+}
+@media (max-width: 650px) {
+  .ap-case-list { grid-template-columns: 1fr; gap: 22px; }
+  .ap-case-list article { display: grid; grid-template-columns: 25px 1fr; gap: 10px 14px; align-items: start; padding-top: 22px; }
+  .ap-case-list svg { margin: 1px 0 0; width: 23px; height: 23px; }
+  .ap .ap-case-list h3 { margin: 0; align-self: center; }
+  .ap .ap-case-list p { grid-column: 2; }
+}

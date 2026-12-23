@@ -1,0 +1,99 @@
+.ap { background:white; color:var(--b-ink); font:16px/1.55 var(--font-b-sans); overflow:clip; }
+.ap :where(section,aside)[id] { scroll-margin-top:64px; }
+.ap :where(a,button):focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.ap .ap-label { font:500 12px/1.5 var(--font-plex-mono),monospace; text-transform:uppercase; letter-spacing:.09em; color:var(--b-burgundy); }
+.ap .ap-intro h1,.ap .ap-intro h2 { font:400 clamp(54px,5.75vw,94px)/1.01 var(--font-b-display); letter-spacing:-.04em; margin:26px 0 20px; text-wrap:balance; color:inherit; }
+.ap p { font-size:clamp(16px,1.2vw,18px); color:var(--b-body-2); line-height:1.6; text-wrap:pretty; }
+.ap .ap-intro p { max-width:54ch; margin-bottom:32px; font-size:clamp(17px,1.36vw,21px); line-height:1.52; }
+.ap-photo { color:white; position:relative; background-position:center 54%; background-size:cover; isolation:isolate; padding:clamp(142px,12vw,200px) 0 clamp(76px,7.8vw,135px); }
+.ap-photo::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(16,13,13,.91),rgba(16,13,13,.69) 48%,rgba(16,13,13,.48) 65%,rgba(16,13,13,.08) 90%),linear-gradient(180deg,#08070882,transparent 42%,#140d0c38); z-index:-1; }
+.ap .ap-photo h1 { max-width:18ch; text-wrap:initial; }
+.ap .ap-photo p { max-width:min(55ch,56%); color:#f8f6f5; }
+.ap-photo .ap-label,.ap-platform .ap-label { color:#f5ded9; }
+.ap-section { padding-block:clamp(66px,6.3vw,112px); }
+.ap-products { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(16px,1.6vw,26px); margin-top:34px; }
+.ap-products a { color:inherit; }
+.ap-products h3,.ap-platform a { display:flex; align-items:center; justify-content:space-between; gap:8px; font:500 clamp(21px,1.85vw,29px)/1.23 var(--font-b-sans); letter-spacing:-.035em; margin:21px 0 10px; }
+.ap-products h3 svg, .ap-platform a svg { flex:none; transition:transform .25s ease; }
+.ap-products a:hover h3 { color:var(--b-burgundy); }
+.ap-products a:hover svg, .ap-platform a:hover svg,.ap-links a:hover svg { transform:translateX(4px); }
+.ap-products p { font-size:15px; }
+@media(min-width:1051px) {
+  .ap-products h3 { font-size:clamp(18px,1.54vw,25px); }
+  .ap-products h3 svg { width:19px; }
+  :lang(fr) .ap-products h3 { align-items:flex-start; min-height:2.46em; }
+}
+@media(min-width:541px) and (max-width:1050px) {
+  .ap-products a:last-child { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; column-gap:24px; }
+  .ap-products a:last-child .ap-paper { grid-row:span 2; }
+  .ap-products a:last-child h3 { align-self:end; }
+}
+.ap-paper { position:relative; background-color:#f8f5f1; background-image:radial-gradient(#d8d1c9 0.76px,transparent .85px); background-size:16px 16px; }
+.ap-products .ap-paper { aspect-ratio:1.24; }
+.ap-drawing { position:absolute; inset:12%; background:center/contain no-repeat; transition:transform .4s ease; }
+.ap-products a:hover .ap-drawing { transform:scale(1.065); }
+.ap-actions { display:flex; align-items:center; gap:18px 24px; flex-wrap:wrap; }
+.ap-actions .b-text-link { font-size:15px; }
+.ap-feature,.ap-heading { display:grid; grid-template-columns:1fr 1fr; gap:6%; align-items:center; }
+.ap .ap-heading { align-items:start; margin-top:18px; }
+.ap .ap-rows h3 { font:400 clamp(30px,2.7vw,43px)/1.1 var(--font-b-display); letter-spacing:-.025em; margin-bottom:12px; color:var(--b-ink); }
+.ap-platform { background:var(--b-burgundy); color:white; }
+.ap .ap-platform h2 { color:white; max-width:26ch; margin:18px 0 42px; }
+.ap-columns { display:grid; grid-template-columns:repeat(3,1fr); gap:4.5%; }
+.ap-columns>div { border-top:1px solid #ffffff60; }
+.ap-platform a { color:white; margin-bottom:16px; }
+.ap-platform p { color:#f3ddde; font-size:16px; }
+.ap-feature>div:first-child { min-height:340px; align-self:stretch; background:center/cover; }
+.ap-feature h2 { margin:17px 0 15px; }
+.ap .ap-feature p { margin-bottom:24px; }
+.ap-links { background:var(--b-stone); padding-block:clamp(58px,5vw,90px); }
+.ap-links .ap-label { margin-bottom:26px; }
+.ap-links a { display:grid; gap:20px; align-items:center; grid-template-columns:1fr 1fr 28px; padding:25px 0; border-top:1px solid #d8d3d0; }
+.ap-links a:last-child { border-bottom:1px solid #d8d3d0; }
+.ap-links a:hover { color:var(--b-burgundy); }
+.ap-links a span:first-child { font:400 clamp(27px,2.5vw,39px)/1.15 var(--font-b-display); letter-spacing:-.03em; }
+.ap-links a span:nth-child(2) { font-size:15px; color:var(--b-body-2); }
+.ap-links a svg { transition:transform .24s; }
+.ap-rows { margin-top:46px; }
+.ap-rows>div { padding:26px 0; display:grid; grid-template-columns:6% 34% 1fr; border-top:1px solid var(--b-rule); gap:3%; }
+.ap-rows .ap-label { margin-top:5px; }
+.ap .ap-rows h3 { font-size:clamp(27px,2.2vw,36px); margin-bottom:0; }
+.ap-rows+.ap-actions { margin-top:15px; }
+@media(max-width:1050px) {
+  .ap .b-wrap { width:89%; }
+  .ap-products { grid-template-columns:repeat(2,1fr); gap:38px 24px; }
+  .ap .ap-photo p { max-width:62%; }
+}
+@media(max-width:760px) {
+  .ap .b-wrap { width:calc(100% - 44px); }
+  .ap .ap-intro h1,.ap .ap-intro h2 { font-size:clamp(40px,10.6vw,64px); margin:21px 0 15px; overflow-wrap:anywhere; }
+  .ap .ap-photo p { max-width:52ch; }
+  .ap-feature,.ap-heading,.ap-columns { grid-template-columns:1fr; gap:26px; }
+  .ap-photo { padding:128px 0 65px; }
+  .ap-photo::before { background:linear-gradient(100deg,#0f0b0ce8,#0f0b0c88); }
+  .ap .ap-section { padding-block:54px; }
+  .ap .ap-feature>div:first-child { min-height:230px; }
+  .ap-links a { grid-template-columns:1fr auto; gap:6px 14px; }
+  .ap-links a svg { grid-area:1/2/3; }
+  .ap-rows>div { grid-template-columns:26px 1fr; gap:12px; }
+  .ap-rows p { grid-column:2; }
+}
+@media(max-width:540px) {
+  .ap-products { grid-template-columns:1fr; gap:32px; }
+  .ap-products .ap-paper { aspect-ratio:1.85; }
+  .ap-products h3 { margin-top:15px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ap * { transition:none!important; }
+}
+
+/* The site-wide heading rule sets a dark ink directly on every heading.
+   Set text on the headings themselves for all dark sections. */
+.ap .ap-platform :is(h1,h2,h3,h4,h5,h6), .ap .ap-photo :is(h1,h2,h3) { color:#fff; }
+.ap .ap-platform .ap-label { color:#f9e0dd; }
+.ap .ap-platform :is(a,p) { color:#fff; }
+.ap .ap-platform .ap-switcher a { color:#f5dcd9; }
+.ap .ap-platform .ap-switcher a:is([aria-current],:hover) { color:white; }
+@media(max-width:960px) {
+  .ap .ap-electrical .ap-switcher a[aria-current] { color:var(--b-burgundy); background:white; }
+}

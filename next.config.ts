@@ -19,6 +19,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/implementation-and-pricing", destination: "/implementation", permanent: true },
+      // Keep saved industry links pointed at the corresponding workflow tab.
+      { source: "/industries/transformer-manufacturers", destination: "/industries/power-and-electrical#transformers", permanent: true },
+      { source: "/industries/switchgear-manufacturers", destination: "/industries/power-and-electrical#switchgear", permanent: true },
+      { source: "/industries/electric-motor-manufacturers", destination: "/industries/power-and-electrical#motors", permanent: true },
+      { source: "/industries/control-panel-manufacturers", destination: "/industries/power-and-electrical#panels", permanent: true },
+      { source: "/industries/custom-electrical-assemblies", destination: "/industries/power-and-electrical#assemblies", permanent: true },
+      { source: "/industries/metal-fabrication", destination: "/industries/design-to-manufacture#fabrication", permanent: true },
+      { source: "/industries/precision-machining", destination: "/industries/design-to-manufacture#machining", permanent: true },
+      { source: "/industries/custom-machinery", destination: "/industries/design-to-manufacture#machinery", permanent: true },
+      { source: "/industries/other-electrical-products", destination: "/industries/power-and-electrical#assemblies", permanent: true },
       { source: "/company", destination: "/about", permanent: true },
       { source: "/company/careers", destination: "/careers", permanent: true },
       // Aerium Blitz was renamed Aerium Accelerate; keep links to the old page working.

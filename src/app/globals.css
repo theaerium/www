@@ -466,7 +466,11 @@ body {
 }
 .b-nav-mobile { display: none; }
 
-@media (max-width: 900px) {
+@media (min-width: 1081px) and (max-width: 1280px) {
+    .b-nav-inner { grid-template-columns: 170px 1fr auto; padding: 0 22px; }
+    .b-nav-link { font-size: 15px; padding-inline: 8px; }
+}
+@media (max-width: 1080px) {
     .b-nav-inner { grid-template-columns: 1fr auto; padding: 0 20px; }
     .b-nav-links, .b-nav-cta { display: none; }
     .b-nav-burger { display: inline-flex; }
@@ -479,6 +483,15 @@ body {
         display: block; color: var(--b-ink); text-decoration: none;
         font-size: 17px; font-weight: 500; padding: 12px 0;
     }
+    .b-nav-mobile-group > summary {
+        cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        font-size: 17px; font-weight: 500; padding: 12px 0; list-style: none;
+    }
+    .b-nav-mobile-group > summary::-webkit-details-marker { display: none; }
+    .b-nav-mobile-group > summary::after { content: "+"; }
+    .b-nav-mobile-group[open] > summary { color: var(--b-burgundy); }
+    .b-nav-mobile-group[open] > summary::after { content: "−"; }
+    .b-nav-mobile-group[open] { padding-bottom: 12px; border-bottom: 1px solid var(--b-rule); }
     .b-nav-mobile a.b-nav-mobile-sub { font-size: 15px; color: var(--b-body); padding: 8px 0 8px 14px; }
     .b-nav-mobile a.b-btn { display: flex; color: #FFFFFF; padding: 14px 22px; }
     .b-nav-mobile-label { color: var(--b-muted); font-size: 13px; font-weight: 500; padding-top: 12px; }
