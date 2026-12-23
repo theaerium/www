@@ -67,7 +67,7 @@ const tabs: [Menu, Menu, MenuLink, MenuLink, Menu] = [
         size: "plain",
         links: [
           { title: "Power and electrical", href: routes.solutions.power },
-          { title: "Design to manufacture", href: routes.solutions.designToManufacture },
+          { title: "Custom & Contract Manufacturing", href: routes.solutions.customManufacturing },
           { title: "Chemicals", href: routes.solutions.chemicals },
           { title: "Distributors", href: routes.solutions.distributors },
         ],

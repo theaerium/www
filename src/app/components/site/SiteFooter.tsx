@@ -35,7 +35,7 @@ const columns = [
       { label: "Electric motor manufacturers", href: routes.solutions.motors },
       { label: "Control panel manufacturers", href: routes.solutions.panels },
       { label: "Custom electrical assemblies", href: routes.solutions.other },
-      { label: "Design to manufacture", href: routes.solutions.designToManufacture },
+      { label: "Custom & Contract Manufacturing", href: routes.solutions.customManufacturing },
       { label: "Chemicals", href: routes.solutions.chemicals },
       { label: "Distributors", href: routes.solutions.distributors },
     ],

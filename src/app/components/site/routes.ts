@@ -26,7 +26,7 @@ export const routes = {
   // Each opens its card in the homepage Industries section.
   industries: {
     power: "/#industries-power",
-    designToManufacture: "/#industries-design-to-manufacture",
+    customManufacturing: "/#industries-design-to-manufacture",
     chemicals: "/#industries-chemicals",
     distributors: "/#industries-distributors",
   },
@@ -37,10 +37,10 @@ export const routes = {
     motors: "/industries/power-and-electrical#motors",
     panels: "/industries/power-and-electrical#panels",
     other: "/industries/power-and-electrical#assemblies",
-    designToManufacture: "/industries/design-to-manufacture",
-    fabrication: "/industries/design-to-manufacture#fabrication",
-    machining: "/industries/design-to-manufacture#machining",
-    machinery: "/industries/design-to-manufacture#machinery",
+    customManufacturing: "/industries/custom-contract-manufacturing",
+    fabrication: "/industries/custom-contract-manufacturing#fabrication",
+    machining: "/industries/custom-contract-manufacturing#machining",
+    machinery: "/industries/custom-contract-manufacturing#machinery",
     chemicals: "/industries/chemicals",
     distributors: "/industries/distributors",
   },

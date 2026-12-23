@@ -803,6 +803,13 @@ body {
     color: rgba(255, 255, 255, 0.8);
     font-size: 28px; font-weight: 600; line-height: 32px; letter-spacing: -0.03em;
 }
+/* The long industry name must also fit the collapsed card at tablet widths. */
+.b-industry-card[href="/#industries-design-to-manufacture"] { container-type: inline-size; }
+.b-industry-card[href="/#industries-design-to-manufacture"] .b-industry-title-compact {
+    font-size: clamp(14px, calc(14cqw - 7px), 28px);
+    line-height: 1.17;
+    text-wrap: balance;
+}
 /* The detail block keeps its expanded width so text never reflows mid-animation. */
 .b-industry-detail { width: 752px; max-width: calc(100% - 48px); display: flex; flex-direction: column; gap: 20px; opacity: 0; }
 .b-industry-title { font-size: 44px; font-weight: 600; line-height: 46px; letter-spacing: -0.03em; white-space: normal; overflow-wrap: anywhere; }

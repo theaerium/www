@@ -2,14 +2,14 @@ import { processes } from "../../_shared/directory";
 import SectorPage from "../../_shared/SectorPage";
 
 export const metadata = {
-  title: "AI for custom manufacturing · Aerium",
-  description: "A drawing changes after the first parts have been cut. Aerium connects engineering files, machine schedules, and shop records so your team can see what’s affected, plan the next run, and reuse what worked last time.",
+  title: "AI for custom and contract manufacturing · Aerium",
+  description: "For machine shops, fabricators, and custom equipment builders, the challenge is often in the next run. Aerium connects customer drawings, job costs, and machine schedules so your team can check margins and promise a delivery date it can meet.",
 };
 
 export default function Page() {
   return <SectorPage data={{
-    label: "Design to manufacture",
-    title: "AI for custom manufacturing",
+    label: "Custom & Contract Manufacturing",
+    title: "AI for custom and contract manufacturing",
     intro: metadata.description,
     photo: "home/industry-design-to-manufacture",
     action: "Explore by process",

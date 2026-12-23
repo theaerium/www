@@ -4,6 +4,7 @@ import { useLanguage } from "@/lib/i18n/language";
 import { routes } from "@/app/components/site/routes";
 import SiteShell from "@/app/components/site/SiteShell";
 import { Action, NextSteps, PhotoIntro } from "./Applications";
+import { Guide } from "./Guide";
 import { UseCases, type UseCase } from "./UseCases";
 import "./industry-page.css";
 
@@ -13,6 +14,7 @@ type Profile = {
   headline: string;
   intro: string;
   action: string;
+  lifecycle: [step: string, body: string][];
   question: string;
   situation: string;
   recommendation: string;
@@ -63,7 +65,11 @@ export function IndustryPage({ data }: { data: Profile }) {
   return <SiteShell navOverlay>
     <div className="ap">
       <PhotoIntro label="Engineer-to-order manufacturing" title={data.headline} intro={data.intro}
-        photo="images/metal-fabrication" link="#decision" action={data.action}/>
+        photo="images/metal-fabrication" link="#order" action={data.action}/>
+      <Guide anchor="order" label={"From specification to shipment"}
+        title={"What can you commit to before the design is final?"}
+        intro={"The customer wants a ship date while engineering is still sizing components. Follow the decisions that affect that date across transformer, switchgear, and custom machinery orders."}
+        rows={data.lifecycle} links={[["Trace a design change", "#decision"], ["Explore power and electrical", routes.solutions.power]]}/>
       <Decision data={data}/>
       <UseCases label="Engineer-to-order manufacturing" items={data.uses}/>
       <section className="b-wrap ap-section ap-pair ap-proof" id="measure">
