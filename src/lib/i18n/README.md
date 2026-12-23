@@ -22,7 +22,7 @@ Run `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build`.
 The tests check fallback behavior, interpolation, catalog integrity and JSX
 coverage. No translation service or model is called at runtime.
 
-The third-party booking calendar keeps its own language settings. The five
+The third-party booking calendar keeps its own language settings. The seven
 homepage product screenshots have French presentation labels in
 `screenshot-copy.fr.ts`; the source images and technical record IDs stay intact.
 The labels scale with their source image and switch back to the original English
