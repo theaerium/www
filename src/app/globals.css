@@ -466,7 +466,11 @@ body {
 }
 .b-nav-mobile { display: none; }
 
-@media (max-width: 900px) {
+@media (min-width: 1081px) and (max-width: 1280px) {
+    .b-nav-inner { grid-template-columns: 170px 1fr auto; padding: 0 22px; }
+    .b-nav-link { font-size: 15px; padding-inline: 8px; }
+}
+@media (max-width: 1080px) {
     .b-nav-inner { grid-template-columns: 1fr auto; padding: 0 20px; }
     .b-nav-links, .b-nav-cta { display: none; }
     .b-nav-burger { display: inline-flex; }
@@ -479,6 +483,15 @@ body {
         display: block; color: var(--b-ink); text-decoration: none;
         font-size: 17px; font-weight: 500; padding: 12px 0;
     }
+    .b-nav-mobile-group > summary {
+        cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        font-size: 17px; font-weight: 500; padding: 12px 0; list-style: none;
+    }
+    .b-nav-mobile-group > summary::-webkit-details-marker { display: none; }
+    .b-nav-mobile-group > summary::after { content: "+"; }
+    .b-nav-mobile-group[open] > summary { color: var(--b-burgundy); }
+    .b-nav-mobile-group[open] > summary::after { content: "−"; }
+    .b-nav-mobile-group[open] { padding-bottom: 12px; border-bottom: 1px solid var(--b-rule); }
     .b-nav-mobile a.b-nav-mobile-sub { font-size: 15px; color: var(--b-body); padding: 8px 0 8px 14px; }
     .b-nav-mobile a.b-btn { display: flex; color: #FFFFFF; padding: 14px 22px; }
     .b-nav-mobile-label { color: var(--b-muted); font-size: 13px; font-weight: 500; padding-top: 12px; }
@@ -789,6 +802,13 @@ body {
     right: 24px;
     color: rgba(255, 255, 255, 0.8);
     font-size: 28px; font-weight: 600; line-height: 32px; letter-spacing: -0.03em;
+}
+/* The long industry name must also fit the collapsed card at tablet widths. */
+.b-industry-card[href="/#industries-design-to-manufacture"] { container-type: inline-size; }
+.b-industry-card[href="/#industries-design-to-manufacture"] .b-industry-title-compact {
+    font-size: clamp(14px, calc(14cqw - 7px), 28px);
+    line-height: 1.17;
+    text-wrap: balance;
 }
 /* The detail block keeps its expanded width so text never reflows mid-animation. */
 .b-industry-detail { width: 752px; max-width: calc(100% - 48px); display: flex; flex-direction: column; gap: 20px; opacity: 0; }

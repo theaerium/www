@@ -8,100 +8,10 @@ import { useEffect, useRef, useState } from "react";
 import AeriumLogo from "./AeriumLogo";
 import RollLabel from "./RollLabel";
 import { SiteLink } from "./sections";
-import { CONTACT_EMAIL, routes } from "./routes";
+import { tabs, type Menu, type MenuLink } from "./navigation";
+import { routes } from "./routes";
 
-type MenuLink = { title: string; href: string; desc?: string };
-type MenuColumn = { label: string; links: MenuLink[]; size?: "large" | "regular" | "plain" };
-type Menu = {
-  id: string;
-  title: string;
-  columns: MenuColumn[];
-  featured: { label: string; image: string; caption: string; href: string };
-};
-
-const MENUS: Menu[] = [
-  {
-    id: "product",
-    title: "Product",
-    columns: [
-      {
-        label: "Platform",
-        size: "large",
-        links: [
-          { title: "Foundation", desc: "Every system you run, in one live model", href: routes.products.foundation },
-          { title: "Forge", desc: "Custom models built for your business", href: routes.products.forge },
-          { title: "Workforce", desc: "Agents that run workflows end to end", href: routes.products.workforce },
-        ],
-      },
-      {
-        label: "Use cases",
-        links: [
-          { title: "Quoting, estimation, & costing", desc: "Faster quotes, accurate costs, and healthier margins", href: routes.useCases.quoting },
-          { title: "Supply Chain Planning", desc: "Demand, inventory, and suppliers, in sync", href: routes.useCases.supplyChain },
-          { title: "Plant & Warehouse Operations", desc: "Production, stock, and shipments, coordinated", href: routes.useCases.operations },
-        ],
-      },
-      {
-        label: "Industries",
-        size: "plain",
-        links: [
-          { title: "Power and electrical", href: routes.industries.power },
-          { title: "Design to manufacture", href: routes.industries.designToManufacture },
-          { title: "Chemicals", href: routes.industries.chemicals },
-          { title: "Distributors", href: routes.industries.distributors },
-        ],
-      },
-    ],
-    featured: {
-      label: "Customer story",
-      image: "/site/home/customer-story.jpg",
-      caption: "How Ward Industrials automated 90% of its targeted work in three weeks",
-      href: routes.customers,
-    },
-  },
-  {
-    id: "company",
-    title: "Company",
-    columns: [
-      {
-        label: "Company",
-        size: "large",
-        links: [
-          { title: "About", desc: "Who we are and how we work", href: routes.about },
-          { title: "Careers", desc: "Build with us on site", href: routes.careers },
-        ],
-      },
-      {
-        label: "Learn",
-        links: [
-          { title: "Media and events", desc: "Talks, press, and where to find us", href: routes.media },
-          { title: "Security", desc: "Hosting, access, and audit", href: routes.security },
-          { title: "FAQ", desc: "Security, effort, and timelines", href: routes.faq },
-        ],
-      },
-      {
-        label: "Contact",
-        size: "plain",
-        links: [
-          { title: "Book a demo", href: routes.bookDemo },
-          { title: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
-        ],
-      },
-    ],
-    featured: {
-      label: "Platform",
-      image: "/site/images/equipment.jpg",
-      caption: "See how Foundation, Forge, and Workforce fit together",
-      href: routes.platform,
-    },
-  },
-];
-
-const LINKS = [
-  { href: routes.customers, title: "Customers" },
-  { href: routes.accelerate, title: "Accelerate" },
-  { href: routes.research, title: "Research" },
-];
+const MENUS = tabs.filter((item): item is Menu => "columns" in item);
 
 const Arrow = () => (
   <svg className="b-arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
@@ -141,6 +51,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const clickedMenu = useRef<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
@@ -153,7 +64,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenMenu(null);
+      if (event.key === "Escape") { clickedMenu.current = null; setOpenMenu(null); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -161,16 +72,23 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
 
   const open = (id: string) => {
     clearTimeout(closeTimer.current);
+    if (clickedMenu.current !== id) clickedMenu.current = null;
     setOpenMenu(id);
+  };
+  const close = () => {
+    clearTimeout(closeTimer.current);
+    clickedMenu.current = null;
+    setOpenMenu(null);
   };
   // A short grace period lets the pointer cross the gap between trigger and panel.
   const scheduleClose = () => {
     clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setOpenMenu(null), 140);
+    closeTimer.current = setTimeout(close, 140);
   };
-  const close = () => {
-    clearTimeout(closeTimer.current);
-    setOpenMenu(null);
+  const toggle = (id: string, keyboard: boolean) => {
+    if (openMenu === id && (keyboard || clickedMenu.current === id)) return close();
+    clickedMenu.current = id;
+    open(id);
   };
 
   const transparent = overlay && !scrolled && !mobileOpen && !openMenu;
@@ -189,42 +107,22 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
           </Link>
 
           <nav className="b-nav-links">
-            {MENUS.slice(0, 1).map((menu) => (
+            {tabs.map((item) => "columns" in item ? (
               <button
-                key={menu.id}
+                key={item.id}
                 type="button"
-                className={`b-nav-link ${openMenu === menu.id ? "is-active" : ""}`}
-                aria-expanded={openMenu === menu.id}
-                aria-controls={`mega-${menu.id}`}
-                onMouseEnter={() => open(menu.id)}
-                onClick={() => (openMenu === menu.id ? close() : open(menu.id))}
+                className={`b-nav-link ${openMenu === item.id ? "is-active" : ""}`}
+                aria-expanded={openMenu === item.id}
+                aria-controls={`mega-${item.id}`}
+                onMouseEnter={() => open(item.id)}
+                onClick={(event) => toggle(item.id, event.detail === 0)}
               >
-                {localize(menu.title)}
+                {localize(item.title)}
               </button>
-            ))}
-            {LINKS.map((l) =>
-              l.href === routes.research || isPlainAnchor(l.href) ? (
-                <a key={l.title} href={l.href} className="b-nav-link" onMouseEnter={close}>
-                  {localize(l.title)}
-                </a>
-              ) : (
-                <Link key={l.title} href={l.href} className="b-nav-link" onMouseEnter={close}>
-                  {localize(l.title)}
-                </Link>
-              ),
-            )}
-            {MENUS.slice(1).map((menu) => (
-              <button
-                key={menu.id}
-                type="button"
-                className={`b-nav-link ${openMenu === menu.id ? "is-active" : ""}`}
-                aria-expanded={openMenu === menu.id}
-                aria-controls={`mega-${menu.id}`}
-                onMouseEnter={() => open(menu.id)}
-                onClick={() => (openMenu === menu.id ? close() : open(menu.id))}
-              >
-                {localize(menu.title)}
-              </button>
+            ) : (
+              <a key={item.title} href={item.href} className="b-nav-link" onMouseEnter={close}>
+                {localize(item.title)}
+              </a>
             ))}
           </nav>
 
@@ -281,29 +179,23 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
 
         {mobileOpen && (
           <div className="b-nav-mobile">
-            {MENUS.map((menu) => (
-              <div key={menu.id} className="b-nav-mobile-group">
-                {menu.columns.map((column) => (
+            {tabs.map((item) => "columns" in item ? (
+              <details name="mobile-navigation" className="b-nav-mobile-group" key={item.id}>
+                <summary>{localize(item.title)}</summary>
+                {item.columns.map((column) => (
                   <div key={column.label}>
                     <div className="b-nav-mobile-label">{localize(column.label)}</div>
-                    {column.links.map((link) =>
-                      isPlainAnchor(link.href) ? (
-                        <a key={link.title} href={link.href} className="b-nav-mobile-sub" onClick={() => setMobileOpen(false)}>
-                          {localize(link.title)}
-                        </a>
-                      ) : (
-                        <Link key={link.title} href={link.href} className="b-nav-mobile-sub" onClick={() => setMobileOpen(false)}>
-                          {localize(link.title)}
-                        </Link>
-                      ),
-                    )}
+                    {column.links.map((link) => (
+                      <a key={link.title} href={link.href} className="b-nav-mobile-sub" onClick={() => setMobileOpen(false)}>
+                        {localize(link.title)}
+                      </a>
+                    ))}
                   </div>
                 ))}
-              </div>
-            ))}
-            {LINKS.map((l) => (
-              <a key={l.title} href={l.href} onClick={() => setMobileOpen(false)}>
-                {localize(l.title)}
+              </details>
+            ) : (
+              <a key={item.title} href={item.href} onClick={() => setMobileOpen(false)}>
+                {localize(item.title)}
               </a>
             ))}
             <Link

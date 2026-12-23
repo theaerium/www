@@ -6,7 +6,6 @@ import {
   FRENCH_SCREENSHOT_COPY,
   FRENCH_MOSAIC_TABS,
   FRENCH_ADD_SOURCE,
-  FRENCH_QUOTE_TABS,
   type ScreenshotLabel,
 } from "./screenshot-copy.fr";
 
@@ -20,7 +19,6 @@ function Label({
   background = "#fafafa",
   color = "#777",
   weight = 400,
-  serif = false,
   lineHeight = 1.35,
   align = "left",
 }: ScreenshotLabel) {
@@ -34,7 +32,7 @@ function Label({
           color,
           fontSize: size,
           fontWeight: weight,
-          fontFamily: serif ? "Georgia, serif" : "Arial, sans-serif",
+          fontFamily: "Arial, sans-serif",
           lineHeight,
           display: "flex",
           alignItems: "center",
@@ -134,51 +132,7 @@ function MosaicHeader({ view }: { view: "sources" | "graph" | "search" }) {
   );
 }
 
-function QuoteTabs() {
-  return (
-    <g>
-      <rect x="99" y="208" width="226" height="45" rx="12" fill="#f2ece8" />
-      <rect
-        x="104"
-        y="212"
-        width="104"
-        height="37"
-        rx="7"
-        fill="#fff9f6"
-        stroke="#e4dad4"
-      />
-      <g fill="none" stroke="#6b3030" strokeWidth="1.5" strokeLinejoin="round">
-        <path d="M117 224h7l3 3v10h-10zM124 224v4h3M120 231h4M120 234h4" />
-        <circle cx="232" cy="231" r="7" />
-        <path d="M232 226v5l4 2" />
-      </g>
-      <Label
-        x={138}
-        y={216}
-        width={63}
-        height={29}
-        text={FRENCH_QUOTE_TABS.quote}
-        size={16}
-        color="#390007"
-        background="transparent"
-        align="center"
-      />
-      <Label
-        x={245}
-        y={216}
-        width={75}
-        height={29}
-        text={FRENCH_QUOTE_TABS.history}
-        size={15}
-        color="#390007"
-        background="transparent"
-        align="center"
-      />
-    </g>
-  );
-}
-
-/** Localized HTML labels retain the original product imagery and stable source IDs. */
+/** Prefer a full localized capture when available, otherwise overlay the translated labels. */
 export default function LocalizedScreenshot({
   src,
   alt,
@@ -193,7 +147,8 @@ export default function LocalizedScreenshot({
   style: CSSProperties;
 }) {
   const { language } = useLanguage();
-  const copy = language === "fr" ? FRENCH_SCREENSHOT_COPY[src] : undefined;
+  const translation = language === "fr" ? FRENCH_SCREENSHOT_COPY[src] : undefined;
+  const copy = translation && "labels" in translation ? translation : undefined;
   return (
     <div
       className={className}
@@ -204,20 +159,19 @@ export default function LocalizedScreenshot({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={src}
+        src={translation && "src" in translation ? translation.src : src}
         alt=""
         style={{ display: "block", width: "100%", height: "auto" }}
       />
       {copy && (
         <svg
-          viewBox={`0 0 2000 ${copy.height}`}
+          viewBox={`0 0 ${copy.width ?? 2000} ${copy.height}`}
           width="100%"
           height="100%"
           style={{ position: "absolute", inset: 0 }}
           aria-hidden="true"
         >
           {copy.mosaic && <MosaicHeader view={copy.mosaic} />}
-          {copy.quoteTabs && <QuoteTabs />}
           {copy.labels.map((item, index) => (
             <Label key={index} {...item} />
           ))}

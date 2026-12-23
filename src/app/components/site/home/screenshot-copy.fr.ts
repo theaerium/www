@@ -11,7 +11,6 @@ export type ScreenshotLabel = {
   background?: string;
   color?: string;
   weight?: number;
-  serif?: boolean;
   lineHeight?: number;
   align?: "left" | "center" | "right";
 };
@@ -19,7 +18,7 @@ type Copy = {
   height: number;
   labels: ScreenshotLabel[];
   mosaic?: "sources" | "graph" | "search";
-  quoteTabs?: boolean;
+  width?: number;
 };
 export const FRENCH_MOSAIC_TABS = [
   "Sources",
@@ -32,7 +31,6 @@ export const FRENCH_MOSAIC_TABS = [
   "Paramètres",
 ];
 export const FRENCH_ADD_SOURCE = "Ajouter une source";
-export const FRENCH_QUOTE_TABS = { quote: "Devis", history: "Historique" };
 const label = (
   x: number,
   y: number,
@@ -42,10 +40,12 @@ const label = (
   extra: Partial<ScreenshotLabel> = {},
 ): ScreenshotLabel => ({ x, y, width, height, text, ...extra });
 const dark = { background: "#390007", color: "#fff" };
-const cream = { background: "#fdf8f4", color: "#390007" };
-const quote = { background: "#fff9f6", color: "#390007" };
+const heading = { color: "#111", size: 29 };
+const metric = { color: "#545454", size: 13 };
+const smallHeading = { color: "#171717", size: 19, weight: 500 };
+const side = { ...smallHeading, background: "#f3f3f3" };
 
-export const FRENCH_SCREENSHOT_COPY: Record<string, Copy> = {
+export const FRENCH_SCREENSHOT_COPY: Record<string, Copy | { src: string }> = {
   "/site/home/product-sources.jpg": {
     height: 1667,
     mosaic: "sources",
@@ -212,181 +212,43 @@ export const FRENCH_SCREENSHOT_COPY: Record<string, Copy> = {
       }),
     ],
   },
-  "/site/home/product-job-archive.jpg": {
-    height: 1663,
+  "/site/home/product-job-history.jpg": { src: "/site/home/product-job-history-fr.jpg" },
+  "/site/home/use-cases-quote-review.jpg": {
+    width: 1410, height: 824,
     labels: [
-      label(664, 573, 640, 42, "Recherche par dessin", {
-        ...cream,
-        size: 30,
-        serif: true,
-        weight: 600,
-      }),
-      label(
-        622,
-        625,
-        715,
-        65,
-        "Importez un dessin technique pour retrouver des fabrications à la géométrie similaire dans vos archives.",
-        { ...cream, color: "#8c5a50", size: 22 },
-      ),
-      label(650, 848, 664, 37, "Cliquez pour importer un dessin", {
-        ...cream,
-        background: "#faf7f2",
-        color: "#8c5a50",
-        size: 23,
-        align: "center",
-      }),
-      label(650, 891, 664, 27, "PNG, JPG, PDF, DWG ou DXF", {
-        ...cream,
-        background: "#faf7f2",
-        color: "#8c5a50",
-        size: 19,
-        align: "center",
-      }),
-      label(1240, 1032, 95, 38, "Annuler", { ...cream, size: 23, weight: 600 }),
+      label(323, 178, 540, 43, "Révision du devis", heading),
+      ...["Prix client, taxes comprises", "Coût estimé", "Marge brute", "Livraison prévue"].map((text, i) =>
+        label(341 + i * 260, 277, 218, 22, text, metric)),
+      label(323, 428, 500, 31, "Sommaire commercial", smallHeading),
+      label(323, 461, 420, 25, "USD · valide 30 jours à compter de la date d’émission", metric),
+      ...["Matériel et fournitures", "Ingénierie, installation et services", "Imprévus (7,5 %)", "Sous-total", "Taxes (0 %)", "Total"].map((text, i) =>
+        label(335, 551 + 44.5 * i, 381, 27, text, { size: 13, background: "#fff", color: "#111" })),
     ],
   },
-  "/site/home/use-cases-quote.jpg": {
-    height: 1165,
-    quoteTabs: true,
+  "/site/home/use-cases-delivery.jpg": {
+    width: 1280, height: 748,
     labels: [
-      label(98, 94, 245, 21, "RÉCEPTION", {
-        ...quote,
-        color: "#b07955",
-        size: 13,
-      }),
-      label(98, 116, 480, 39, "Estimation du devis", {
-        ...quote,
-        size: 28,
-        serif: true,
-      }),
-      label(155, 282, 174, 31, "Pressuriseur de frein", {
-        ...quote,
-        size: 16,
-        serif: true,
-      }),
-      label(330, 284, 105, 25, "35 % terminé", {
-        ...quote,
-        background: "#efded7",
-        size: 13,
-      }),
-      label(1527, 285, 102, 29, "Exporter le devis", { ...quote, size: 13 }),
-      label(1685, 285, 110, 29, "Comparer les devis", { ...quote, size: 12 }),
-      label(1845, 285, 119, 29, "Nouveau devis", { ...quote, size: 13 }),
-      label(98, 355, 260, 27, "Heures estimées", {
-        ...quote,
-        color: "#8c5a50",
-        size: 13,
-      }),
-      label(720, 355, 260, 27, "Prix de vente estimé", {
-        ...quote,
-        color: "#8c5a50",
-        size: 13,
-      }),
-      label(1343, 355, 260, 27, "Coût estimé", {
-        ...quote,
-        color: "#8c5a50",
-        size: 13,
-      }),
-      label(98, 383, 230, 40, "171 h", {
-        ...quote,
-        size: 34,
-        serif: true,
-        lineHeight: 1,
-      }),
-      label(720, 383, 240, 40, "216 579 $ CA", {
-        ...quote,
-        size: 30,
-        serif: true,
-      }),
-      label(1343, 383, 270, 40, "127 760 $ CA", {
-        ...quote,
-        size: 30,
-        serif: true,
-      }),
-      label(98, 434, 258, 27, "Marge bénéficiaire = 41 %", {
-        ...quote,
-        size: 15,
-      }),
-      label(98, 468, 330, 28, "Voir le détail des coûts", {
-        ...quote,
-        color: "#b07955",
-        size: 15,
-      }),
-      label(
-        98,
-        520,
-        655,
-        27,
-        "Calcul pondéré à partir de 5 fabrications similaires, similarité de 71 à 93 %",
-        { ...quote, size: 14 },
-      ),
-      label(98, 550, 135, 27, "Voir les 5 dossiers", {
-        ...quote,
-        color: "#b07955",
-        size: 14,
-      }),
-      label(233, 550, 220, 27, "Voir les critères de similarité", {
-        ...quote,
-        color: "#b07955",
-        size: 14,
-      }),
-      label(
-        143,
-        620,
-        640,
-        30,
-        "Informations absentes du cahier des charges (11)",
-        { ...quote, background: "#fdf2eb", color: "#b07955", size: 16 },
-      ),
-      label(1776, 620, 143, 31, "Copier pour le client", {
-        ...quote,
-        size: 13,
-      }),
-      label(
-        117,
-        661,
-        1310,
-        337,
-        [
-          "Nom du client. Nécessaire pour classer le devis et le comparer aux fabrications antérieures.",
-          "Date du document. Permet d’identifier la révision utilisée pour le devis.",
-          "Identifiant de l’équipement / de l’outillage. Relie le dossier à l’équipement et aux travaux antérieurs.",
-          "Révision G-AMS. Détermine les clauses applicables.",
-          "Ligne / colonne. Précise l’accès pour l’installation, les raccordements et les interférences.",
-          "Temps takt. Détermine la cadence requise et le dimensionnement du mécanisme.",
-          "Poids de la pièce. Détermine le dimensionnement du dispositif de levage, de l’équilibreur et de la structure.",
-          "Heures d’installation. Temps de travail à estimer s’il n’est pas indiqué.",
-          "Heures de formation. Prestation à chiffrer, souvent omise lorsqu’elle n’est pas précisée.",
-          "Travaux requis. Précisent les intervenants et la nécessité de recourir à un sous-traitant.",
-          "Dates clés. Permettent de vérifier la faisabilité des travaux.",
-        ].join("\n"),
-        { ...quote, background: "#fdf2eb", size: 15, lineHeight: 2 },
-      ),
-      label(99, 1034, 280, 27, "INFORMATIONS CLÉS", {
-        ...quote,
-        color: "#8c5a50",
-        size: 13,
-      }),
-      label(98, 1075, 240, 27, "Intitulé du projet", {
-        ...quote,
-        color: "#8c5a50",
-        size: 13,
-      }),
-      label(98, 1097, 340, 31, "Pressuriseur de frein", { ...quote, size: 15 }),
-      label(
-        1034,
-        1034,
-        860,
-        24,
-        "Sélectionnez une valeur pour afficher sa source.",
-        { ...quote, color: "#8c5a50", size: 13 },
-      ),
-      label(1118, 1057, 790, 16, "CAHIER DES CHARGES DE L’ÉQUIPEMENT", {
-        background: "#fff",
-        size: 13,
-        weight: 600,
-      }),
+      label(315, 116, 418, 42, "Livraison d’acier retardée de 9 jours", { ...heading, size: 24 }),
+      ...["Date initiale", "Date révisée", "Stock non attribué"].map((text, i) =>
+        label(330 + i * 187, 210, 170, 21, text, metric)),
+      label(318, 340, 536, 29, "Commandes et clients concernés", smallHeading),
+      label(318, 370, 563, 24, "Une commande sera en retard si la nouvelle date est acceptée.", metric),
+      label(318, 684, 530, 30, "Solutions de rattrapage", smallHeading),
+      label(934, 117, 329, 30, "Fractionner la livraison", { ...smallHeading, size: 21 }),
+      label(934, 148, 330, 44, "180 $ de plus pour respecter les deux engagements de livraison", { ...metric, size: 14 }),
+      label(933, 198, 310, 31, "Approvisionnement", { ...smallHeading, size: 15 }),
+    ],
+  },
+  "/site/home/use-cases-capacity.jpg": {
+    width: 1410, height: 824,
+    labels: [
+      label(36, 115, 531, 42, "Capacité de production", heading),
+      label(36, 157, 840, 28, "Comparez les heures disponibles, les travaux prévus et la charge des équipes par usine.", { ...metric, size: 14 }),
+      ...["Heures qualifiées disponibles", "Heures réservées", "Solde", "Utilisation"].map((text, i) =>
+        label(55 + i * 257, 278, 233, 22, text, metric)),
+      label(1118, 108, 275, 36, "Contraintes de planification", side),
+      ...["Matières disponibles", "Compétences requises", "Capacité partagée", "Postes de travail", "Calendrier de l’usine"].map((text, i) =>
+        label(1118, 178 + i * 105, 273, 25, text, { ...side, size: 14, weight: 600 })),
     ],
   },
 };
