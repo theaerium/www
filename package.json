@@ -12,6 +12,7 @@
     "predev": "tsx scripts/prepare-sitemap.ts",
     "prebuild": "tsx scripts/prepare-sitemap.ts",
     "postbuild": "node scripts/check-sitemap.mjs",
+    "test:solutions": "node --import tsx --test tests/solutions.test.ts",
     "test:indexing": "node --import tsx --test tests/indexing.test.mjs"
   },
   "dependencies": {
