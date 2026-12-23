@@ -6,28 +6,30 @@ import { Guide } from "../_shared/Guide";
 
 export const metadata = {
   title: "Manufacturing data platform · Aerium",
-  description: "Aerium Foundation connects your ERP, engineering files, machine logs, and supplier updates. See which jobs depend on a part, machine, or drawing, and trace each answer to the original record.",
+  description: "Aerium connects your ERP, engineering files, production records, and spreadsheets. Give every team a shared foundation for reporting, forecasting, and AI that can act on the results.",
 };
 
 export default function DataPlatform() {
   return <SiteShell navOverlay><div className="ap">
-    <PhotoIntro label="Manufacturing data platform" title={"Which orders depend on this machine?"} intro={metadata.description}
-      photo="home/product-backdrop" link="#records" action={"Trace the impact"}/>
-    <Guide anchor="records" label={"Inside Foundation"}
-      title={"Follow a stoppage from the machine to the customer."}
-      intro={"The press is down. Maintenance knows the machine by its asset tag. Planning uses a work center number. Customer service has order numbers. Foundation maps the connections between them."}
-      rows={[
-        ["Identify the machine", "Match the alarm and maintenance record to the work center and its scheduled operations. Flag any equipment identifiers that IT needs to reconcile."],
-        ["Find the work in progress", "Link the queue to production scans, released drawings, and completed quantities. Check which parts have already cleared the press and which still need it."],
-        ["Trace customer commitments", "Follow those parts through the bill of materials to open customer orders. Show the delivery date, remaining operations, and last update behind each result."],
-        ["Keep control of access", "Start with read access to the records the team needs. Your ERP remains the system of record. IT defines who can see cost data, approve a change, or write it back."],
-      ]}
-      links={[["View Foundation", routes.products.foundation],["See a switchgear workflow", routes.solutions.switchgear]]}/>
+    <PhotoIntro label="Manufacturing data platform"
+      title={"Connect your manufacturing data. Put it to work."}
+      intro={metadata.description} photo="home/product-backdrop" link="#sources"
+      action={"Explore the platform"}/>
     <ProductView/>
-    <Platform headline={"Can another press take the work?"} stages={[
-      "Bring together approved alternate routings, available tooling, shift calendars, and jobs already booked on each press.",
-      "Predict setup and run times from similar jobs on each press. Test those predictions on completed work the model hasn’t seen.",
-      "Show the planner a proposed sequence and the orders it would delay. After approval, prepare updates for the shift lead and customer service.",
+    <Guide anchor="records" label={"Inside Foundation"}
+      title={"How do you know two records describe the same job?"}
+      intro={"Sales tracks a customer PO. Engineering works from a drawing number. The floor scans a work order. Aerium Foundation links those records so a planner can start with any one of them and follow the job from order to shipment."}
+      rows={[
+        ["Connect existing systems", "Bring together ERP tables, bills of materials, drawings, inspection reports, and supplier emails. Start with read access to the records needed for one decision."],
+        ["Match parts and revisions", "Map customer part numbers to internal codes, supplier references, and the drawing revision used on the floor. Flag ambiguous matches for the people who know the product."],
+        ["Ask a question in plain language", "“Which orders use this part, and what have we promised those customers?” Follow the answer back to the order lines, latest receipts, and delivery dates behind it."],
+        ["Control access and approvals", "Your ERP remains the system of record. IT defines who can see costs, which updates require approval, and what Aerium can write back."],
+      ]}
+      links={[["View Foundation", routes.products.foundation],["Implementation", routes.implementation]]}/>
+    <Platform headline={"One set of records, three decisions."} stages={[
+      "Finance can trace a margin shortfall to the original estimate, material purchases, labor hours, and change orders on a finished job.",
+      "Planning can forecast the hours each new order will need from similar builds, then see where the backlog will exceed available capacity.",
+      "When a supplier changes a delivery date, Aerium can identify affected orders, compare stock across plants, and draft transfers and customer updates for approval.",
     ]}/>
     <Guide label={"Deployment"} title={"Where does the data live?"}
       intro={"Choose the environment with IT before connecting production records. Your company retains ownership of its data and custom models."}

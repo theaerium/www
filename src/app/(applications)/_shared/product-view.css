@@ -2,7 +2,10 @@
 .ap-source-layout { display: grid; grid-template-columns: 36fr 58fr; gap: 6%; align-items: center; }
 .ap-view .b-h2 { margin: 18px 0 24px; text-wrap: balance; }
 .ap-view button { font: 500 16px/1.45 var(--font-b-sans); color: var(--b-burgundy); background: transparent; cursor: pointer; padding: 12px 0; border: none; }
-.ap-view p + button { margin-top: 14px; }
+.ap-view [aria-live] + button { margin-top: 14px; }
+.ap-view-picker { display: flex; gap: 7%; margin: 12px 0 25px; border-bottom: 1px solid #d6d0cb; }
+.ap-view-picker button { border-bottom: 2px solid transparent; color: #534b48; }
+.ap-view-picker button[aria-pressed=true] { border-color: currentColor; color: var(--b-burgundy); }
 .ap-view button:hover { text-decoration: underline; text-underline-offset: 5px; }
 .ap-view .ap-screen { position: relative; box-shadow: 0 0 0 1px #0001, 0 18px 46px #31211b12; }
 .ap-view .ap-screen button { position: absolute; inset: 0; width: 100%; cursor: zoom-in; }
@@ -11,11 +14,11 @@
 .ap-view dialog form { padding-inline: 18px; text-align: right; }
 .ap-view dialog > div { overflow: auto; max-height: calc(94dvh - 50px); }
 /* Frame the last complete row of the 2000 × 1667 Mosaic capture at both sizes. */
-.ap-view .ap-capture { aspect-ratio: 2000 / 1544; overflow: hidden; }
+.ap-view .ap-source-crop { aspect-ratio: 2000 / 1544; overflow: hidden; }
 .ap-view dialog .ap-capture { min-width: 940px; }
 /* The translated tab labels, source count, and List option sit on pale surfaces.
    These are the original label coordinates in the localized Sources overlay. */
-.ap-view .ap-mosaic foreignObject:is([y="99"], [y="283"], [x="1780"][y="282"]) > div {
+.ap-view .ap-source-crop foreignObject:is([y="99"], [y="283"], [x="1780"][y="282"]) > div {
   color: #4a4443 !important;
 }
 @media (max-width: 830px) {
