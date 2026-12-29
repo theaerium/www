@@ -78,7 +78,7 @@ test("The original homepage hero, accordion, and four industry anchor links are 
   const layers = source.split('id="platform"')[1].split("</section>")[0];
   assert.doesNotMatch(layers, /Explore the platform/);
   const section = source.split('id="use-cases"')[1].split("</section>")[0];
-  const names = [...section.matchAll(/<button[^>]+><span>(.*?)<\/span>/g)].map((m) =>
+  const names = [...section.matchAll(/<button[^>]+class="b-accordion-trigger"[^>]*><span>(.*?)<\/span>/g)].map((m) =>
     m[1].replaceAll("&amp;", "&"),
   );
   assert.deepEqual(names, [

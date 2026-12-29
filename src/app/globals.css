@@ -865,7 +865,7 @@ body {
 }
 .b-showcase-media-left .b-showcase-copy { padding-inline: clamp(32px, 5vw, 112px) clamp(24px, 9vw, 180px); }
 .b-showcase-copy-inner { width: 100%; max-width: 540px; }
-.b-showcase-title { margin: 16px 0 24px; }
+.site .b-showcase-title { margin: 16px 0 24px; }
 .b-accordion-item { border-bottom: 1px solid var(--b-rule); }
 .b-accordion-trigger {
     width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
