@@ -1,5 +1,5 @@
-.ap .ap-popular h2 { color: var(--b-ink); margin: 12px 0 clamp(30px, 3vw, 50px); }
-.ap-case-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(30px,3.4vw,58px) 4%; }
+.ap .ap-popular h2 { color: var(--b-ink); margin: 12px 0 var(--b-content-gap); }
+.ap-case-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--b-content-gap) 4%; }
 .ap-case-list article { border-top: 1px solid #d6d0cb; padding-top: 25px; }
 .ap-case-list svg { display: block; margin-bottom: 19px; color: var(--b-burgundy); }
 .ap .ap-case-list h3 { margin: 0 0 12px; font: 500 clamp(21px,1.68vw,27px)/1.21 var(--font-b-sans); letter-spacing: -.032em; color: var(--b-ink); text-wrap: balance; }

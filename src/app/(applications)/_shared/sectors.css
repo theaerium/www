@@ -9,7 +9,7 @@
 .ap-stories > article:not(:first-child):not(:target),
 .ap-stories:has(> article:target) > article:not(:target) { display:none; }
 .ap-stories .ap-platform .ap-section { padding-top:36px; }
-.ap-switcher { display:flex; gap:clamp(22px,3vw,52px); border-bottom:1px solid #ffffff50; margin-bottom:clamp(40px,4.6vw,78px); }
+.ap-switcher { display:flex; gap:clamp(22px,3vw,52px); border-bottom:1px solid #ffffff50; margin-bottom:var(--b-content-gap); }
 .ap .ap-switcher a { font:500 16px/1.4 var(--font-b-sans); letter-spacing:-.015em; color:#eed3d2; margin:0 0 -1px; padding:4px 0 17px; border-bottom:3px solid transparent; }
 .ap .ap-switcher a[aria-current],.ap .ap-switcher a:hover { color:white; border-color:currentColor; }
 .ap .ap-switcher a[aria-current] { font-weight:600; }
@@ -26,7 +26,7 @@
   .ap .ap-segments a, .ap .ap-segments a:last-child { display:block; }
   .ap .ap-segments .ap-paper { aspect-ratio:1.88; }
   .ap .ap-segments h3 { margin:16px 0 9px; }
-  .ap .ap-switcher { gap:10px; margin-bottom:34px; }
+  .ap .ap-switcher { gap:10px; }
   .ap .ap-switcher a { font-size:13px; text-wrap:balance; padding-bottom:12px; hyphens:auto; }
 }
 .ap-electrical .ap-switcher { display:grid; grid-template-columns:repeat(5,auto); justify-content:space-between; gap:clamp(12px,2vw,38px); }
@@ -40,5 +40,3 @@
 .ap-catalog-head .b-text-link { display:inline-flex; align-items:center; gap:8px; font-size:16px; }
 .ap-catalog-head .b-text-link:hover { color:var(--b-burgundy); opacity:1; }
 .ap-catalog-head svg { flex:none; transform:rotate(90deg); }
-
-.ap .ap-stories .ap-section { padding-bottom: clamp(48px,4.8vw,80px); }
