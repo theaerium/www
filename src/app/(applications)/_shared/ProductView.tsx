@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import LocalizedScreenshot from "@/app/components/site/home/LocalizedScreenshot";
 import ScreenshotDialog from "@/app/components/site/home/ScreenshotDialog";
-import { mosaic } from "@/app/components/site/home/mosaic";
+import { mosaic, mosaicFrame } from "@/app/components/site/home/mosaic";
 import { useLanguage } from "@/lib/i18n/language";
 import "./product-view.css";
 
@@ -63,17 +63,23 @@ export function ProductView() {
               }}>{t(label)}</button>
           )}
         </div>
-        <div aria-live="polite">
-          <h2 className="b-h2">{t(view.title)}</h2>
-          <p>{t(view.body)}</p>
+        <div className="ap-view-copy" aria-live="polite" aria-atomic="true">
+          {views.map(({ slug, title, body }, index) => (
+            <div key={slug} aria-hidden={index !== active}>
+              <h2 className="b-h2">{t(title)}</h2>
+              <p>{t(body)}</p>
+            </div>
+          ))}
         </div>
         <button type="button" onClick={() => modal.current?.showModal()} aria-haspopup="dialog">
           {t("Enlarge")} <span aria-hidden="true">↗</span>
         </button>
       </div>
-      <div className="ap-screen" style={{ aspectRatio: view.frame.width / view.frame.height }}>
-        <LocalizedScreenshot src={view.image} alt={t(view.imageAlt)}
-          visible className="ap-mosaic" style={{ position: "relative", width: "100%" }}/>
+      <div className="ap-screen" style={{ aspectRatio: mosaicFrame.width / mosaicFrame.height }}>
+        {views.map(({ image, imageAlt }, index) => (
+          <LocalizedScreenshot key={image} src={image} alt={t(imageAlt)}
+            visible={active === index} className="ap-mosaic" style={{ position: "absolute", top: 0, width: "100%" }}/>
+        ))}
         <button type="button" tabIndex={-1} aria-label={t("Enlarge Mosaic view")} aria-haspopup="dialog"
           onClick={() => modal.current?.showModal()}/>
       </div>

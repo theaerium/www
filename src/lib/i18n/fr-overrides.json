@@ -623,7 +623,7 @@
   "Search": "Recherche",
   "Has this happened before?": "Est-ce déjà arrivé?",
   "Search across sites for a recurring alarm. Narrow the results by code, date, and duration, then open the original record to investigate.": "Recherchez une alarme récurrente dans plusieurs usines. Filtrez les résultats par code, date et durée, puis ouvrez le dossier d’origine pour poursuivre l’analyse.",
-  "Aerium Mosaic shows ten data sources, their record counts, and the status of each connection.": "Aerium Mosaic affiche dix sources de données, le nombre d’enregistrements de chacune et l’état de chaque connexion.",
+  "Aerium Mosaic shows seven data sources, their record counts, and the status of each connection.": "Aerium Mosaic affiche sept sources de données, le nombre d’enregistrements de chacune et l’état de chaque connexion.",
   "Mosaic search shows 539 matches for alarm code E-205 with filters for severity, date, and duration.": "La recherche dans Mosaic affiche 539 résultats pour le code d’alarme E-205, avec des filtres par gravité, date et durée.",
   "Mosaic Engines shows the version, status, and run history of an application that flags repeat equipment faults.": "La vue Moteurs de Mosaic affiche la version, l’état et l’historique d’exécution d’une application qui signale les pannes récurrentes.",
   "See which systems feed the platform, how much data each holds, and when each connection last synced. Spot a failed update before you rely on an outdated record.": "Vérifiez quels systèmes alimentent la plateforme, le volume de données de chacun et la date de la dernière synchronisation. Repérez les échecs de mise à jour avant de vous fier à des données périmées.",

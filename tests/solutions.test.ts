@@ -209,21 +209,30 @@ test("Both product tours share the original full-resolution Mosaic captures and 
   assert.doesNotMatch(body, /press is down|another press|machine stoppage|seven sources/i);
   assert.ok(body.includes("Ask a question in plain language"));
   assert.ok(body.includes("Aerium Mosaic") && !body.includes("/site/workflows/"));
-  assert.equal(body.split('src="/site/home/product-sources.png"').length - 1, 2);
+  assert.equal(body.split('src="/site/home/product-sources.jpg"').length - 1, 2);
+  const aspect = home.match(/--frame-aspect:([\d.]+)/)?.[1];
+  assert.ok(aspect && body.includes('class="ap-screen" style="aspect-ratio:' + aspect + '"'));
   assert.match(home, /Govern AI agents and applications/);
   assert.match(home, /href="\/manufacturing-data-platform#govern"/);
   assert.match(body, /id="govern"[^>]*>Govern<\/button>/);
   for (const [name, width, height] of [
-    ["sources", 2996, 1706], ["graph", 3010, 1740], ["search", 3002, 1670], ["engines", 3012, 1722],
+    ["sources.jpg", 2000, 1667], ["graph.png", 3010, 1740], ["search.png", 3002, 1670], ["engines.png", 2990, 1718],
   ] as const) {
-    const image = "/site/home/product-" + name + ".png";
-    assert.ok(home.includes('src="' + image + '"'), image);
+    const image = "/site/home/product-" + name;
+    for (const tour of [home, body]) assert.ok(tour.includes('src="' + image + '"'), image);
     const response = await fetch(origin + image);
     assert.equal(response.status, 200);
-    assert.equal(response.headers.get("content-type"), "image/png");
+    const jpeg = name.endsWith(".jpg");
+    assert.equal(response.headers.get("content-type"), jpeg ? "image/jpeg" : "image/png");
     const data = Buffer.from(await response.arrayBuffer());
-    // Verify the PNG IHDR dimensions and the matching French label coordinates.
-    assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [width, height]);
+    if (jpeg) {
+      // The original Sources capture is a baseline JPEG with a SOF0 frame header.
+      const frame = data.indexOf(Buffer.from([0xff, 0xc0]));
+      assert.ok(frame > 0);
+      assert.deepEqual([data.readUInt16BE(frame + 7), data.readUInt16BE(frame + 5)], [width, height]);
+    } else {
+      assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [width, height]);
+    }
     const copy = FRENCH_SCREENSHOT_COPY[image];
     assert.ok(copy && "labels" in copy);
     assert.deepEqual([copy.width, copy.height], [width, height]);

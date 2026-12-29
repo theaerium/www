@@ -16,7 +16,6 @@ export type ShowcaseItem = {
   /** Product screenshot shown in the frame while this item is open. */
   image: string;
   imageAlt: string;
-  frame?: { width: number; height: number };
   /** Blurred photo behind the frame; falls back to the section's backdrop. */
   backdrop?: string;
   /**
@@ -50,6 +49,22 @@ export default function Showcase({
   const modal = useRef<HTMLDialogElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
+  // Keep the media column steady as the active panel changes, including after
+  // a language change or a resize that wraps the descriptions differently.
+  useEffect(() => {
+    if (id !== "product" || !sectionRef.current) return;
+    const paragraphs = Array.from(sectionRef.current.querySelectorAll<HTMLParagraphElement>(".b-accordion-panel-inner p"));
+    const observer = new ResizeObserver(() => {
+      const heights = paragraphs.map(p => p.offsetHeight);
+      const tallest = Math.max(...heights);
+      paragraphs.forEach((p, i) => {
+        p.parentElement?.style.setProperty("--panel-extra", (tallest - heights[i]) + "px");
+      });
+    });
+    paragraphs.forEach(p => observer.observe(p));
+    return () => observer.disconnect();
+  }, [id, items]);
+
   // Deep links from the nav and footer (e.g. #use-cases-costing) open the matching item.
   useEffect(() => {
     if (!id) return;
@@ -64,7 +79,6 @@ export default function Showcase({
     return () => window.removeEventListener("hashchange", openFromHash);
   }, [id, items]);
   const active = items[openIndex];
-  const size = active.frame ?? frame;
   const shots = items.filter((item, i) => items.findIndex((other) => other.image === item.image) === i);
   const backdropFor = (item: ShowcaseItem) => item.backdrop ?? backdrop;
   const backdrops = [...new Set(items.map(backdropFor))];
@@ -115,7 +129,7 @@ export default function Showcase({
             aria-hidden="true"
           />
         ))}
-        <div className="b-showcase-frame" data-reveal="rise" style={{ ["--frame-aspect" as string]: size.width / size.height }}>
+        <div className="b-showcase-frame" data-reveal="rise" style={{ ["--frame-aspect" as string]: frame.width / frame.height }}>
           {shots.map((shot) => {
             const visible = shot.image === active.image;
             return (

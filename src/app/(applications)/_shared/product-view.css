@@ -2,12 +2,16 @@
 .ap-source-layout { display: grid; grid-template-columns: minmax(320px, 36fr) minmax(0, 58fr); gap: 5%; align-items: center; }
 .ap-view .b-h2 { margin: 18px 0 24px; text-wrap: balance; }
 .ap-view button { font: 500 16px/1.45 var(--font-b-sans); color: var(--b-burgundy); background: transparent; cursor: pointer; padding: 12px 0; border: none; }
-.ap-view [aria-live] + button { margin-top: 14px; }
+/* Size the copy area to its longest panel so switching views never moves the controls or image. */
+.ap-view-copy { display: grid; }
+.ap-view-copy > div { grid-area: 1 / 1; }
+.ap-view-copy [aria-hidden=true], .ap-mosaic[aria-hidden=true] { visibility: hidden; }
+.ap-view-copy + button { margin-top: 14px; }
 .ap-view-picker { display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 400px; gap: 0 8px; margin: 10px 0 20px; border-bottom: 1px solid #d6d0cb; }
 .ap-view-picker button { scroll-margin-top: calc(92px + var(--b-section-space)); border-bottom: 2px solid transparent; color: #534b48; }
 .ap-view-picker button[aria-pressed=true] { border-color: currentColor; color: var(--b-burgundy); }
 .ap-view button:hover { text-decoration: underline; text-underline-offset: 5px; }
-.ap-view .ap-screen { position: relative; box-shadow: 0 0 0 1px #0001, 0 18px 46px #31211b12; }
+.ap-view .ap-screen { width: 100%; position: relative; overflow: hidden; background: #fafafa; box-shadow: 0 0 0 1px #0001, 0 18px 46px #31211b12; }
 .ap-view .ap-screen button { position: absolute; inset: 0; width: 100%; cursor: zoom-in; }
 @media (max-width: 830px) {
   .ap-source-layout { grid-template-columns: minmax(0,1fr); gap: 22px; }

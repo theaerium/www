@@ -29,14 +29,14 @@ const label = (
 ): ScreenshotLabel => ({ x, y, width, height, text, ...extra });
 const active = { background: "#5b0e15", color: "#fff", align: "center" } as const;
 const muted = { color: "#5a5a5a", size: 24 };
-const tile = { background: "#6b101a", color: "#fff", size: 26 };
+const tile = { background: "#390007", color: "#fff", size: 21 };
 const badge = { ...muted, size: 20, background: "#f3f3f3", align: "center" } as const;
 const heading = { color: "#111", size: 29 };
 const metric = { color: "#545454", size: 13 };
 const smallHeading = { color: "#171717", size: 19, weight: 500 };
 const side = { ...smallHeading, background: "#f3f3f3" };
 
-// All four captures have the same toolbar, with small offsets from the crop.
+// Graph, Search, and Engines share a toolbar, with small offsets from the crop.
 // Keep each tab's original border, icon, and selected state.
 const mosaicTabs = [
   [64, 162, "Sources"],
@@ -64,31 +64,47 @@ function mosaicHeader(selected: typeof mosaicTabs[number][2], dx: number, dy = 0
 }
 
 const engines = [
-  [921, "Classe les équipements selon leur risque de panne à court terme à partir de leur état, des alarmes récentes et des travaux en cours. Signale les risques moyens ou élevés pour chaque équipement."],
-  [850, "Signale les pièces qui risquent de retarder les réparations en raison de longs délais et d’un fournisseur unique ou inconnu. Indique combien de machines en ont eu besoin récemment."],
-  [891, "Repère les interventions correctives répétées sur une même machine et leur coût en main-d’œuvre. Chaque signalement est lié à l’équipement et se ferme lorsque les pannes cessent."],
+  [917, "Classe les équipements selon leur risque de panne à court terme à partir de leur état, des alarmes récentes et des travaux en cours. Signale les risques moyens ou élevés pour chaque équipement."],
+  [846, "Signale les pièces qui risquent de retarder les réparations en raison de longs délais et d’un fournisseur unique ou inconnu. Indique combien de machines en ont eu besoin récemment."],
+  [887, "Repère les interventions correctives répétées sur une même machine et leur coût en main-d’œuvre. Chaque signalement est lié à l’équipement et se ferme lorsque les pannes cessent."],
 ] as const;
 
 export const FRENCH_SCREENSHOT_COPY: Record<string, Copy | { src: string }> = {
-  "/site/home/product-sources.png": {
-    width: 2996, height: 1706,
+  "/site/home/product-sources.jpg": {
+    width: 2000, height: 1667,
     labels: [
-      ...mosaicHeader("Sources", 0),
-      label(405, 354, 1300, 62, "10 sources   ·   3 592 entités   ·   8 639 relations   ·   Projection il y a 9 min", { ...muted, size: 28 }),
-      label(2337, 355, 110, 41, "Mosaïque", { ...active, size: 21 }),
-      label(2509, 354, 67, 42, "Liste", { ...muted, background: "#fff", align: "center" }),
-      label(456, 920, 650, 78, "Lignes issues de 4 flux · données pour Alarm, Equipment, INSTALLED_AT +2", { ...tile, background: "#76232c" }),
-      label(456, 998, 650, 44, "Base de données · échec de la dernière synchronisation", { ...tile, background: "#76232c", size: 23 }),
-      label(1180, 918, 650, 80, "Lignes issues de 4 flux · données pour CONSUMED, Customer, PERFORMED_BY +5", tile),
-      label(1180, 998, 650, 44, "API REST · opérationnelle", { ...tile, size: 23 }),
-      label(1903, 956, 639, 42, "Vecteurs issus d’un modèle dans Pinecone", tile),
-      label(1903, 998, 639, 44, "Envoi · opérationnel", { ...tile, size: 23 }),
-      label(456, 1526, 650, 82, "Lignes issues de 7 flux · données pour COVERS, Customer, EquipmentModel +8", tile),
-      label(456, 1608, 650, 44, "Base de données · opérationnelle", { ...tile, size: 23 }),
-      label(1180, 1297, 550, 46, "Lignes issues de 4 flux", tile),
-      label(1903, 1297, 550, 46, "Lignes issues d’un flux", tile),
-      label(1180, 1603, 550, 46, "Lignes issues d’un flux", tile),
-      label(1903, 1603, 550, 46, "Lignes issues d’un flux", tile),
+      // This capture uses the compact toolbar.
+      ...([
+        [188, 101, "Données"], [290, 115, "Graphe"], [406, 144, "Recherche"],
+        [550, 121, "Vues"], [671, 124, "Secrets"], [796, 130, "Utilisateurs"],
+        [928, 147, "Paramètres"],
+      ] as const).map(([x, width, text]) => label(x, 99, width, 42, text, {
+        background: "#efefef", color: "#626262", size: 22, align: "center",
+      })),
+      label(1695, 27, 139, 35, "Ajouter une source", { ...tile, size: 15, align: "center" }),
+      label(164, 283, 880, 41, "7 sources   ·   3 532 entités   ·   8 579 relations   ·   Mis à jour à l’instant", { ...muted, size: 22 }),
+      label(1648, 282, 90, 34, "Mosaïque", { ...tile, size: 18, align: "center" }),
+      label(1780, 282, 52, 34, "Liste", { ...muted, background: "#fff", size: 20, align: "center" }),
+      label(204, 707, 490, 67, "Lignes issues de 4 flux · données pour Alarm, Equipment, INSTALLED_AT +2", tile),
+      label(204, 775, 490, 38, "Base de données · opérationnelle", { ...tile, size: 19 }),
+      label(758, 707, 495, 67, "Lignes issues de 4 flux · données pour CONSUMED, Customer, PERFORMED_BY +5", tile),
+      label(758, 775, 495, 38, "API REST · opérationnelle", { ...tile, size: 19 }),
+      label(1315, 738, 495, 40, "Vecteurs issus d’un modèle dans Pinecone", tile),
+      label(1315, 778, 495, 34, "Envoi · opérationnel", { ...tile, size: 19 }),
+      label(204, 1182, 495, 66, "Lignes issues de 7 flux · données pour COVERS, Customer, EquipmentModel +8", tile),
+      label(204, 1248, 495, 32, "Base de données · opérationnelle", { ...tile, size: 19 }),
+      label(758, 1006, 495, 39, "Lignes issues d’un flux", tile),
+      label(1315, 1006, 495, 39, "Lignes issues de 4 flux", tile),
+      label(758, 1243, 495, 39, "Lignes issues d’un flux", tile),
+      label(1315, 1243, 495, 39, "Entités du graphe", tile),
+      label(204, 1478, 490, 45, "Relations entre les entités", tile),
+      label(799, 1443, 155, 36, "2 025 entités", { ...tile, size: 19 }),
+      label(1091, 1443, 155, 36, "13 entités", { ...tile, size: 19 }),
+      label(1378, 1443, 155, 36, "7 entités", { ...tile, size: 19 }),
+      label(1654, 1443, 155, 36, "98 entités", { ...tile, size: 19 }),
+      label(758, 590, 360, 111, "3 003", { ...tile, size: 98, lineHeight: 1 }),
+      label(1315, 1158, 350, 77, "3 532", { ...tile, size: 66, lineHeight: 1 }),
+      label(204, 1381, 340, 90, "8 579", { ...tile, size: 66 }),
     ],
   },
   "/site/home/product-graph.png": {
@@ -127,20 +143,20 @@ export const FRENCH_SCREENSHOT_COPY: Record<string, Copy | { src: string }> = {
     ],
   },
   "/site/home/product-engines.png": {
-    width: 3012, height: 1722,
+    width: 2990, height: 1718,
     labels: [
-      ...mosaicHeader("Moteurs", 8),
+      ...mosaicHeader("Moteurs", 4, -2),
       label(540, 246, 390, 74, "Moteurs", { color: "#191919", weight: 600, size: 52 }),
       label(540, 326, 1920, 48, "Les moteurs lisent l’ontologie et y inscrivent leurs résultats. Vous pouvez examiner, publier ou annuler les changements de chaque exécution.", { ...muted, size: 27 }),
       ...engines.flatMap(([x, description], i) => {
-        const y = 452 + 238 * i;
+        const y = 450 + 238 * i;
         return [
           label(x, y, 274, 41, "Installé · Mosaic · v1.0.0", badge),
-          label(595, y + 48, 1388, 82, description, { ...muted, lineHeight: 1.5 }),
-          label(595, y + 134, 1200, 43, "Exécution après projection · publication automatique", { ...muted, size: 22 }),
-          label(2000, y + 10, 153, 37, "Rien de neuf", badge),
-          label(2161, y + 9, 119, 39, "Il y a 12 min", { ...muted, size: 20, align: "center" }),
-          label(2342, y + 5, 114, 47, "Exécuter", { ...muted, background: "#fff", color: "#333", align: "center", size: 21 }),
+          label(591, y + 48, 1388, 82, description, { ...muted, lineHeight: 1.5 }),
+          label(591, y + 134, 1200, 43, "Exécution après projection · publication automatique", { ...muted, size: 22 }),
+          label(2005, y + 10, 153, 37, "Rien de neuf", badge),
+          label(2160, y + 9, 114, 39, "Il y a 6 min", { ...muted, size: 20, align: "center" }),
+          label(2338, y + 5, 114, 47, "Exécuter", { ...muted, background: "#fff", color: "#333", align: "center", size: 21 }),
         ];
       }),
       label(595, 1139, 380, 43, "Exécution", muted),
@@ -148,9 +164,9 @@ export const FRENCH_SCREENSHOT_COPY: Record<string, Copy | { src: string }> = {
       label(1680, 1139, 240, 43, "Début", muted),
       label(1958, 1139, 260, 43, "Déclencheur", muted),
       label(2300, 1139, 140, 43, "Lignes", { ...muted, align: "right" }),
-      ...["12 min", "27 min", "42 min", "57 min", "1 h", "1 h", "1 h", "1 h"].flatMap((time, i) => [
-        label(1281, 1203 + 66 * i, 153, 37, "Rien de neuf", badge),
-        label(1680, 1200 + 66 * i, 201, 43, "Il y a " + time, muted),
+      ...["6 min", "21 min", "36 min", "51 min", "1 h", "1 h", "1 h", "1 h"].flatMap((time, i) => [
+        label(1277, 1201 + 66 * i, 153, 37, "Rien de neuf", badge),
+        label(1676, 1198 + 66 * i, 201, 43, "Il y a " + time, muted),
       ]),
     ],
   },
