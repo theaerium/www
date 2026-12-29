@@ -4,6 +4,7 @@ import { useLanguage } from "@/lib/i18n/language";
 
 import { PlusMinus, SiteLink } from "../sections";
 import { useEffect, useRef, useState } from "react";
+import ScreenshotDialog from "./ScreenshotDialog";
 import LocalizedScreenshot from "./LocalizedScreenshot";
 
 export type ShowcaseItem = {
@@ -15,6 +16,7 @@ export type ShowcaseItem = {
   /** Product screenshot shown in the frame while this item is open. */
   image: string;
   imageAlt: string;
+  frame?: { width: number; height: number };
   /** Blurred photo behind the frame; falls back to the section's backdrop. */
   backdrop?: string;
   /**
@@ -45,6 +47,7 @@ export default function Showcase({
 }) {
   const { t: localize } = useLanguage();
   const [openIndex, setOpenIndex] = useState(0);
+  const modal = useRef<HTMLDialogElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
   // Deep links from the nav and footer (e.g. #use-cases-costing) open the matching item.
@@ -61,6 +64,7 @@ export default function Showcase({
     return () => window.removeEventListener("hashchange", openFromHash);
   }, [id, items]);
   const active = items[openIndex];
+  const size = active.frame ?? frame;
   const shots = items.filter((item, i) => items.findIndex((other) => other.image === item.image) === i);
   const backdropFor = (item: ShowcaseItem) => item.backdrop ?? backdrop;
   const backdrops = [...new Set(items.map(backdropFor))];
@@ -111,7 +115,7 @@ export default function Showcase({
             aria-hidden="true"
           />
         ))}
-        <div className="b-showcase-frame" data-reveal="rise" style={{ ["--frame-aspect" as string]: frame.width / frame.height }}>
+        <div className="b-showcase-frame" data-reveal="rise" style={{ ["--frame-aspect" as string]: size.width / size.height }}>
           {shots.map((shot) => {
             const visible = shot.image === active.image;
             return (
@@ -129,8 +133,13 @@ export default function Showcase({
               />
             );
           })}
+          <button className="b-showcase-zoom" type="button" aria-haspopup="dialog"
+            onClick={() => modal.current?.showModal()}>
+            <span>{localize("Enlarge")} <span aria-hidden="true">↗</span></span>
+          </button>
         </div>
       </div>
+      <ScreenshotDialog ref={modal} src={active.image} alt={active.imageAlt} title={active.title} />
     </section>
   );
 }

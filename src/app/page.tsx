@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "./components/site/SiteShell";
 import { routes } from "./components/site/routes";
+import { mosaic } from "./components/site/home/mosaic";
 import HomeHero from "./components/site/home/HomeHero";
 import ContextGraph from "./components/site/home/ContextGraph";
 import LayersSection from "./components/site/home/LayersSection";
@@ -24,24 +25,27 @@ const PRODUCT_ITEMS: ShowcaseItem[] = [
     title: "Connect every source",
     body: "ERP, telemetry, field service, price sheets, and document shares, mapped into one model with every entity and relationship counted.",
     href: routes.products.foundation,
-    image: "/site/home/product-sources.jpg",
-    imageAlt: "Aerium Sources view: telemetry, field service, ERP, and price sheets mapped into one model",
+    ...mosaic.sources,
   },
   {
     title: "Map how it all connects",
     body: "Parts, jobs, customers, suppliers, and machines linked across every system, so a change in one place shows up everywhere it matters.",
     href: routes.products.foundation,
-    image: "/site/home/product-graph.jpg",
-    imageAlt: "Aerium graph view linking work orders, equipment, customers, parts, and suppliers",
+    ...mosaic.graph,
     backdrop: "/site/home/product-backdrop-whiteboard.jpg",
   },
   {
     title: "Find anything in milliseconds",
     body: "Ask about any order, part, or supplier in plain language and get the answer with the records behind it.",
     href: routes.products.foundation,
-    image: "/site/home/product-search.jpg",
-    imageAlt: "Aerium search returning 539 matching alarms in 29 milliseconds",
+    ...mosaic.search,
     backdrop: "/site/home/product-backdrop-laptop.jpg",
+  },
+  {
+    title: "Govern AI agents and applications",
+    body: "See which agents and applications use your ontology, when they last ran, and what they changed. Review their findings before accepting or reverting an update.",
+    href: routes.dataPlatform + "#govern",
+    ...mosaic.engines,
   },
   {
     title: "Search past jobs by drawing",

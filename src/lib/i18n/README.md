@@ -23,9 +23,9 @@ The tests check fallback behavior, interpolation, catalog integrity and JSX
 coverage. No translation service or model is called at runtime.
 
 The third-party booking calendar keeps its own language settings. The homepage
-job archive uses separate English and French screenshots. The other six product
-views use French labels that scale with their screenshots and preserve technical
-record IDs. Both approaches use `screenshot-copy.fr.ts` and restore the English
+job archive uses separate English and French screenshots. The four Mosaic views
+and three use case captures use French labels that scale with their screenshots
+and preserve record IDs. Both approaches use `screenshot-copy.fr.ts` and restore the English
 presentation when English is selected. Dates, name-list separators, calculator
 numbers and browser titles also follow the selected language.
 

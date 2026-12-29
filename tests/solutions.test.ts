@@ -203,17 +203,31 @@ test("Industry use cases follow the selector and precede the Accelerate visit", 
   }
 });
 
-test("The data platform shows the Mosaic sources view at both sizes", async () => {
+test("Both product tours share the original full-resolution Mosaic captures and Govern", async () => {
+  const home = (await page("/")).split('id="product"')[1].split("</section>")[0];
   const body = await page("/manufacturing-data-platform");
-  assert.doesNotMatch(body, /press is down|another press|machine stoppage/i);
+  assert.doesNotMatch(body, /press is down|another press|machine stoppage|seven sources/i);
   assert.ok(body.includes("Ask a question in plain language"));
-  const image = "/site/home/product-sources.jpg";
   assert.ok(body.includes("Aerium Mosaic") && !body.includes("/site/workflows/"));
-  assert.equal(body.split('src="' + image + '"').length - 1, 2);
-  const response = await fetch(origin + image);
-  assert.equal(response.status, 200);
-  assert.equal(response.headers.get("content-type"), "image/jpeg");
-  assert.ok((await response.arrayBuffer()).byteLength > 100000);
+  assert.equal(body.split('src="/site/home/product-sources.png"').length - 1, 2);
+  assert.match(home, /Govern AI agents and applications/);
+  assert.match(home, /href="\/manufacturing-data-platform#govern"/);
+  assert.match(body, /id="govern"[^>]*>Govern<\/button>/);
+  for (const [name, width, height] of [
+    ["sources", 2996, 1706], ["graph", 3010, 1740], ["search", 3002, 1670], ["engines", 3012, 1722],
+  ] as const) {
+    const image = "/site/home/product-" + name + ".png";
+    assert.ok(home.includes('src="' + image + '"'), image);
+    const response = await fetch(origin + image);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-type"), "image/png");
+    const data = Buffer.from(await response.arrayBuffer());
+    // Verify the PNG IHDR dimensions and the matching French label coordinates.
+    assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [width, height]);
+    const copy = FRENCH_SCREENSHOT_COPY[image];
+    assert.ok(copy && "labels" in copy);
+    assert.deepEqual([copy.width, copy.height], [width, height]);
+  }
 });
 
 test("Marketing publishes the same bilingual header and footer links that Research uses", async () => {
