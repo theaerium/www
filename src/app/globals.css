@@ -897,35 +897,6 @@ body {
     transition: opacity 0.8s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .b-showcase-backdrop.is-visible { opacity: 1; transform: none; }
-.b-showcase-frame {
-    position: relative; overflow: hidden;
-    width: min(86%, 1120px, calc(min(76svh, 840px) * var(--frame-aspect)));
-    box-sizing: content-box; aspect-ratio: var(--frame-aspect);
-    border: 8px solid rgba(255, 255, 255, 0.32);
-    background-clip: padding-box;
-    background-color: #fafafa;
-    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
-}
-.b-showcase-shot {
-    position: absolute; max-width: none; height: auto;
-    opacity: 0; transition: opacity 0.3s ease;
-}
-.b-showcase-shot.is-visible { opacity: 1; }
-
-.b-showcase-zoom {
-    position: absolute; inset: 0; cursor: zoom-in;
-    display: flex; align-items: flex-end; justify-content: flex-end;
-    width: 100%; padding: 12px; background: transparent; border: 0;
-}
-.b-showcase-zoom > span {
-    background: var(--b-ink); color: white; font: 500 14px/1.4 var(--font-b-sans);
-    padding: 7px 12px; border-radius: 24px; opacity: 0;
-}
-.b-showcase-zoom:is(:hover, :focus-visible) > span { opacity: 1; }
-.b-showcase-zoom:focus-visible { outline: 3px solid var(--b-burgundy); outline-offset: -3px; }
-@media (hover: none) {
-    .b-showcase-zoom > span { opacity: 1; }
-}
 
 /* Customer story */
 .b-story { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(500px, 40vw, 680px); background: #FFFFFF; }
@@ -994,7 +965,6 @@ body {
 @media (max-width: 1100px) {
     .b-showcase, .b-showcase-media-left { grid-template-columns: 1fr 1fr; }
     .b-showcase-copy, .b-showcase-media-left .b-showcase-copy { padding-inline: 48px; }
-    .b-showcase-frame { width: 88%; }
     .b-story-copy { padding-inline: 56px; }
 }
 @media (max-width: 900px) {

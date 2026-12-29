@@ -218,7 +218,7 @@ test("Both product tours share the original full-resolution Mosaic captures and 
   assert.ok(body.includes("Aerium Mosaic") && !body.includes("/site/workflows/"));
   assert.equal(body.split('src="/site/home/product-sources.jpg"').length - 1, 2);
   const aspect = home.match(/--frame-aspect:([\d.]+)/)?.[1];
-  assert.ok(aspect && body.includes('class="ap-screen" style="aspect-ratio:' + aspect + '"'));
+  assert.ok(aspect && body.includes('style="--frame-aspect:' + aspect + '"'));
   assert.match(home, /Govern AI agents and applications/);
   assert.match(home, /href="\/manufacturing-data-platform#govern"/);
   assert.match(body, /id="govern"[^>]*>Govern<\/button>/);
@@ -267,6 +267,19 @@ test("Marketing publishes the same bilingual header and footer links that Resear
     }
   }
   assert.ok(!(await page("/sitemap.xml")).includes("/api/navigation"));
+});
+
+test("Product and Use Cases share their screenshot frame and zoom control", async () => {
+  const home = await page("/");
+  const controls = ["product", "use-cases"].map(id => {
+    const section = home.split(`id="${id}"`)[1].split("</section>")[0];
+    const frame = section.match(/<div class="([^"]+)"[^>]*style="--frame-aspect:/)?.[1];
+    const zoom = section.match(/<button class="([^"]+)"[^>]*aria-haspopup="dialog"/)?.[1];
+    assert.ok(frame && zoom, id);
+    assert.equal(section.match(/<dialog\b/g)?.length, 1, id);
+    return { frame, zoom };
+  });
+  assert.deepEqual(controls[0], controls[1]);
 });
 
 test("The homepage serves one distinct current capture per use case plus job history", async () => {

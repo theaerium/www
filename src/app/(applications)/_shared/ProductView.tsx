@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import LocalizedScreenshot from "@/app/components/site/home/LocalizedScreenshot";
-import ScreenshotDialog from "@/app/components/site/home/ScreenshotDialog";
+import ScreenshotFrame from "@/app/components/site/home/ScreenshotFrame";
 import { mosaic, mosaicFrame } from "@/app/components/site/home/mosaic";
 import { useLanguage } from "@/lib/i18n/language";
 import "./product-view.css";
@@ -75,15 +74,13 @@ export function ProductView() {
           {t("Enlarge")} <span aria-hidden="true">↗</span>
         </button>
       </div>
-      <div className="ap-screen" style={{ aspectRatio: mosaicFrame.width / mosaicFrame.height }}>
-        {views.map(({ image, imageAlt }, index) => (
-          <LocalizedScreenshot key={image} src={image} alt={t(imageAlt)}
-            visible={active === index} className="ap-mosaic" style={{ position: "absolute", top: 0, width: "100%" }}/>
-        ))}
-        <button type="button" tabIndex={-1} aria-label={t("Enlarge Mosaic view")} aria-haspopup="dialog"
-          onClick={() => modal.current?.showModal()}/>
-      </div>
-      <ScreenshotDialog ref={modal} src={view.image} alt={view.imageAlt} title={view.label}/>
+      <ScreenshotFrame
+        items={views}
+        activeIndex={active}
+        title={view.label}
+        frame={mosaicFrame}
+        inline={{ dialog: modal, zoomLabel: t("Enlarge Mosaic view") }}
+      />
     </div>
   </section>;
 }

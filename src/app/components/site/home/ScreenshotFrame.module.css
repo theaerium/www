@@ -1,0 +1,41 @@
+.framed, .inline {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--frame-aspect);
+    background-color: #fafafa;
+}
+
+/* Product and Use Cases use the same frame over their photo backdrops. */
+.framed {
+    width: min(86%, 1120px, calc(min(76svh, 840px) * var(--frame-aspect)));
+    box-sizing: content-box;
+    border: 8px solid rgba(255, 255, 255, 0.32);
+    background-clip: padding-box;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+}
+@media (max-width: 1100px) {
+    .framed { width: 88%; }
+}
+
+.inline {
+    width: 100%;
+    box-shadow: 0 0 0 1px #0001, 0 18px 46px #31211b12;
+}
+.shot { position: absolute; max-width: none; height: auto; }
+.shot[aria-hidden="true"] { opacity: 0; }
+.framed .shot { transition: opacity 0.3s ease; }
+
+.framed .zoom, .inline .zoom {
+    position: absolute; inset: 0; cursor: zoom-in;
+    display: flex; align-items: flex-end; justify-content: flex-end;
+    width: 100%; padding: 12px; background: transparent; border: 0;
+}
+.zoom > span {
+    background: var(--b-ink); color: white; font: 500 14px/1.4 var(--font-b-sans);
+    padding: 7px 12px; border-radius: 24px; opacity: 0;
+}
+.zoom:is(:hover, :focus-visible) > span { opacity: 1; }
+.zoom:focus-visible { outline: 3px solid var(--b-burgundy); outline-offset: -3px; }
+@media (hover: none) {
+    .zoom > span { opacity: 1; }
+}

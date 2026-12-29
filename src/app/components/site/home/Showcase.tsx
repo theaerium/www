@@ -1,28 +1,18 @@
 "use client";
-import { useLanguage } from "@/lib/i18n/language";
 
-
-import { PlusMinus, SiteLink } from "../sections";
 import { useEffect, useRef, useState } from "react";
-import ScreenshotDialog from "./ScreenshotDialog";
-import LocalizedScreenshot from "./LocalizedScreenshot";
+import { useLanguage } from "@/lib/i18n/language";
+import { PlusMinus, SiteLink } from "../sections";
+import ScreenshotFrame, { type Screenshot } from "./ScreenshotFrame";
 
-export type ShowcaseItem = {
+export type ShowcaseItem = Screenshot & {
   /** Opens this item when the URL hash is `#<section id>-<slug>`. */
   slug?: string;
   title: string;
   body: string;
   href: string;
-  /** Product screenshot shown in the frame while this item is open. */
-  image: string;
-  imageAlt: string;
   /** Blurred photo behind the frame; falls back to the section's backdrop. */
   backdrop?: string;
-  /**
-   * Crops the screenshot inside the frame, as percentages of the frame's inner box:
-   * the image's width and its left/top offsets. Defaults to filling the frame.
-   */
-  crop?: { width: number; left: number; top: number };
 };
 
 /** Split section: an accordion on one side, a framed screenshot over a blurred photo on the other. */
@@ -46,7 +36,6 @@ export default function Showcase({
 }) {
   const { t: localize } = useLanguage();
   const [openIndex, setOpenIndex] = useState(0);
-  const modal = useRef<HTMLDialogElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
   // Keep the media column steady as the active panel changes, including after
@@ -79,7 +68,6 @@ export default function Showcase({
     return () => window.removeEventListener("hashchange", openFromHash);
   }, [id, items]);
   const active = items[openIndex];
-  const shots = items.filter((item, i) => items.findIndex((other) => other.image === item.image) === i);
   const backdropFor = (item: ShowcaseItem) => item.backdrop ?? backdrop;
   const backdrops = [...new Set(items.map(backdropFor))];
 
@@ -129,31 +117,8 @@ export default function Showcase({
             aria-hidden="true"
           />
         ))}
-        <div className="b-showcase-frame" data-reveal="rise" style={{ ["--frame-aspect" as string]: frame.width / frame.height }}>
-          {shots.map((shot) => {
-            const visible = shot.image === active.image;
-            return (
-              <LocalizedScreenshot
-                key={shot.image}
-                src={shot.image}
-                alt={localize(visible ? shot.imageAlt : "")}
-                visible={visible}
-                className={`b-showcase-shot ${visible ? "is-visible" : ""}`}
-                style={{
-                  width: `${shot.crop?.width ?? 100}%`,
-                  left: `${shot.crop?.left ?? 0}%`,
-                  top: `${shot.crop?.top ?? 0}%`,
-                }}
-              />
-            );
-          })}
-          <button className="b-showcase-zoom" type="button" aria-haspopup="dialog"
-            onClick={() => modal.current?.showModal()}>
-            <span>{localize("Enlarge")} <span aria-hidden="true">↗</span></span>
-          </button>
-        </div>
+        <ScreenshotFrame items={items} activeIndex={openIndex} title={active.title} frame={frame} />
       </div>
-      <ScreenshotDialog ref={modal} src={active.image} alt={active.imageAlt} title={active.title} />
     </section>
   );
 }
