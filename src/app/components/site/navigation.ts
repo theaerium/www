@@ -16,6 +16,8 @@ const industries = [
   { title: "Distributors", href: routes.solutions.distributors },
 ];
 
+export const desktopActionLabel = "See it in action";
+
 // Keep the same five destinations in both versions of the header.
 export const tabs: (Menu | MenuLink)[] = [
   {

@@ -246,9 +246,10 @@ test("Marketing publishes the same bilingual header and footer links that Resear
   const response = await fetch(origin + "/api/navigation");
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("x-robots-tag"), "noindex");
-  const { version, tabs, footer, fr } = await response.json();
+  const { version, tabs, desktopActionLabel, footer, fr } = await response.json();
   assert.equal(version, 1);
   assert.equal(tabs.length, 5);
+  assert.equal(fr[desktopActionLabel], "Voir la plateforme en action");
   assert.equal(fr["Custom & Contract Manufacturing"], "Fabrication sur mesure et en sous-traitance");
   assert.ok(fr["Manufacturing data platform"]);
   const industries = footer.find((column: { title: string }) => column.title === "Industries");

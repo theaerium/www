@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import AeriumLogo from "./AeriumLogo";
 import RollLabel from "./RollLabel";
 import { SiteLink } from "./sections";
-import { tabs, type Menu, type MenuLink } from "./navigation";
+import { desktopActionLabel, tabs, type Menu, type MenuLink } from "./navigation";
 import { routes } from "./routes";
 
 const MENUS = tabs.filter((item): item is Menu => "columns" in item);
@@ -128,7 +128,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
 
           <div className="b-nav-end" onMouseEnter={close}>
             <Link href={routes.seeItInAction} className="b-btn b-btn-burgundy b-nav-cta">
-              <RollLabel>See it in action</RollLabel>
+              <RollLabel>{desktopActionLabel}</RollLabel>
               <Arrow />
             </Link>
             <LanguageSelector />
