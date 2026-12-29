@@ -41,16 +41,25 @@ export default function Showcase({
   // Keep the media column steady as the active panel changes, including after
   // a language change or a resize that wraps the descriptions differently.
   useEffect(() => {
-    if (id !== "product" || !sectionRef.current) return;
-    const paragraphs = Array.from(sectionRef.current.querySelectorAll<HTMLParagraphElement>(".b-accordion-panel-inner p"));
+    const accordion = sectionRef.current?.querySelector<HTMLElement>(".b-accordion");
+    if (id !== "product" || !accordion) return;
+    const rows = Array.from(accordion.querySelectorAll<HTMLElement>(".b-accordion-item"));
+    const panels = Array.from(accordion.querySelectorAll<HTMLElement>(".b-accordion-panel-inner"));
+    const paragraphs = Array.from(accordion.querySelectorAll("p"));
     const observer = new ResizeObserver(() => {
       const heights = paragraphs.map(p => p.offsetHeight);
       const tallest = Math.max(...heights);
-      paragraphs.forEach((p, i) => {
-        p.parentElement?.style.setProperty("--panel-extra", (tallest - heights[i]) + "px");
+      panels.forEach((panel, i) => {
+        panel.style.setProperty("--panel-extra", (tallest - heights[i]) + "px");
       });
+
+      // Interrupted transitions can leave several panels partly open. Reserve
+      // the triggers, borders, and one full panel regardless of animation progress.
+      const triggers = rows.reduce((sum, row, i) => sum + row.offsetHeight - panels[i].offsetHeight, 0);
+      const panelHeight = Math.max(...panels.map(panel => panel.scrollHeight));
+      accordion.style.height = `${triggers + panelHeight}px`;
     });
-    paragraphs.forEach(p => observer.observe(p));
+    accordion.querySelectorAll("button, p, a").forEach(node => observer.observe(node));
     return () => observer.disconnect();
   }, [id, items]);
 
