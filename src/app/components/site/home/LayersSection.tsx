@@ -1,6 +1,5 @@
 
 import { TranslatedText } from "@/lib/i18n/translated-text";
-import { SiteLink } from "../sections";
 import { routes } from "../routes";
 import ExpandingCards from "./ExpandingCards";
 import FitToBox from "./FitToBox";
@@ -221,7 +220,6 @@ export default function LayersSection() {
         <div className="b-eyebrow"><TranslatedText>{"Platform"}</TranslatedText></div>
         <h2 className="b-h2"><TranslatedText>{"Three layers, built from the ground up"}</TranslatedText></h2>
         <p className="b-lede"><TranslatedText>{"Start with the data foundation, live in weeks. Then add models and agents one workflow at a time, on the same foundation."}</TranslatedText></p>
-        <SiteLink href={routes.products.foundation} className="b-text-link b-layers-link"><TranslatedText>{"Explore the platform"}</TranslatedText></SiteLink>
       </div>
       <ExpandingCards defaultIndex={1} activeGrow={588 / 390} className="b-layer-cards" hashIds={LAYER_HASH_IDS}>
         {LAYERS.map((layer) => (

@@ -9,6 +9,13 @@ export type Menu = {
   featured: { label: string; image: string; caption: string; href: string };
 };
 
+const industries = [
+  { title: "Power and electrical", href: routes.solutions.power },
+  { title: "Custom & Contract Manufacturing", href: routes.solutions.customManufacturing },
+  { title: "Chemicals", href: routes.solutions.chemicals },
+  { title: "Distributors", href: routes.solutions.distributors },
+];
+
 // Keep the same five destinations in both versions of the header.
 export const tabs: (Menu | MenuLink)[] = [
   {
@@ -55,12 +62,7 @@ export const tabs: (Menu | MenuLink)[] = [
       {
         label: "Industries",
         size: "plain",
-        links: [
-          { title: "Power and electrical", href: routes.solutions.power },
-          { title: "Custom & Contract Manufacturing", href: routes.solutions.customManufacturing },
-          { title: "Chemicals", href: routes.solutions.chemicals },
-          { title: "Distributors", href: routes.solutions.distributors },
-        ],
+        links: industries,
       },
       {
         label: "Power and electrical",
@@ -152,17 +154,7 @@ export const columns = [
   },
   {
     title: "Industries",
-    links: [
-      { label: "Power and electrical", href: routes.solutions.power },
-      { label: "Transformer manufacturers", href: routes.solutions.transformers },
-      { label: "Switchgear manufacturers", href: routes.solutions.switchgear },
-      { label: "Electric motor manufacturers", href: routes.solutions.motors },
-      { label: "Control panel manufacturers", href: routes.solutions.panels },
-      { label: "Custom electrical assemblies", href: routes.solutions.other },
-      { label: "Custom & Contract Manufacturing", href: routes.solutions.customManufacturing },
-      { label: "Chemicals", href: routes.solutions.chemicals },
-      { label: "Distributors", href: routes.solutions.distributors },
-    ],
+    links: industries.map(({ title, href }) => ({ label: title, href })),
   },
   {
     title: "Company",

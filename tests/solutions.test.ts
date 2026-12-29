@@ -75,6 +75,8 @@ test("The original homepage hero, accordion, and four industry anchor links are 
   const source = await page("/");
   const hero = source.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1] ?? "";
   assert.equal(hero.replace(/<[^>]+>/g, ""), "Operationalizing manufacturer data to grow margin.");
+  const layers = source.split('id="platform"')[1].split("</section>")[0];
+  assert.doesNotMatch(layers, /Explore the platform/);
   const section = source.split('id="use-cases"')[1].split("</section>")[0];
   const names = [...section.matchAll(/<button[^>]+><span>(.*?)<\/span>/g)].map((m) =>
     m[1].replaceAll("&amp;", "&"),
@@ -218,7 +220,14 @@ test("Marketing publishes the same bilingual header and footer links that Resear
   assert.equal(tabs.length, 5);
   assert.equal(fr["Custom & Contract Manufacturing"], "Fabrication sur mesure et en sous-traitance");
   assert.ok(fr["Manufacturing data platform"]);
-  const research = (await page("/research")).split("<footer").at(-1)!;
+  const industries = footer.find((column: { title: string }) => column.title === "Industries");
+  assert.deepEqual(industries.links.map(({ label }: { label: string }) => label), [
+    "Power and electrical", "Custom & Contract Manufacturing", "Chemicals", "Distributors",
+  ]);
+  const research = (await page("/research")).split("<footer").at(-1)!.split("</footer>")[0];
+  for (const html of [research, (await page("/")).split("<footer").at(-1)!.split("</footer>")[0]]) {
+    assert.doesNotMatch(html, /power-and-electrical#/);
+  }
   for (const column of footer) {
     for (const { href } of column.links) {
       const dest = href.startsWith("/") ? origin + href : href;
