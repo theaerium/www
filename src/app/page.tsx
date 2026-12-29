@@ -52,8 +52,7 @@ const PRODUCT_ITEMS: ShowcaseItem[] = [
     body: "Drop in a drawing and pull up the closest jobs you’ve run before, with what they cost and how long they took.",
     href: routes.products.forge,
     image: "/site/home/product-job-history.jpg",
-    // Fit both rows of drawings inside the shared landscape preview.
-    crop: { width: 70, left: 15, top: 0 },
+    frame: { width: 1232, height: 1024 },
     imageAlt: "A power distribution diagram matched to six past jobs with quoted hours, actual hours, and costs.",
     backdrop: "/site/home/product-backdrop-estimator.jpg",
   },

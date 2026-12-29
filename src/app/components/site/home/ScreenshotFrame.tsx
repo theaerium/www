@@ -6,18 +6,20 @@ import LocalizedScreenshot from "./LocalizedScreenshot";
 import ScreenshotDialog from "./ScreenshotDialog";
 import styles from "./ScreenshotFrame.module.css";
 
+type FrameSize = { width: number; height: number };
+
 export type Screenshot = {
   image: string;
   imageAlt: string;
-  /** Preview width and offsets in percent. Zoom always uses the full image. */
-  crop?: { width: number; left: number; top: number };
+  /** Override the section's frame when a capture has different proportions. */
+  frame?: FrameSize;
 };
 
 type Props = {
   items: readonly Screenshot[];
   activeIndex: number;
   title: string;
-  frame: { width: number; height: number };
+  frame: FrameSize;
   /** Inline tours have a separate, keyboard-accessible Enlarge button beside the copy. */
   inline?: { dialog: RefObject<HTMLDialogElement | null>; zoomLabel: string };
 };
@@ -27,26 +29,23 @@ export default function ScreenshotFrame({ items, activeIndex, title, frame, inli
   const localDialog = useRef<HTMLDialogElement>(null);
   const dialog = inline?.dialog ?? localDialog;
   const active = items[activeIndex];
+  const { width, height } = active.frame ?? frame;
 
   return (
     <>
       <div
         className={inline ? styles.inline : styles.framed}
         data-reveal={inline ? undefined : "rise"}
-        style={{ "--frame-aspect": frame.width / frame.height } as CSSProperties}
+        style={{ "--frame-aspect": width / height } as CSSProperties}
       >
-        {items.map(({ image, imageAlt, crop }, i) => (
+        {items.map(({ image, imageAlt }, i) => (
           <LocalizedScreenshot
             key={image}
             src={image}
             alt={t(imageAlt)}
             visible={i === activeIndex}
             className={styles.shot}
-            style={{
-              width: `${crop?.width ?? 100}%`,
-              left: `${crop?.left ?? 0}%`,
-              top: `${crop?.top ?? 0}%`,
-            }}
+            style={{ width: "100%", left: 0, top: 0 }}
           />
         ))}
         <button
