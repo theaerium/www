@@ -209,7 +209,7 @@ export default function HomePage() {
         items={USE_CASE_ITEMS}
         backdrop="/site/home/use-cases-backdrop.jpg"
         mediaSide="left"
-        frame={{ width: 666, height: 395 }}
+        frame={{ width: 1280, height: 748 }}
       />
 
       <IndustriesSection />

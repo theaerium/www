@@ -203,6 +203,13 @@ test("Industry use cases follow the selector and precede the Accelerate visit", 
   }
 });
 
+function jpegSize(data: Buffer) {
+  // The homepage JPEGs use baseline encoding with a SOF0 frame header.
+  const frame = data.indexOf(Buffer.from([0xff, 0xc0]));
+  assert.ok(frame > 0);
+  return [data.readUInt16BE(frame + 7), data.readUInt16BE(frame + 5)];
+}
+
 test("Both product tours share the original full-resolution Mosaic captures and Govern", async () => {
   const home = (await page("/")).split('id="product"')[1].split("</section>")[0];
   const body = await page("/manufacturing-data-platform");
@@ -226,10 +233,7 @@ test("Both product tours share the original full-resolution Mosaic captures and 
     assert.equal(response.headers.get("content-type"), jpeg ? "image/jpeg" : "image/png");
     const data = Buffer.from(await response.arrayBuffer());
     if (jpeg) {
-      // The original Sources capture is a baseline JPEG with a SOF0 frame header.
-      const frame = data.indexOf(Buffer.from([0xff, 0xc0]));
-      assert.ok(frame > 0);
-      assert.deepEqual([data.readUInt16BE(frame + 7), data.readUInt16BE(frame + 5)], [width, height]);
+      assert.deepEqual(jpegSize(data), [width, height]);
     } else {
       assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [width, height]);
     }
@@ -267,6 +271,8 @@ test("Marketing publishes the same bilingual header and footer links that Resear
 
 test("The homepage serves one distinct current capture per use case plus job history", async () => {
   const home = await page("/");
+  const section = home.split('id="use-cases"')[1].split("</section>")[0];
+  const aspect = Number(section.match(/--frame-aspect:([\d.]+)/)?.[1]);
   assert.doesNotMatch(home, /use-cases-quote\.jpg|product-job-archive\.jpg/);
   for (const file of [
     "use-cases-quote-review",
@@ -279,6 +285,11 @@ test("The homepage serves one distinct current capture per use case plus job his
     const image = await fetch(origin + src);
     assert.equal(image.status, 200);
     assert.equal(image.headers.get("content-type"), "image/jpeg");
+    if (file.startsWith("use-cases-")) {
+      const [width, height] = jpegSize(Buffer.from(await image.arrayBuffer()));
+      const frameHeight = width / aspect;
+      assert.ok(frameHeight <= height && height - frameHeight < 1, `${file} must fill the frame without cropping a row`);
+    }
   }
 });
 
