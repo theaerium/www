@@ -1,11 +1,11 @@
-// Keep the same viewport across both tours. Enlarge shows the entire original capture.
-export const mosaicFrame = { width: 43, height: 25 } as const;
+// Both tours and the translated overlays use the same native Mosaic canvas.
+export const mosaicFrame = { width: 2980, height: 1738 } as const;
 
 export const mosaic = {
   sources: {
     slug: "sources",
-    image: "/site/home/product-sources.jpg",
-    imageAlt: "Aerium Mosaic shows seven data sources, their record counts, and the status of each connection.",
+    image: "/site/home/product-sources.png",
+    imageAlt: "Aerium Mosaic shows ten data sources, their record counts, and the status of each connection.",
   },
   graph: {
     slug: "graph",

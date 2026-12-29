@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mosaicFrame } from "../src/app/components/site/home/mosaic";
 import { FRENCH_SCREENSHOT_COPY } from "../src/app/components/site/home/screenshot-copy.fr";
 
 // Run against www with /research proxied to the companion Research app.
@@ -210,36 +211,34 @@ function jpegSize(data: Buffer) {
   return [data.readUInt16BE(frame + 7), data.readUInt16BE(frame + 5)];
 }
 
-test("Both product tours share the original full-resolution Mosaic captures and Govern", async () => {
+test("Both product tours and their translations use one full-resolution Mosaic viewport", async () => {
   const home = (await page("/")).split('id="product"')[1].split("</section>")[0];
   const body = await page("/manufacturing-data-platform");
   assert.doesNotMatch(body, /press is down|another press|machine stoppage|seven sources/i);
   assert.ok(body.includes("Ask a question in plain language"));
   assert.ok(body.includes("Aerium Mosaic") && !body.includes("/site/workflows/"));
-  assert.equal(body.split('src="/site/home/product-sources.jpg"').length - 1, 2);
+  assert.equal(body.split('src="/site/home/product-sources.png"').length - 1, 2);
   const aspect = home.match(/--frame-aspect:([\d.]+)/)?.[1];
   assert.ok(aspect && body.includes('style="--frame-aspect:' + aspect + '"'));
   assert.match(home, /Govern AI agents and applications/);
   assert.match(home, /href="\/manufacturing-data-platform#govern"/);
   assert.match(body, /id="govern"[^>]*>Govern<\/button>/);
-  for (const [name, width, height] of [
-    ["sources.jpg", 2000, 1667], ["graph.png", 3010, 1740], ["search.png", 3002, 1670], ["engines.png", 2990, 1718],
-  ] as const) {
-    const image = "/site/home/product-" + name;
+  const { width, height } = mosaicFrame;
+  assert.equal(Number(aspect), width / height);
+  for (const name of ["sources", "graph", "search", "engines"]) {
+    const image = "/site/home/product-" + name + ".png";
     for (const tour of [home, body]) assert.ok(tour.includes('src="' + image + '"'), image);
     const response = await fetch(origin + image);
     assert.equal(response.status, 200);
-    const jpeg = name.endsWith(".jpg");
-    assert.equal(response.headers.get("content-type"), jpeg ? "image/jpeg" : "image/png");
+    assert.equal(response.headers.get("content-type"), "image/png");
     const data = Buffer.from(await response.arrayBuffer());
-    if (jpeg) {
-      assert.deepEqual(jpegSize(data), [width, height]);
-    } else {
-      assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [width, height]);
-    }
+    assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [width, height], image);
     const copy = FRENCH_SCREENSHOT_COPY[image];
     assert.ok(copy && "labels" in copy);
     assert.deepEqual([copy.width, copy.height], [width, height]);
+    if (name === "sources") {
+      assert.equal(copy.labels.filter(l => l.text === "Base de données · opérationnelle").length, 2);
+    }
   }
 });
 
