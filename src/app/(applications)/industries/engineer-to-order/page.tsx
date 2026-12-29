@@ -34,8 +34,9 @@ export default function Page() {
       ["vendor", "Long-lead purchasing", "Compare engineering release dates with supplier lead times. Flag components that need a purchasing decision before the design is final."],
       ["cost", "Change order recovery", "Match extra shop hours, replacement parts, and rush freight to each customer change. See which costs still need approval before invoicing."],
     ],
-    metric: "Cost committed after a change request",
-    test: "For each change, compare the time of the customer’s request with shop scans and supplier releases. Add up material and labor committed to the previous revision after the request arrived.",
-    assignment: "Bring the customer’s change request, both drawing revisions, and the job log. We’ll replay the change against purchasing and shop records to see which costs your team could have caught in time.",
+    visit: [
+      "Where does work slow down between teams?",
+      "You choose where to start, from the first specification to the factory acceptance test. Our engineers spend three to five days on site working with your team to build and test a solution on your project data.",
+    ],
   }}/>;
 }

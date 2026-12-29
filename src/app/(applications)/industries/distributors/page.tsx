@@ -14,7 +14,10 @@ export default function Page() {
     action: "Explore by product line",
     question: "What do you stock?",
     feature: "images/distribution",
-    visit: ["Start with a backorder you had to expedite.", "Bring the original order, branch stock records, and freight invoice. Our engineers will work with your team on site to compare the options you had when the customer called."],
+    visit: [
+      "Where could your branches save time?",
+      "Choose a priority in sales, purchasing, inventory, or fulfillment. Our engineers work alongside your team for three to five days at your branch to build and test a solution with your own data.",
+    ],
     uses: [
       ["stock", "Inventory management", "Before placing a rush order, check what other branches can spare after customer reservations. Compare the transfer date and cost with the supplier’s next delivery."],
       ["sales", "Technical inside sales", "Match a customer’s part number to your catalog, equipment manuals, and previous orders. Flag differences in fit or rating for a specialist to check before offering a substitute."],
@@ -23,7 +26,7 @@ export default function Page() {
       ["vendor", "Supplier rebates", "Check purchases against rebate thresholds. Weigh the value of the next discount against carrying extra stock and tying up cash until the parts sell."],
       ["platform", "Order tracking", "Connect each open order line to purchase orders, supplier confirmations, and warehouse receipts. Draft an update when one missing part puts a complete shipment at risk."],
     ],
-    closing: "Which order took your team the longest to fill?",
+    closing: "What would you change across your branches?",
     cases: [
       {
         id: "electrical-supply",
@@ -35,8 +38,6 @@ export default function Page() {
           "Compare ways to fill the order from available reels. Estimate the value of unusable remnants, cutting time, and freight between branches.",
           "Prepare a cut list and any transfer requests. Ask the branch to confirm reel lengths before the rep commits to a pickup date.",
         ],
-        measure: "Unusable cable per order",
-        test: "Compare planned and actual reel balances after each order. Track scrap length alongside transfers and on-time pickups.",
       },
       {
         id: "mro",
@@ -48,8 +49,6 @@ export default function Page() {
           "Compare transfer and supplier options using actual transit times, order cutoffs, and delivery history. Highlight options likely to miss the requested window.",
           "Draft a response with the earliest confirmed option and its freight cost. Route any proposed alternative part to a specialist for approval.",
         ],
-        measure: "Emergency orders filled on time",
-        test: "Check promised and actual delivery times on urgent orders. Review expedited freight and branch transfers alongside fill rate to see what the service cost.",
       },
       {
         id: "hydraulics",
@@ -61,8 +60,6 @@ export default function Page() {
           "Use local demand and actual replenishment times to compare a stock transfer with a new purchase. Show how each option changes coverage at the supplying branch.",
           "Prepare a transfer request for the inventory manager and draft updates for affected account reps. Buyers review revised supplier dates before anyone changes a commitment.",
         ],
-        measure: "Backorders resolved without a second shortage",
-        test: "Follow transferred items at both branches until the next replenishment arrives. Check whether the transfer prevented a late delivery or moved the delay to another customer.",
       },
     ],
   }}/>;

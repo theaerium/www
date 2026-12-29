@@ -42,13 +42,3 @@
 .ap-catalog-head svg { flex:none; transform:rotate(90deg); }
 
 .ap .ap-stories .ap-section { padding-bottom: clamp(48px,4.8vw,80px); }
-.ap-outcome { border-top: 1px solid #ffffff65; margin-top: 42px; padding-top: 30px; display: grid; grid-template-columns: 1fr 2.15fr; align-items: start; gap: 4.5%; }
-.ap .ap-outcome h3 { margin-top: 10px; font: 500 clamp(20px,1.65vw,25px)/1.23 var(--font-b-sans); letter-spacing: -.025em; }
-.ap .ap-outcome p { max-width: 72ch; }
-.ap-visit { background: #f8f5f1; }
-.ap-visit .ap-feature > div:first-child { min-height: clamp(280px,27vw,450px); }
-.ap-visit + .ap-links { background: white; }
-@media(max-width:760px) {
-  .ap-outcome { grid-template-columns: 1fr; gap: 12px; margin-top: 26px; }
-  .ap-visit .ap-feature > div:first-child { min-height: 220px; }
-}

@@ -43,7 +43,9 @@
 .ap-columns>div { border-top:1px solid #ffffff60; }
 .ap-platform a { color:white; margin-bottom:16px; }
 .ap-platform p { color:#f3ddde; font-size:16px; }
-.ap-feature>div:first-child { min-height:340px; align-self:stretch; background:center/cover; }
+.ap-visit { background:#f8f5f1; }
+.ap-visit + .ap-links { background:white; }
+.ap-feature>div:first-child { min-height:clamp(280px,27vw,450px); align-self:stretch; background:center/cover; }
 .ap-feature h2 { margin:17px 0 15px; }
 .ap .ap-feature p { margin-bottom:24px; }
 .ap-links { background:var(--b-stone); padding-block:clamp(58px,5vw,90px); }

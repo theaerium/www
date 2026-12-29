@@ -2,9 +2,8 @@
 
 import { useLanguage } from "@/lib/i18n/language";
 import SiteShell from "@/app/components/site/SiteShell";
-import { routes } from "@/app/components/site/routes";
 import { ArrowIcon } from "@/app/components/site/sections";
-import { Action, NextSteps, PhotoIntro, Platform } from "./Applications";
+import { AccelerateVisit, NextSteps, PhotoIntro, Platform, type Visit } from "./Applications";
 import { UseCases, type UseCase } from "./UseCases";
 import "./sectors.css";
 
@@ -16,8 +15,6 @@ type Segment = {
   artwork?: string;
   headline: string;
   stages: [string, string, string];
-  measure: string;
-  test: string;
 };
 
 type Sector = {
@@ -31,7 +28,7 @@ type Sector = {
   electrical?: boolean;
   feature: string;
   uses: UseCase[];
-  visit: [title: string, assignment: string];
+  visit: Visit;
   closing: string;
 };
 
@@ -75,30 +72,12 @@ export default function SectorPage({ data }: { data: Sector }) {
                     aria-current={option.id === item.id ? "location" : undefined}>{t(option.shortName ?? option.name)}</a>
                 ))}
               </nav>
-            }>
-              <div className="ap-outcome">
-                <div>
-                  <div className="ap-label">{t("What to measure")}</div>
-                  <h3>{t(item.measure)}</h3>
-                </div>
-                <p>{t(item.test)}</p>
-              </div>
-            </Platform>
+            }/>
           </article>
         ))}
       </div>
       <UseCases label={data.label} items={data.uses}/>
-      <section className="ap-visit" id="accelerate">
-        <div className="ap-feature b-wrap ap-section">
-          <div style={{backgroundImage:"url(/site/" + data.feature + ".jpg)"}}/>
-          <div>
-            <div className="ap-label">{"Aerium Accelerate"}</div>
-            <h2 className="b-h2">{t(data.visit[0])}</h2>
-            <p>{t(data.visit[1])}</p>
-            <Action text="Explore Aerium Accelerate" href={routes.accelerate}/>
-          </div>
-        </div>
-      </section>
+      <AccelerateVisit photo={data.feature} copy={data.visit}/>
       <NextSteps closing={data.closing}/>
     </div>
   </SiteShell>;

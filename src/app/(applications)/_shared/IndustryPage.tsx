@@ -3,7 +3,7 @@
 import { useLanguage } from "@/lib/i18n/language";
 import { routes } from "@/app/components/site/routes";
 import SiteShell from "@/app/components/site/SiteShell";
-import { Action, NextSteps, PhotoIntro } from "./Applications";
+import { AccelerateVisit, NextSteps, PhotoIntro, type Visit } from "./Applications";
 import { Guide } from "./Guide";
 import { UseCases, type UseCase } from "./UseCases";
 import "./industry-page.css";
@@ -22,9 +22,7 @@ type Profile = {
   finding: string;
   records: [RecordLine, RecordLine, RecordLine];
   uses: UseCase[];
-  metric: string;
-  test: string;
-  assignment: string;
+  visit: Visit;
 };
 
 function Decision({ data }: { data: Profile }) {
@@ -61,7 +59,6 @@ function Decision({ data }: { data: Profile }) {
 }
 
 export function IndustryPage({ data }: { data: Profile }) {
-  const { t } = useLanguage();
   return <SiteShell navOverlay>
     <div className="ap">
       <PhotoIntro label="Engineer-to-order manufacturing" title={data.headline} intro={data.intro}
@@ -72,19 +69,7 @@ export function IndustryPage({ data }: { data: Profile }) {
         rows={data.lifecycle} links={[["Trace a design change", "#decision"], ["Explore power and electrical", routes.solutions.power]]}/>
       <Decision data={data}/>
       <UseCases label="Engineer-to-order manufacturing" items={data.uses}/>
-      <section className="b-wrap ap-section ap-pair ap-proof" id="measure">
-        <div>
-          <div className="ap-label">{t("What to measure")}</div>
-          <h2 className="b-h2">{t(data.metric)}</h2>
-          <p>{t(data.test)}</p>
-        </div>
-        <div>
-          <div className="ap-label">{"Aerium Accelerate"}</div>
-          <h2 className="b-h2">{t("Try it on a completed job")}</h2>
-          <p>{t(data.assignment)}</p>
-          <Action href={routes.accelerate} text="Explore Aerium Accelerate"/>
-        </div>
-      </section>
+      <AccelerateVisit photo="images/equipment" copy={data.visit}/>
       <NextSteps/>
     </div>
   </SiteShell>;

@@ -119,6 +119,9 @@ test("Implementation explains the two options and retired URLs go to the new pag
   ]) {
     assert.ok(guide.includes(item), item);
   }
+  const options = guide.split('id="options"')[1].split("</section>")[0];
+  assert.equal(options.match(/<article>/g)?.length, 2);
+  assert.ok(options.indexOf("Do we need to start with Accelerate?") > options.lastIndexOf("</article>"));
   assert.doesNotMatch(guide, /pricing|payback|Meridian|implementation-and-pricing/i);
 });
 
@@ -164,7 +167,9 @@ test("Industry use cases follow the selector and precede the Accelerate visit", 
     const eto = id === "engineer-to-order";
     const start = body.indexOf('id="use-cases"');
     const before = body.indexOf(eto ? 'id="decision"' : 'class="ap-stories');
-    const after = body.indexOf(eto ? 'id="measure"' : 'id="accelerate"');
+    const after = body.indexOf('id="accelerate"');
+    assert.doesNotMatch(body, /What to measure|id="measure"|ap-outcome|ap-proof/i);
+    assert.match(body.slice(after).split("</section>")[0], /three to five days/);
     assert.ok(before > 0 && before < start && after > start, id);
     const block = body.slice(start, after);
     assert.ok(block.includes("Popular use cases"));

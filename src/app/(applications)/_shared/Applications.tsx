@@ -40,7 +40,25 @@ export function PhotoIntro({ label, title, intro, photo, link, action }: {
   </section>;
 }
 
-export function Platform({ headline, stages, selector, children }: { children?: React.ReactNode; headline: string; stages: [string, string, string]; selector?: React.ReactNode }) {
+export type Visit = [title: string, description: string];
+
+export function AccelerateVisit({ photo, copy }: { photo: string; copy: Visit }) {
+  const { t } = useLanguage();
+  const [title, description] = copy;
+  return <section className="ap-visit" id="accelerate">
+    <div className="ap-feature b-wrap ap-section">
+      <div style={{ backgroundImage: "url(/site/" + photo + ".jpg)" }}/>
+      <div>
+        <div className="ap-label">{"Aerium Accelerate"}</div>
+        <h2 className="b-h2">{t(title)}</h2>
+        <p>{t(description)}</p>
+        <Action text="Explore Aerium Accelerate" href={routes.accelerate}/>
+      </div>
+    </div>
+  </section>;
+}
+
+export function Platform({ headline, stages, selector }: { headline: string; stages: [string, string, string]; selector?: React.ReactNode }) {
   const { t } = useLanguage();
   const products = ["Foundation", "Forge", "Workforce"] as const;
   return <section className="ap-platform" id={selector ? undefined : "workflow"}>
@@ -54,7 +72,6 @@ export function Platform({ headline, stages, selector, children }: { children?: 
           <p>{t(stages[i])}</p>
         </div>)}
       </div>
-      {children}
     </div>
   </section>;
 }

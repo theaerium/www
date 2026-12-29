@@ -16,7 +16,10 @@ export default function Power() {
     action: "Find your equipment",
     question: "What do you build?",
     feature: "home/product-backdrop-estimator",
-    visit: ["Start with a ship date that slipped.", "Bring the order, the drawing revisions, and the supplier updates. In three to five days on site, we’ll work with your team to find the earliest sign of trouble and build a way to flag it on open jobs."],
+    visit: [
+      "Where could your team use better information?",
+      "Choose a priority in engineering, purchasing, production, or testing. Our engineers spend three to five days at your plant building and testing a solution with your team, using your own drawings, orders, and shop records.",
+    ],
     uses: [
       ["quote", "Quoting and estimation", "Pull transformer ratings and loss limits from the customer’s specification. Check each value against its source, then estimate material and winding hours from similar builds."],
       ["calendar", "Production scheduling", "Check when terminals will arrive and which sites have the right tooling and trained crews before promising a ship date for a harness order."],
@@ -36,8 +39,6 @@ export default function Power() {
           "Once engineering reruns the design, compare the new material quantities and predicted hours with completed units in the same family.",
           "Prepare a material update for purchasing and a revised load plan for winding. Flag the affected test criteria for the engineer’s review.",
         ],
-        measure: "Winding hours added by a revision",
-        test: "Compare the winding plan before and after the design change with the hours booked to the unit. Check whether the revised plan left enough time for drying, assembly, and the customer’s witness test.",
       },
       {
         id: "switchgear",
@@ -48,8 +49,6 @@ export default function Power() {
           "Flag conflicting breaker requirements for engineering. Use previous supplier lead times to estimate when a replacement could reach the floor.",
           "Draft a supplier inquiry against the affected order line. Show planning which sections can proceed while the engineer reviews the change.",
         ],
-        measure: "Changes caught before the supplier ships",
-        test: "Compare the drawing release, buyer acknowledgment, and supplier ship date. Count changes caught before dispatch and the return freight on those discovered too late.",
       },
       {
         id: "motors",
@@ -60,8 +59,6 @@ export default function Power() {
           "Use actual hours from motors with similar frames, windings, and test procedures to predict when this unit will reach each station.",
           "Give the planner a revised sequence with the orders it would move. Sales can confirm a date once the affected commitments have been checked.",
         ],
-        measure: "Time waiting for a test stand",
-        test: "Compare the last balancing scan with the start of testing. Check whether fitting in a rush order increased the wait for other motors due that week.",
       },
       {
         id: "panels",
@@ -72,8 +69,6 @@ export default function Power() {
           "Estimate additional wiring and checkout time using comparable revisions from past panels.",
           "Prepare a material change list, a revised checkout sheet, and a scope update for the project lead to approve.",
         ],
-        measure: "Rework hours after first checkout",
-        test: "Compare the shop hours spent correcting each panel after checkout with the point changes that triggered the work. Track late additions separately from wiring errors.",
       },
       {
         id: "assemblies",
@@ -86,8 +81,6 @@ export default function Power() {
           "Estimate setup and run time from completed batches of similar size. Compare the impact on overtime and delivery dates at each plant.",
           "Prepare two schedule options for the planner. List the orders each would delay and draft a delivery commitment for sales to review after the planner chooses.",
         ],
-        measure: "Overtime hours by plant and product family",
-        test: "Check the initial shift plan against time scans at both sites. Include transfer costs and late shipments when reviewing the decision to move work.",
       },
     ],
   }}/>;

@@ -15,7 +15,10 @@ export default function Page() {
     action: "Explore by process",
     question: "What happens on your shop floor?",
     feature: "images/metal-fabrication",
-    visit: ["Bring a job that ran over budget.", "We’ll sit down with your estimators and shop leads, follow the job from the first drawing to final inspection, and build a way to catch the same cost overrun on the next order."],
+    visit: [
+      "What would make work easier in your shop?",
+      "From the first estimate to final inspection, your team chooses where to start. Our engineers spend three to five days in your shop building a solution with the people who will use it and testing it on your jobs.",
+    ],
     uses: [
       ["quote", "Quoting and estimation", "Find similar parts in past jobs. Compare actual setup, machining, inspection, and rework hours before pricing a tighter tolerance or a smaller run."],
       ["calendar", "Production scheduling", "When a rush job lands, try it on qualified machines with the right fixtures and operators. See which promised deliveries would move before changing the schedule."],
@@ -35,8 +38,6 @@ export default function Page() {
           "Compare the two revisions and find earlier jobs with similar changes. Use recorded setup and rework hours to predict the delay at each station.",
           "Give the supervisor a list of cut blanks and queued jobs to check. Route the affected programs and drawings to engineering for approval before work resumes.",
         ],
-        measure: "Rework after a drawing change",
-        test: "Compare the release time of each revision with cutting and bending records. Count parts made to the previous revision after the change and the hours spent correcting them.",
       },
       {
         id: "machining",
@@ -47,8 +48,6 @@ export default function Page() {
           "Estimate setup once for the batch and cycle time for each piece. Compare the result with short runs on the same machine and flag unusual inspection time.",
           "Show the planner two available machine slots and the effect of each on the inspection queue. Flag jobs that would miss their handoff to the next shift.",
         ],
-        measure: "Time waiting for inspection",
-        test: "Compare the last machining scan with the first inspection record. Group delays by machine, shift, and lot size to see where a schedule change helps.",
       },
       {
         id: "machinery",
@@ -59,8 +58,6 @@ export default function Page() {
           "Find similar loading stations by drive, sensor layout, and operating conditions. Show which alignment issues recurred and which changes passed the next acceptance test.",
           "Draft a design review checklist with links to the original field notes. An engineer decides which checks apply to the new installation.",
         ],
-        measure: "Repeat issues at commissioning",
-        test: "Review service tickets across a family of machines. Track how often a known issue returns and the hours the field team spends fixing it again.",
       },
     ],
   }}/>;
