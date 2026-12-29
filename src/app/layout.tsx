@@ -51,7 +51,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "variable",
 });
 
 const newsreader = Newsreader({
