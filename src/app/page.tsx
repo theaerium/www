@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "./components/site/SiteShell";
 import { routes } from "./components/site/routes";
+import { mosaic, mosaicFrame } from "./components/site/home/mosaic";
 import HomeHero from "./components/site/home/HomeHero";
 import ContextGraph from "./components/site/home/ContextGraph";
 import LayersSection from "./components/site/home/LayersSection";
@@ -24,39 +25,39 @@ const PRODUCT_ITEMS: ShowcaseItem[] = [
     title: "Connect every source",
     body: "ERP, telemetry, field service, price sheets, and document shares, mapped into one model with every entity and relationship counted.",
     href: routes.products.foundation,
-    image: "/site/home/product-sources.jpg",
-    imageAlt: "Aerium Sources view: telemetry, field service, ERP, and price sheets mapped into one model",
+    ...mosaic.sources,
   },
   {
     title: "Map how it all connects",
     body: "Parts, jobs, customers, suppliers, and machines linked across every system, so a change in one place shows up everywhere it matters.",
     href: routes.products.foundation,
-    image: "/site/home/product-graph.jpg",
-    imageAlt: "Aerium graph view linking work orders, equipment, customers, parts, and suppliers",
+    ...mosaic.graph,
     backdrop: "/site/home/product-backdrop-whiteboard.jpg",
   },
   {
     title: "Find anything in milliseconds",
     body: "Ask about any order, part, or supplier in plain language and get the answer with the records behind it.",
     href: routes.products.foundation,
-    image: "/site/home/product-search.jpg",
-    imageAlt: "Aerium search returning 539 matching alarms in 29 milliseconds",
+    ...mosaic.search,
     backdrop: "/site/home/product-backdrop-laptop.jpg",
+  },
+  {
+    title: "Govern AI agents and applications",
+    body: "See which agents and applications use your ontology, when they last ran, and what they changed. Review their findings before accepting or reverting an update.",
+    href: routes.dataPlatform + "#govern",
+    ...mosaic.engines,
   },
   {
     title: "Search past jobs by drawing",
     body: "Drop in a drawing and pull up the closest jobs you’ve run before, with what they cost and how long they took.",
     href: routes.products.forge,
-    image: "/site/home/product-job-archive.jpg",
-    imageAlt: "Aerium historical job archive with search by drawing",
+    image: "/site/home/product-job-history.jpg",
+    // Fit both rows of drawings inside the shared landscape preview.
+    crop: { width: 70, left: 15, top: 0 },
+    imageAlt: "A power distribution diagram matched to six past jobs with quoted hours, actual hours, and costs.",
     backdrop: "/site/home/product-backdrop-estimator.jpg",
   },
 ];
-
-const QUOTE_SHOT = {
-  image: "/site/home/use-cases-quote.jpg",
-  imageAlt: "Aerium quote estimation for a brake pressurizer, with estimated hours, sell value, and cost",
-};
 
 const USE_CASE_ITEMS: ShowcaseItem[] = [
   {
@@ -64,21 +65,24 @@ const USE_CASE_ITEMS: ShowcaseItem[] = [
     title: "Quoting, estimation, & costing",
     body: "Turn RFQs and drawings into quotes grounded in similar past jobs and today’s material, labor, and machine rates. Your estimator reviews the costs and margin before sending.",
     href: routes.products.workforce,
-    ...QUOTE_SHOT,
+    image: "/site/home/use-cases-quote-review.jpg",
+    imageAlt: "Aerium compares internal costs, customer pricing, and gross margin before a quote goes out.",
   },
   {
     slug: "supply-chain",
     title: "Supply Chain Planning",
     body: "Plan purchasing and inventory against live demand, supplier lead times, and open POs. Spot shortages and delays early, with alternate suppliers and orders ready for your buyer to approve.",
     href: routes.products.workforce,
-    ...QUOTE_SHOT,
+    image: "/site/home/use-cases-delivery.jpg",
+    imageAlt: "A delayed steel delivery affects two orders. The buyer can compare available stock and a split shipment.",
   },
   {
     slug: "plant-warehouse-operations",
     title: "Plant & Warehouse Operations",
     body: "Keep production, maintenance, and warehouse work moving with a shared view of jobs, machines, and stock. Catch bottlenecks, coordinate picking and shipping, and flag exceptions for your team to resolve. Implement custom predictive maintenance models to identify equipment risks early and schedule service before failures disrupt production.",
     href: routes.products.workforce,
-    ...QUOTE_SHOT,
+    image: "/site/home/use-cases-capacity.jpg",
+    imageAlt: "Weekly plant capacity by facility and skill, showing booked hours and available time for harness assembly.",
   },
 ];
 
@@ -184,7 +188,7 @@ export default function HomePage() {
         items={PRODUCT_ITEMS}
         backdrop="/site/home/product-backdrop.jpg"
         mediaSide="right"
-        frame={{ width: 1027, height: 854 }}
+        frame={mosaicFrame}
       />
 
       <section className="b-section b-white">
@@ -205,7 +209,7 @@ export default function HomePage() {
         items={USE_CASE_ITEMS}
         backdrop="/site/home/use-cases-backdrop.jpg"
         mediaSide="left"
-        frame={{ width: 666, height: 395 }}
+        frame={{ width: 1280, height: 748 }}
       />
 
       <IndustriesSection />

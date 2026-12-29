@@ -1,0 +1,22 @@
+.b-capture-dialog {
+  position: fixed;
+  margin: auto;
+  width: min(94vw, 1500px);
+  max-width: none;
+  max-height: 94dvh;
+  border: 0;
+  padding: 0;
+  background: white;
+}
+.b-capture-dialog::backdrop { background: #110e0edb; }
+.b-capture-dialog form { padding-inline: 18px; text-align: right; }
+.b-capture-dialog form button {
+  font: 500 16px/24px var(--font-b-sans);
+  color: var(--b-burgundy);
+  cursor: pointer;
+  padding: 12px 0;
+}
+.b-capture-dialog form button:hover { text-decoration: underline; }
+.b-capture-scroll { overflow: auto; max-height: calc(94dvh - 48px); overscroll-behavior: contain; }
+.b-capture-full { min-width: 1060px; }
+body:has(.b-capture-dialog[open]) { overflow: hidden; }

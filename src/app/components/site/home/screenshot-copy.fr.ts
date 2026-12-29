@@ -1,3 +1,5 @@
+import { mosaicFrame } from "./mosaic";
+
 /** French presentation labels over the marketing screenshots. Source/schema IDs stay intact.
  * Coordinates use the original image pixels; the SVG layer scales with the screenshot.
  */
@@ -11,28 +13,14 @@ export type ScreenshotLabel = {
   background?: string;
   color?: string;
   weight?: number;
-  serif?: boolean;
   lineHeight?: number;
   align?: "left" | "center" | "right";
 };
 type Copy = {
+  width: number;
   height: number;
   labels: ScreenshotLabel[];
-  mosaic?: "sources" | "graph" | "search";
-  quoteTabs?: boolean;
 };
-export const FRENCH_MOSAIC_TABS = [
-  "Sources",
-  "Données",
-  "Graphe",
-  "Recherche",
-  "Vues",
-  "Secrets",
-  "Utilisateurs",
-  "Paramètres",
-];
-export const FRENCH_ADD_SOURCE = "Ajouter une source";
-export const FRENCH_QUOTE_TABS = { quote: "Devis", history: "Historique" };
 const label = (
   x: number,
   y: number,
@@ -41,352 +29,170 @@ const label = (
   text: string,
   extra: Partial<ScreenshotLabel> = {},
 ): ScreenshotLabel => ({ x, y, width, height, text, ...extra });
-const dark = { background: "#390007", color: "#fff" };
-const cream = { background: "#fdf8f4", color: "#390007" };
-const quote = { background: "#fff9f6", color: "#390007" };
+const active = { background: "#5b0e15", color: "#fff", align: "center" } as const;
+const muted = { color: "#5a5a5a", size: 24 };
+const tile = { background: "#6b101a", color: "#fff", size: 26 };
+const badge = { ...muted, size: 20, background: "#f3f3f3", align: "center" } as const;
+const heading = { color: "#111", size: 29 };
+const metric = { color: "#545454", size: 13 };
+const smallHeading = { color: "#171717", size: 19, weight: 500 };
+const side = { ...smallHeading, background: "#f3f3f3" };
 
-export const FRENCH_SCREENSHOT_COPY: Record<string, Copy> = {
-  "/site/home/product-sources.jpg": {
-    height: 1667,
-    mosaic: "sources",
+// All four Mosaic captures share the same toolbar coordinates.
+// Keep each tab's original border, icon, and selected state.
+const mosaicTabs = [
+  [60, 162, "Sources"],
+  [236, 142, "Données"],
+  [388, 140, "Graphe"],
+  [548, 152, "Recherche"],
+  [708, 136, "Demander"],
+  [855, 130, "Vues"],
+  [1012, 160, "Moteurs"],
+  [1196, 160, "Secrets"],
+  [1363, 166, "Utilisateurs"],
+  [1536, 160, "Partage"],
+  [1701, 202, "Paramètres"],
+] as const;
+
+function mosaicHeader(selected: typeof mosaicTabs[number][2]) {
+  return [
+    ...mosaicTabs.map(([x, width, text]) => label(x, 113, width, 56, text, {
+      background: selected === text ? "#fafafa" : "#efefef",
+      color: selected === text ? "#191919" : "#626262",
+      size: 27, align: "center",
+    })),
+    label(2598, 18, 176, 50, "Ajouter une source", { ...active, size: 20 }),
+  ];
+}
+
+const engines = [
+  [909, "Classe les équipements selon leur risque de panne à court terme à partir de leur état, des alarmes récentes et des travaux en cours. Signale les risques moyens ou élevés pour chaque équipement."],
+  [838, "Signale les pièces qui risquent de retarder les réparations en raison de longs délais et d’un fournisseur unique ou inconnu. Indique combien de machines en ont eu besoin récemment."],
+  [879, "Repère les interventions correctives répétées sur une même machine et leur coût en main-d’œuvre. Chaque signalement est lié à l’équipement et se ferme lorsque les pannes cessent."],
+] as const;
+
+export const FRENCH_SCREENSHOT_COPY: Record<string, Copy | { src: string }> = {
+  "/site/home/product-sources.png": {
+    ...mosaicFrame,
     labels: [
-      label(
-        164,
-        283,
-        880,
-        41,
-        "7 sources   ·   3 532 entités   ·   8 579 relations   ·   Mis à jour à l’instant",
-        { size: 22 },
-      ),
-      label(1648, 282, 90, 34, "Mosaïque", {
-        ...dark,
-        size: 18,
-        align: "center",
-      }),
-      label(1780, 282, 52, 34, "Liste", {
-        background: "#fff",
-        size: 20,
-        align: "center",
-      }),
-      label(
-        204,
-        707,
-        490,
-        67,
-        "Lignes issues de 4 flux · alimente Alarm, Equipment, INSTALLED_AT +2",
-        { ...dark, size: 21 },
-      ),
-      label(204, 775, 490, 38, "Base de données · opérationnelle", {
-        ...dark,
-        size: 19,
-      }),
-      label(
-        758,
-        707,
-        495,
-        67,
-        "Lignes issues de 4 flux · alimente CONSUMED, Customer, PERFORMED_BY +5",
-        { ...dark, size: 21 },
-      ),
-      label(758, 775, 495, 38, "API REST · opérationnelle", {
-        ...dark,
-        size: 19,
-      }),
-      label(1315, 738, 495, 40, "Vecteurs issus d’un modèle dans Pinecone", {
-        ...dark,
-        size: 21,
-      }),
-      label(1315, 778, 495, 34, "Envoi · opérationnel", { ...dark, size: 19 }),
-      label(
-        204,
-        1182,
-        495,
-        66,
-        "Lignes issues de 7 flux · alimente COVERS, Customer, EquipmentModel +8",
-        { ...dark, size: 21 },
-      ),
-      label(204, 1248, 495, 32, "Base de données · opérationnelle", {
-        ...dark,
-        size: 19,
-      }),
-      label(758, 1006, 495, 39, "Lignes issues d’un flux", {
-        ...dark,
-        size: 21,
-      }),
-      label(1315, 1006, 495, 39, "Lignes issues de 4 flux", {
-        ...dark,
-        size: 21,
-      }),
-      label(758, 1243, 495, 39, "Lignes issues d’un flux", {
-        ...dark,
-        size: 21,
-      }),
-      label(1315, 1243, 495, 39, "Entités du graphe", { ...dark, size: 21 }),
-      label(204, 1478, 490, 45, "Relations entre les entités", {
-        ...dark,
-        size: 21,
-      }),
-      label(799, 1443, 155, 36, "2 025 entités", { ...dark, size: 19 }),
-      label(1091, 1443, 155, 36, "13 entités", { ...dark, size: 19 }),
-      label(1378, 1443, 155, 36, "7 entités", { ...dark, size: 19 }),
-      label(1654, 1443, 155, 36, "98 entités", { ...dark, size: 19 }),
-      label(758, 590, 360, 111, "3 003", { ...dark, size: 98, lineHeight: 1 }),
-      label(1315, 1158, 350, 77, "3 532", { ...dark, size: 66, lineHeight: 1 }),
-      label(204, 1381, 340, 90, "8 579", { ...dark, size: 66 }),
+      ...mosaicHeader("Sources"),
+      label(401, 352, 1300, 62, "10 sources   ·   3 592 entités   ·   8 639 relations   ·   Projection il y a 13 min", { ...muted, size: 28 }),
+      label(2333, 353, 110, 41, "Mosaïque", { ...active, size: 21 }),
+      label(2505, 352, 67, 42, "Liste", { ...muted, background: "#fff", align: "center" }),
+      label(452, 918, 650, 78, "Lignes issues de 4 flux · données pour Alarm, Equipment, INSTALLED_AT +2", tile),
+      label(452, 996, 650, 44, "Base de données · opérationnelle", { ...tile, size: 23 }),
+      label(1176, 916, 650, 80, "Lignes issues de 4 flux · données pour CONSUMED, Customer, PERFORMED_BY +5", tile),
+      label(1176, 996, 650, 44, "API REST · opérationnelle", { ...tile, size: 23 }),
+      label(1899, 954, 639, 42, "Vecteurs issus d’un modèle dans Pinecone", tile),
+      label(1899, 996, 639, 44, "Envoi · opérationnel", { ...tile, size: 23 }),
+      label(452, 1524, 650, 82, "Lignes issues de 7 flux · données pour COVERS, Customer, EquipmentModel +8", tile),
+      label(452, 1606, 650, 44, "Base de données · opérationnelle", { ...tile, size: 23 }),
+      label(1176, 1295, 550, 46, "Lignes issues de 4 flux", tile),
+      label(1899, 1295, 550, 46, "Lignes issues d’un flux", tile),
+      label(1176, 1601, 550, 46, "Lignes issues d’un flux", tile),
+      label(1899, 1601, 550, 46, "Lignes issues d’un flux", tile),
     ],
   },
-  "/site/home/product-graph.jpg": {
-    height: 1663,
-    mosaic: "graph",
+  "/site/home/product-graph.png": {
+    ...mosaicFrame,
     labels: [
-      label(72, 231, 205, 34, "Sources + modèle", {
-        background: "#500c17",
-        color: "#fff",
-        size: 24,
-        align: "center",
-      }),
-      label(302, 231, 142, 34, "Modèle seul", {
-        background: "#fff",
-        size: 23,
-        align: "center",
-      }),
-      label(472, 231, 660, 34, "13 types d’objets · 18 relations", {
-        size: 23,
-      }),
-      label(1428, 1562, 130, 33, "alimente", { background: "#fff", size: 20 }),
-      label(1617, 1562, 130, 33, "vecteurs de", {
-        background: "#fff",
-        size: 20,
-      }),
-      label(1818, 1562, 120, 33, "relation", { background: "#fff", size: 20 }),
+      ...mosaicHeader("Graphe"),
+      label(56, 227, 226, 42, "Sources + modèle", { ...active, size: 24 }),
+      label(292, 225, 165, 46, "Modèle seul", { ...muted, background: "#fff", align: "center" }),
+      label(482, 226, 460, 45, "16 types d’objets · 21 relations", muted),
+      label(2402, 1655, 120, 46, "alimente", { ...muted, background: "#fffefe", size: 21 }),
+      label(2588, 1655, 138, 46, "vecteurs de", { ...muted, background: "#fffefe", size: 21 }),
+      label(2788, 1655, 136, 46, "relation", { ...muted, background: "#fffefe", size: 21 }),
     ],
   },
-  "/site/home/product-search.jpg": {
-    height: 1663,
-    mosaic: "search",
+  "/site/home/product-search.png": {
+    ...mosaicFrame,
     labels: [
-      label(65, 384, 55, 39, "Tout", {
-        background: "#fff",
-        size: 22,
-        align: "center",
-      }),
-      label(154, 384, 130, 39, "Alarm 50+", {
-        background: "#500c17",
-        color: "#fff",
-        size: 24,
-      }),
-      label(1650, 384, 260, 39, "50+ résultats · 29 ms", { size: 21 }),
-      label(54, 458, 400, 34, "539 correspondances", { size: 24 }),
-      label(54, 528, 400, 36, "Gravité", { size: 24 }),
-      label(103, 580, 240, 36, "Moyenne", { size: 24 }),
-      label(54, 654, 310, 39, "Code d’alarme", { size: 24 }),
-      label(432, 654, 71, 39, "Effacer", { size: 20 }),
-      label(54, 1172, 400, 34, "Date de déclenchement", { size: 23 }),
-      label(54, 1305, 400, 35, "Durée (s)", { size: 23 }),
-      ...[0, 1, 2, 3, 4, 5, 6].flatMap((index) => {
-        const y = 526 + index * 167;
-        const id = [
-          "AL-000001",
-          "AL-000002",
-          "AL-000004",
-          "AL-000005",
-          "AL-000014",
-          "AL-000019",
-          "AL-000021",
-        ][index];
-        const background = index === 1 ? "#f3f3f3" : "#fff";
+      ...mosaicHeader("Recherche"),
+      label(390, 386, 62, 43, "Tout", { ...muted, background: "#fff", align: "center" }),
+      label(474, 386, 154, 43, "Alarme 50+", { ...active, size: 24 }),
+      label(2288, 385, 310, 46, "50+ résultats · 16 ms", { ...muted, align: "right", size: 22 }),
+      label(383, 459, 430, 43, "539 correspondances", muted),
+      label(383, 533, 370, 43, "Gravité", muted),
+      label(433, 584, 290, 43, "Moyenne", muted),
+      label(383, 663, 325, 43, "Code d’alarme", muted),
+      label(748, 663, 90, 43, "Effacer", { ...muted, color: "#5b0e15", align: "right", size: 22 }),
+      label(383, 1195, 420, 43, "Date de déclenchement", muted),
+      label(383, 1331, 390, 43, "Durée (s)", muted),
+      ...["000001", "000002", "000004", "000005", "000014", "000019", "000021"].flatMap((id, i) => {
+        const y = 532 + i * 171;
         return [
-          label(
-            568,
-            y,
-            960,
-            35,
-            `${id} E-205 Blocage d’une pièce détecté · gravité moyenne`,
-            { background, size: 22 },
-          ),
-          label(1205, y + 42, 200, 34, "Blocage détecté", {
-            background,
-            size: 19,
-          }),
+          label(911, y, 890, 41, "AL-" + id + " E-205 Blocage détecté · gravité moyenne", { ...muted, background: "#fff" }),
+          label(1574, y + 46, 205, 37, "Blocage détecté", { color: "#333", background: "#fff", size: 21 }),
         ];
       }),
     ],
   },
-  "/site/home/product-job-archive.jpg": {
-    height: 1663,
+  "/site/home/product-engines.png": {
+    ...mosaicFrame,
     labels: [
-      label(664, 573, 640, 42, "Recherche par dessin", {
-        ...cream,
-        size: 30,
-        serif: true,
-        weight: 600,
+      ...mosaicHeader("Moteurs"),
+      label(532, 246, 390, 74, "Moteurs", { color: "#191919", weight: 600, size: 52 }),
+      label(532, 326, 1920, 48, "Les moteurs lisent l’ontologie et y inscrivent leurs résultats. Vous pouvez examiner, publier ou annuler les changements de chaque exécution.", { ...muted, size: 27 }),
+      ...engines.flatMap(([x, description], i) => {
+        const y = 450 + 238 * i;
+        return [
+          label(x, y, 274, 41, "Installé · Mosaic · v1.0.0", badge),
+          label(583, y + 48, 1388, 82, description, { ...muted, lineHeight: 1.5 }),
+          label(583, y + 134, 1200, 43, "Exécution après projection · publication automatique", { ...muted, size: 22 }),
+          label(1997, y + 10, 153, 37, "Rien de neuf", badge),
+          label(2152, y + 9, 114, 39, "Il y a 6 min", { ...muted, size: 20, align: "center" }),
+          label(2330, y + 5, 114, 47, "Exécuter", { ...muted, background: "#fff", color: "#333", align: "center", size: 21 }),
+        ];
       }),
-      label(
-        622,
-        625,
-        715,
-        65,
-        "Importez un dessin technique pour retrouver des fabrications à la géométrie similaire dans vos archives.",
-        { ...cream, color: "#8c5a50", size: 22 },
-      ),
-      label(650, 848, 664, 37, "Cliquez pour importer un dessin", {
-        ...cream,
-        background: "#faf7f2",
-        color: "#8c5a50",
-        size: 23,
-        align: "center",
-      }),
-      label(650, 891, 664, 27, "PNG, JPG, PDF, DWG ou DXF", {
-        ...cream,
-        background: "#faf7f2",
-        color: "#8c5a50",
-        size: 19,
-        align: "center",
-      }),
-      label(1240, 1032, 95, 38, "Annuler", { ...cream, size: 23, weight: 600 }),
+      label(587, 1139, 380, 43, "Exécution", muted),
+      label(1270, 1139, 240, 43, "État", muted),
+      label(1672, 1139, 240, 43, "Début", muted),
+      label(1950, 1139, 260, 43, "Déclencheur", muted),
+      label(2292, 1139, 140, 43, "Lignes", { ...muted, align: "right" }),
+      ...["6 min", "21 min", "36 min", "51 min", "1 h", "1 h", "1 h", "1 h"].flatMap((time, i) => [
+        label(1269, 1201 + 66 * i, 153, 37, "Rien de neuf", badge),
+        label(1668, 1198 + 66 * i, 201, 43, "Il y a " + time, muted),
+      ]),
     ],
   },
-  "/site/home/use-cases-quote.jpg": {
-    height: 1165,
-    quoteTabs: true,
+  "/site/home/product-job-history.jpg": { src: "/site/home/product-job-history-fr.jpg" },
+  "/site/home/use-cases-quote-review.jpg": {
+    width: 1410, height: 824,
     labels: [
-      label(98, 94, 245, 21, "RÉCEPTION", {
-        ...quote,
-        color: "#b07955",
-        size: 13,
-      }),
-      label(98, 116, 480, 39, "Estimation du devis", {
-        ...quote,
-        size: 28,
-        serif: true,
-      }),
-      label(155, 282, 174, 31, "Pressuriseur de frein", {
-        ...quote,
-        size: 16,
-        serif: true,
-      }),
-      label(330, 284, 105, 25, "35 % terminé", {
-        ...quote,
-        background: "#efded7",
-        size: 13,
-      }),
-      label(1527, 285, 102, 29, "Exporter le devis", { ...quote, size: 13 }),
-      label(1685, 285, 110, 29, "Comparer les devis", { ...quote, size: 12 }),
-      label(1845, 285, 119, 29, "Nouveau devis", { ...quote, size: 13 }),
-      label(98, 355, 260, 27, "Heures estimées", {
-        ...quote,
-        color: "#8c5a50",
-        size: 13,
-      }),
-      label(720, 355, 260, 27, "Prix de vente estimé", {
-        ...quote,
-        color: "#8c5a50",
-        size: 13,
-      }),
-      label(1343, 355, 260, 27, "Coût estimé", {
-        ...quote,
-        color: "#8c5a50",
-        size: 13,
-      }),
-      label(98, 383, 230, 40, "171 h", {
-        ...quote,
-        size: 34,
-        serif: true,
-        lineHeight: 1,
-      }),
-      label(720, 383, 240, 40, "216 579 $ CA", {
-        ...quote,
-        size: 30,
-        serif: true,
-      }),
-      label(1343, 383, 270, 40, "127 760 $ CA", {
-        ...quote,
-        size: 30,
-        serif: true,
-      }),
-      label(98, 434, 258, 27, "Marge bénéficiaire = 41 %", {
-        ...quote,
-        size: 15,
-      }),
-      label(98, 468, 330, 28, "Voir le détail des coûts", {
-        ...quote,
-        color: "#b07955",
-        size: 15,
-      }),
-      label(
-        98,
-        520,
-        655,
-        27,
-        "Calcul pondéré à partir de 5 fabrications similaires, similarité de 71 à 93 %",
-        { ...quote, size: 14 },
-      ),
-      label(98, 550, 135, 27, "Voir les 5 dossiers", {
-        ...quote,
-        color: "#b07955",
-        size: 14,
-      }),
-      label(233, 550, 220, 27, "Voir les critères de similarité", {
-        ...quote,
-        color: "#b07955",
-        size: 14,
-      }),
-      label(
-        143,
-        620,
-        640,
-        30,
-        "Informations absentes du cahier des charges (11)",
-        { ...quote, background: "#fdf2eb", color: "#b07955", size: 16 },
-      ),
-      label(1776, 620, 143, 31, "Copier pour le client", {
-        ...quote,
-        size: 13,
-      }),
-      label(
-        117,
-        661,
-        1310,
-        337,
-        [
-          "Nom du client. Nécessaire pour classer le devis et le comparer aux fabrications antérieures.",
-          "Date du document. Permet d’identifier la révision utilisée pour le devis.",
-          "Identifiant de l’équipement / de l’outillage. Relie le dossier à l’équipement et aux travaux antérieurs.",
-          "Révision G-AMS. Détermine les clauses applicables.",
-          "Ligne / colonne. Précise l’accès pour l’installation, les raccordements et les interférences.",
-          "Temps takt. Détermine la cadence requise et le dimensionnement du mécanisme.",
-          "Poids de la pièce. Détermine le dimensionnement du dispositif de levage, de l’équilibreur et de la structure.",
-          "Heures d’installation. Temps de travail à estimer s’il n’est pas indiqué.",
-          "Heures de formation. Prestation à chiffrer, souvent omise lorsqu’elle n’est pas précisée.",
-          "Travaux requis. Précisent les intervenants et la nécessité de recourir à un sous-traitant.",
-          "Dates clés. Permettent de vérifier la faisabilité des travaux.",
-        ].join("\n"),
-        { ...quote, background: "#fdf2eb", size: 15, lineHeight: 2 },
-      ),
-      label(99, 1034, 280, 27, "INFORMATIONS CLÉS", {
-        ...quote,
-        color: "#8c5a50",
-        size: 13,
-      }),
-      label(98, 1075, 240, 27, "Intitulé du projet", {
-        ...quote,
-        color: "#8c5a50",
-        size: 13,
-      }),
-      label(98, 1097, 340, 31, "Pressuriseur de frein", { ...quote, size: 15 }),
-      label(
-        1034,
-        1034,
-        860,
-        24,
-        "Sélectionnez une valeur pour afficher sa source.",
-        { ...quote, color: "#8c5a50", size: 13 },
-      ),
-      label(1118, 1057, 790, 16, "CAHIER DES CHARGES DE L’ÉQUIPEMENT", {
-        background: "#fff",
-        size: 13,
-        weight: 600,
-      }),
+      label(323, 178, 540, 43, "Révision du devis", heading),
+      ...["Prix client, taxes comprises", "Coût estimé", "Marge brute", "Livraison prévue"].map((text, i) =>
+        label(341 + i * 260, 277, 218, 22, text, metric)),
+      label(323, 428, 500, 31, "Sommaire commercial", smallHeading),
+      label(323, 461, 420, 25, "USD · valide 30 jours à compter de la date d’émission", metric),
+      ...["Matériel et fournitures", "Ingénierie, installation et services", "Imprévus (7,5 %)", "Sous-total", "Taxes (0 %)", "Total"].map((text, i) =>
+        label(335, 551 + 44.5 * i, 381, 27, text, { size: 13, background: "#fff", color: "#111" })),
+    ],
+  },
+  "/site/home/use-cases-delivery.jpg": {
+    width: 1280, height: 748,
+    labels: [
+      label(315, 116, 418, 42, "Livraison d’acier retardée de 9 jours", { ...heading, size: 24 }),
+      ...["Date initiale", "Date révisée", "Stock non attribué"].map((text, i) =>
+        label(330 + i * 187, 210, 170, 21, text, metric)),
+      label(318, 340, 536, 29, "Commandes et clients concernés", smallHeading),
+      label(318, 370, 563, 24, "Une commande sera en retard si la nouvelle date est acceptée.", metric),
+      label(318, 684, 530, 30, "Solutions de rattrapage", smallHeading),
+      label(934, 117, 329, 30, "Fractionner la livraison", { ...smallHeading, size: 21 }),
+      label(934, 148, 330, 44, "180 $ de plus pour respecter les deux engagements de livraison", { ...metric, size: 14 }),
+      label(933, 198, 310, 31, "Approvisionnement", { ...smallHeading, size: 15 }),
+    ],
+  },
+  "/site/home/use-cases-capacity.jpg": {
+    width: 1410, height: 824,
+    labels: [
+      label(36, 115, 531, 42, "Capacité de production", heading),
+      label(36, 157, 840, 28, "Comparez les heures disponibles, les travaux prévus et la charge des équipes par usine.", { ...metric, size: 14 }),
+      ...["Heures qualifiées disponibles", "Heures réservées", "Solde", "Utilisation"].map((text, i) =>
+        label(55 + i * 257, 278, 233, 22, text, metric)),
+      label(1118, 108, 275, 36, "Contraintes de planification", side),
+      ...["Matières disponibles", "Compétences requises", "Capacité partagée", "Postes de travail", "Calendrier de l’usine"].map((text, i) =>
+        label(1118, 178 + i * 105, 273, 25, text, { ...side, size: 14, weight: 600 })),
     ],
   },
 };

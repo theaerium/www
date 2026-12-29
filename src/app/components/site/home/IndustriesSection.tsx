@@ -12,10 +12,10 @@ const INDUSTRIES = [
     image: "/site/home/industry-power.jpg",
   },
   {
-    title: "Design to Manufacture",
+    title: "Custom & Contract Manufacturing",
     body: "Fabricators and contract manufacturers. Quote from the drawing and know your margin before you cut metal.",
     hashId: "industries-design-to-manufacture",
-    href: routes.industries.designToManufacture,
+    href: routes.industries.customManufacturing,
     image: "/site/home/industry-design-to-manufacture.jpg",
   },
   {
