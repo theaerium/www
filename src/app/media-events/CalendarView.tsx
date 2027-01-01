@@ -61,7 +61,7 @@ function Roles({ event: e, past = false }: { event: Event; past?: boolean }) {
     : {
         Attending: t("Attending"),
         Presenting: t("Speaking"),
-        Sponsoring: [e.tier, t("Sponsor")].filter(Boolean).join(" "),
+        Sponsoring: [t("Sponsoring"), e.tier].filter(Boolean).join(" · "),
         Exhibiting: t("Exhibiting"),
         Hosting: t("Event host"),
       };
@@ -143,7 +143,15 @@ export default function CalendarView({ upcoming, past }: { upcoming: Event[]; pa
   const { language, t } = useLanguage();
   const fr = language === "fr";
   const [next, ...rest] = upcoming;
-  const description = (e: Event) => (fr ? e.descriptionFr : e.description);
+  function description(e: Event, featured = false) {
+    const custom = fr ? e.customFr : e.custom;
+    if (!custom && e.roles.length === 1) {
+      const role = e.roles[0];
+      if (role === "Sponsoring" || (role === "Attending" && !featured)) return null;
+    }
+    const copy = fr ? e.descriptionFr : e.description;
+    return copy ? <p>{copy}</p> : null;
+  }
   const location = (e: Event) => meetingLocation(e.location, fr);
   const key = (e: Event) => e.start + e.name;
   return (
@@ -163,7 +171,10 @@ export default function CalendarView({ upcoming, past }: { upcoming: Event[]; pa
         {next ? (
           <article className={styles.feature}>
             <div className={styles.featureCopy}>
-              <div className={styles.label}>{t("Next event")}</div>
+              <div className={styles.featureHeading}>
+                <div className={styles.label}>{t("Next event")}</div>
+                <Roles event={next} />
+              </div>
               <h3>{next.name}</h3>
               <div className={styles.metadata}>
                 <span>{dates(next, fr)}</span>
@@ -174,8 +185,7 @@ export default function CalendarView({ upcoming, past }: { upcoming: Event[]; pa
                   </span>
                 )}
               </div>
-              {next.roles.some((r) => r !== "Attending") && <Roles event={next} />}
-              <p>{description(next)}</p>
+              {description(next, true)}
               <Program event={next} />
               <Actions event={next} featured />
             </div>
@@ -202,9 +212,7 @@ export default function CalendarView({ upcoming, past }: { upcoming: Event[]; pa
                     <Roles event={e} />
                   </div>
                   <h3>{e.name}</h3>
-                  {(!e.roles.includes("Attending") || (fr ? e.customFr : e.custom)) && (
-                    <p>{description(e)}</p>
-                  )}
+                  {description(e)}
                   <Program event={e} />
                 </div>
                 <Actions event={e} featured={false} />

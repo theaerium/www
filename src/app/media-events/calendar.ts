@@ -72,7 +72,12 @@ export function parseCalendar(input: unknown, now = new Date()) {
       const { name, start, end, zone, location, roles } = item;
       past.push({ name, start, end, zone, location, roles });
     } else {
-      if (!item.eventKey || !item.description || !item.descriptionFr)
+      const sponsorOnly = item.roles.length === 1 && item.roles[0] === "Sponsoring";
+      if (
+        !item.eventKey ||
+        (!item.description && (!sponsorOnly || item.custom)) ||
+        (!item.descriptionFr && (!sponsorOnly || item.customFr))
+      )
         throw new Error("Incomplete conference");
       upcoming.push(item);
     }

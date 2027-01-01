@@ -63,6 +63,17 @@ test("sessions accept venue times or a pending time, and reject UTC or offset ti
     assert.throws(() => read(start));
   }
 });
+test("sponsorship needs only a tag while custom descriptions must have text", () => {
+  const sponsor = { ...event, roles: ["Sponsoring"], description: "", descriptionFr: "", sessions: [] };
+  const read = (extra: object) => parseCalendar({ version: 1, events: [{ ...sponsor, ...extra }] }, early);
+  assert.equal(read({}).upcoming[0].description, "");
+  assert.equal(
+    read({ custom: true, description: "Meet our team." }).upcoming[0].description,
+    "Meet our team.",
+  );
+  assert.throws(() => read({ customFr: true }));
+  assert.throws(() => read({ roles: ["Sponsoring", "Exhibiting"] }));
+});
 test("rejects incomplete data, private fields, unsafe links, and duplicate events before rendering", () => {
   for (const events of [
     [event, event],
