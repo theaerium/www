@@ -1,5 +1,3 @@
-import { LocalizedElement } from "@/lib/i18n/localized-element";
-
 import { TranslatedText } from "@/lib/i18n/translated-text";
 import { FormattedDate } from "@/lib/i18n/formatted-text";
 import type { Metadata } from "next";
@@ -42,11 +40,16 @@ export default async function MediaEventsPage() {
           <div className="b-wrap">
             <SectionIntro eyebrow="Company news" title="News and announcements" />
             <article className="b-news-feature" data-reveal="rise">
-              <LocalizedElement><Link href={articlePath(featured.slug)} className="b-news-feature-photo" aria-label={featured.title} style={{ ["--photo" as string]: `url(${featured.image})` }} /></LocalizedElement>
+              <Link
+                href={articlePath(featured.slug)}
+                className="b-news-feature-photo"
+                aria-labelledby="featured-news-title"
+                style={{ ["--photo" as string]: `url(${featured.image})` }}
+              />
               <div className="b-news-feature-copy">
                 <div className="b-news-feature-text">
                   <NewsMeta article={featured} />
-                  <h3 className="b-news-feature-title">
+                  <h3 id="featured-news-title" className="b-news-feature-title">
                     <Link href={articlePath(featured.slug)}><TranslatedText>{featured.title}</TranslatedText></Link>
                   </h3>
                   <p className="b-body-copy"><TranslatedText>{featured.summary}</TranslatedText></p>
