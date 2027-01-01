@@ -55,6 +55,7 @@ async function prepare() {
       .filter((name) => !name.includes("/components/") || /\/site\/(home|blitz|careers|faq)\//.test(name)
         || /\/platformHeroSlides$/.test(name))
       .flatMap((name) => [name + ".tsx", name + ".ts"].filter((candidate) => existsSync(candidate)));
+    if (path === "/media-events") dependencies.push("src/app/media-events/MeetingRequest.tsx");
     add(path, lastEdit(file, ...dependencies));
   }
   for (const { slug, date } of getArticles()) {

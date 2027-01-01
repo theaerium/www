@@ -179,6 +179,7 @@ test("missing sentences stay intact instead of receiving a partial conjunction t
     "Matières premières, rendement et marges dans une vue à jour",
   );
   assert.equal(translate("Booth", "fr"), "Exposant");
+  assert.equal(translate("Booth B123", "fr"), "Kiosque B123");
   assert.equal(translate("Speaking", "fr"), "Conférencier");
   assert.equal(translate("<6 mo", "fr"), "< 6 mois");
   assert.equal(
