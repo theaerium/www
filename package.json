@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint src",
     "pretest": "tsx scripts/prepare-sitemap.ts",
-    "test": "node --import tsx --test src/lib/i18n/*.test.ts tests/site-analytics.test.ts",
+    "test": "node --import tsx --test src/lib/i18n/*.test.ts tests/site-analytics.test.ts tests/conference-calendar.test.ts",
     "predev": "tsx scripts/prepare-sitemap.ts",
     "prebuild": "tsx scripts/prepare-sitemap.ts",
     "postbuild": "node scripts/check-sitemap.mjs",
@@ -18,6 +18,7 @@
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
     "@vercel/analytics": "^1.5.0",
+    "@vercel/oidc": "^5.0.0",
     "framer-motion": "^12.23.12",
     "google-auth-library": "^10.2.1",
     "google-spreadsheet": "^5.0.2",
@@ -26,7 +27,8 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-markdown": "^10.1.0",
-    "three": "^0.186.1"
+    "three": "^0.186.1",
+    "zod": "^4.3.5"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
