@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
+import { conferenceStorage } from "../../lib/conference-storage";
 
 const role = z.enum(["Attending", "Exhibiting", "Presenting", "Sponsoring", "Hosting"]);
 // The wire format is the local date and minute at the venue. Zod's local
@@ -87,12 +88,12 @@ export function parseCalendar(input: unknown, now = new Date()) {
   return { upcoming, past };
 }
 
-export async function calendar(fresh = false) {
+export async function calendar() {
   const file = process.env.CONFERENCE_FEED_FILE;
   if (file) return parseCalendar(JSON.parse(await readFile(/* turbopackIgnore: true */ file, "utf8")));
-  const url = process.env.CONFERENCE_FEED_URL;
+  const bucket = process.env.CONFERENCE_FEED_BUCKET;
   // Preserve existing public history until this deployment is connected.
-  if (!url)
+  if (!bucket)
     return parseCalendar({
       version: 1,
       events: [
@@ -114,12 +115,14 @@ export async function calendar(fresh = false) {
         },
       ],
     });
-  const response = await fetch(url, {
-    ...(fresh ? { cache: "no-store" as const } : { next: { revalidate: 60 } }),
-    signal: AbortSignal.timeout(5000),
-    redirect: "error",
+  if (bucket === process.env.CONFERENCE_REQUEST_BUCKET)
+    throw new Error("Use separate calendar and meeting request buckets.");
+  // Page regeneration is cached for 60 seconds. Each meeting submission
+  // reads the current export directly, even if a visitor has an older page.
+  const response = await conferenceStorage().request<unknown>({
+    url: "https://storage.googleapis.com/storage/v1/b/" + encodeURIComponent(bucket) + "/o/conferences.json?alt=media",
+    responseType: "json",
+    timeout: 7000,
   });
-  // Throw on a failed regeneration so the last complete rendered page survives.
-  if (!response.ok) throw new Error("Could not load the published conference calendar.");
-  return parseCalendar(await response.json());
+  return parseCalendar(response.data);
 }

@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { link, mkdir, writeFile, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { JWT } from "google-auth-library";
+import { conferenceStorage } from "../../../lib/conference-storage";
 import { z } from "zod";
 import { calendar, venueTime } from "../../media-events/calendar";
 import { validTime } from "../../media-events/meeting-time";
@@ -29,7 +29,6 @@ const schema = z.strictObject({
 });
 type Input = z.infer<typeof schema>;
 
-let writer: JWT | undefined;
 async function save(input: Input) {
   const { eventKey, name, email, company, start, zone, note, language } = input;
   const data = { name, email, company, start, zone, note, language };
@@ -54,24 +53,11 @@ async function save(input: Input) {
     }
     return;
   }
-  const account = process.env.CONFERENCE_WRITER_EMAIL,
-    key = process.env.CONFERENCE_WRITER_PRIVATE_KEY;
-  if (
-    !bucket ||
-    dir ||
-    !account ||
-    !key ||
-    !process.env.CONFERENCE_FEED_URL ||
-    process.env.CONFERENCE_FEED_URL.includes(bucket)
-  )
+  const feed = process.env.CONFERENCE_FEED_BUCKET;
+  if (!bucket || dir || !feed || feed === bucket || process.env.CONFERENCE_FEED_FILE)
     throw new Error("Private meeting inbox unavailable");
-  writer ??= new JWT({
-    email: account,
-    key: key.replace(/\\n/g, "\n"),
-    scopes: ["https://www.googleapis.com/auth/devstorage.read_write"],
-  });
   try {
-    await writer.request({
+    await conferenceStorage().request({
       url: "https://storage.googleapis.com/upload/storage/v1/b/" + encodeURIComponent(bucket) + "/o",
       method: "POST",
       params: { uploadType: "media", name: file, ifGenerationMatch: 0 },
@@ -141,7 +127,7 @@ export async function POST(request: Request) {
   if (!parsed.success) return response(400);
   try {
     const input = parsed.data;
-    const { upcoming } = await calendar(true);
+    const { upcoming } = await calendar();
     const event = upcoming.find((e) => e.eventKey === input.eventKey);
     if (!event || event.zone !== input.zone || !validTime(event, input.start)) return response(409);
     await save(input);
