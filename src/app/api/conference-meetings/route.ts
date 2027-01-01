@@ -3,7 +3,7 @@ import { link, mkdir, writeFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { JWT } from "google-auth-library";
 import { z } from "zod";
-import { calendar } from "../../media-events/calendar";
+import { calendar, venueTime } from "../../media-events/calendar";
 import { validTime } from "../../media-events/meeting-time";
 
 const text = (limit: number) =>
@@ -14,10 +14,7 @@ const text = (limit: number) =>
     .regex(/^[^\p{Cc}\p{Cf}<>]*$/u);
 const schema = z.strictObject({
   eventKey: z.string().regex(/^[a-f0-9]{64}$/),
-  start: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)
-    .pipe(z.iso.datetime({ local: true, precision: -1 })),
+  start: venueTime,
   zone: text(80).min(1),
   name: text(100).min(1),
   email: z.string().trim().toLowerCase().pipe(z.email().max(254)),

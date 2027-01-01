@@ -2,6 +2,12 @@ import { readFile } from "node:fs/promises";
 import { z } from "zod";
 
 const role = z.enum(["Attending", "Exhibiting", "Presenting", "Sponsoring", "Hosting"]);
+// The wire format is the local date and minute at the venue. Zod's local
+// option also accepts UTC, which would change the meaning of these times.
+export const venueTime = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)
+  .pipe(z.iso.datetime({ local: true, precision: -1 }));
 const link = z.union([
   z.literal(""),
   z.url({ protocol: /^https$/ }).refine((value) => {
@@ -14,7 +20,7 @@ const session = z
     title: z.string(),
     room: z.string(),
     speaker: z.string(),
-    start: z.union([z.literal(""), z.iso.datetime({ local: true, precision: -1 })]),
+    start: z.union([z.literal(""), venueTime]),
     url: link,
   })
   .refine((s) => s.title.trim() || s.start);

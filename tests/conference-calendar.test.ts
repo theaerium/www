@@ -47,6 +47,22 @@ test("server sorts the schedule and removes expired session and booking details 
   assert.equal(past.length, 1);
   assert.ok(!("eventKey" in past[0]) && !("sessions" in past[0]));
 });
+test("sessions accept venue times or a pending time, and reject UTC or offset timestamps", () => {
+  const read = (start: string) =>
+    parseCalendar(
+      {
+        version: 1,
+        events: [{ ...event, sessions: [{ ...event.sessions[0], start }] }],
+      },
+      early,
+    );
+  for (const start of ["", "2027-01-19T14:30"]) {
+    assert.equal(read(start).upcoming[0].sessions?.[0].start, start);
+  }
+  for (const start of ["2027-01-19T14:30Z", "2027-01-19T14:30-05:00", "2027-01-19T25:00"]) {
+    assert.throws(() => read(start));
+  }
+});
 test("rejects incomplete data, private fields, unsafe links, and duplicate events before rendering", () => {
   for (const events of [
     [event, event],
